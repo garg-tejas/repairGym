@@ -1,0 +1,455 @@
+"""The install and import check. It runs inside a sandbox and uses only the standard library.
+
+Usage: python3 check.py SPEC.json
+The spec holds "repo_url" and optionally "commit", "recipe" and "workdir".
+The last line of standard output is the result as JSON.
+"""
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+RESULT_MARKER = "REPAIRGYM_RESULT "
+# The first of these that a project's requires-python allows is used.
+PYTHON_PREFERENCE = ("3.11", "3.12", "3.10", "3.13", "3.9", "3.14", "3.8")
+CLONE_TIMEOUT = 300
+INSTALL_TIMEOUT = 900
+IMPORT_TIMEOUT = 300
+LOG_CHARS = 4000
+
+NOT_PACKAGES = {
+    "test", "tests", "testing", "doc", "docs", "example", "examples", "script", "scripts",
+    "benchmark", "benchmarks", "experiment", "experiments", "build", "dist", "demo", "demos",
+    "notebooks", "third_party", "thirdparty", "external",
+}  # fmt: skip
+
+# The first matching pattern wins, so specific causes come before generic ones.
+FAILURE_REASONS = [
+    ("out_of_disk", r"No space left on device"),
+    ("out_of_memory", r"MemoryError|Cannot allocate memory|signal: 9|SIGKILL|\bKilled\b"),
+    ("system_library", r"fatal error: \S+: No such file|pg_config|command '(gcc|g\+\+|cc)' failed"
+     r"|(gcc|g\+\+|cmake|nvcc|cargo|make)('|`)?:? (command )?not found|CUDA_HOME"
+     r"|No such file or directory: '(gcc|g\+\+|cmake|make|nvcc)'"),
+    ("missing_module", r"ModuleNotFoundError: No module named"),
+    ("git_or_url_dependency", r"Git operation failed|Failed to clone|HTTP status client error"),
+    ("python_version", r"requires(-| )[Pp]ython|Requires-Python|does not satisfy Python"
+     r"|current Python version|no wheels with a matching Python"),
+    ("version_not_found", r"there (is|are) no versions? of|was not found in the package registry"
+     r"|no versions of|has no wheels? (with a matching|for the current)"),
+    ("resolution_conflict", r"No solution found when resolving"),
+    ("package_layout", r"Multiple top-level"),
+    ("build_failure", r"Failed to (build|download and build)|[Bb]uild backend"),
+    ("invalid_metadata", r"Failed to parse|Couldn't parse requirement|Unexpected '.*', expected"
+     r"|not a valid|does not appear to be a Python project"),
+    ("network", r"error sending request|[Cc]onnection (reset|refused|timed out)"),
+]  # fmt: skip
+
+REQUIREMENT = re.compile(
+    r"^[A-Za-z0-9][A-Za-z0-9._-]*(\[[A-Za-z0-9._,-]+\])?"
+    r"(\s*(==|>=|<=|~=|!=|<|>)\s*[A-Za-z0-9.*+!_-]+"
+    r"(\s*,\s*(==|>=|<=|~=|!=|<|>)\s*[A-Za-z0-9.*+!_-]+)*)?$"
+)
+# apt-get treats a trailing "-" as a removal, so a name must end in a letter, digit or "+".
+APT_NAME = re.compile(r"^[a-z0-9][a-z0-9+.-]*[a-z0-9+]$")
+PYTHON_VERSION = re.compile(r"^3\.\d{1,2}$")
+RECIPE_LISTS = ("apt", "pre_install", "extra", "overrides", "build_constraints")
+
+
+def validate_recipe(recipe: dict) -> dict:
+    """A recipe can choose versions and add packages. It cannot touch the repository.
+
+    Raises ValueError on anything else: URLs, paths, environment markers and installer options
+    would let a recipe substitute or drop the code being graded.
+    """
+    unknown = set(recipe) - {*RECIPE_LISTS, "python", "no_build_isolation"}
+    if unknown:
+        raise ValueError(f"unknown recipe fields: {sorted(unknown)}")
+    if "python" in recipe and not PYTHON_VERSION.match(str(recipe["python"])):
+        raise ValueError("python must look like 3.10")
+    if not isinstance(recipe.get("no_build_isolation", False), bool):
+        raise ValueError("no_build_isolation must be true or false")
+    for field in RECIPE_LISTS:
+        values = recipe.get(field, [])
+        if not isinstance(values, list):
+            raise ValueError(f"{field} must be a list of strings")
+        pattern = APT_NAME if field == "apt" else REQUIREMENT
+        for value in values:
+            if not isinstance(value, str) or not pattern.fullmatch(value):
+                raise ValueError(f"not allowed in {field}: {value!r}")
+    return recipe
+
+
+def normalize_name(name: str) -> str:
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def read_text(path: Path) -> str:
+    return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+
+
+def load_pyproject(repo: Path) -> dict:
+    try:
+        return tomllib.loads(read_text(repo / "pyproject.toml"))
+    except tomllib.TOMLDecodeError:
+        # Treat it as installable so that the installer reports the broken file.
+        return {"project": {}}
+
+
+def conda_pip_requirements(text: str) -> list[str]:
+    """The entries of the "- pip:" section of a conda environment file."""
+    requirements, indent = [], None
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        depth = len(line) - len(line.lstrip())
+        if indent is not None:
+            if depth > indent and stripped.startswith("- "):
+                requirements.append(stripped[2:].split(" #")[0].strip().strip("'\""))
+                continue
+            indent = None
+        if re.match(r"-\s*pip\s*:\s*$", stripped):
+            indent = depth
+    return requirements
+
+
+def requirements_files(repo: Path) -> list[str]:
+    """requirements.txt if present, otherwise the variants that are not for development."""
+    if (repo / "requirements.txt").is_file():
+        return ["requirements.txt"]
+    return sorted(
+        path.name
+        for path in repo.glob("requirements*.txt")
+        if not re.search(r"dev|test|doc|lint", path.name)
+    )
+
+
+def detect(repo: Path) -> dict:
+    """Which install files sit at the repository root, and what can be installed from them."""
+    names = ["pyproject.toml", "setup.py", "environment.yml", "environment.yaml"]
+    found = [name for name in names if (repo / name).is_file()]
+    found += sorted(path.name for path in repo.glob("requirements*.txt"))
+    pyproject = load_pyproject(repo)
+    packaged = (repo / "setup.py").is_file() or bool(
+        {"project", "build-system"} & set(pyproject) or pyproject.get("tool", {}).get("poetry")
+    )
+    conda = []
+    for name in ("environment.yml", "environment.yaml"):
+        conda = conda or conda_pip_requirements(read_text(repo / name))
+    return {
+        "files": found,
+        "packaged": packaged,
+        "requirements": requirements_files(repo),
+        "conda_pip": conda,
+    }
+
+
+def requirement_names(repo: Path, filename: str, seen: set[str] | None = None) -> set[str]:
+    """Package names a requirements file asks for on every platform, following -r includes."""
+    seen = set() if seen is None else seen
+    path = (repo / filename).resolve()
+    if str(path) in seen:
+        return set()
+    seen.add(str(path))
+    names = set()
+    for line in read_text(path).splitlines():
+        line = line.split(" #")[0].strip()
+        include = re.match(r"(-r|--requirement)[\s=]+(\S+)", line)
+        if include:
+            names |= requirement_names(path.parent, include[2], seen)
+        else:
+            names |= names_in([line])
+    return names
+
+
+def names_in(requirements: list[str]) -> set[str]:
+    """Names of plain requirements; options, paths, bare URLs and marked lines are skipped."""
+    names = set()
+    for line in requirements:
+        match = re.match(r"([A-Za-z0-9][A-Za-z0-9._-]*)\s*(\[[^\]]*\])?\s*($|[=<>!~@])", line)
+        if match and ";" not in line:
+            names.add(normalize_name(match[1]))
+    return names
+
+
+def declared_dependencies(repo: Path, plan: dict) -> set[str]:
+    names = set()
+    for filename in plan["requirements"]:
+        names |= requirement_names(repo, filename)
+    if plan["packaged"]:
+        names |= names_in(load_pyproject(repo).get("project", {}).get("dependencies", []))
+    if not plan["requirements"] and not plan["packaged"]:
+        names |= names_in(plan["conda_pip"])
+    return names
+
+
+def importable(name: str) -> bool:
+    return name.isidentifier() and not name.startswith("_") and name not in NOT_PACKAGES
+
+
+def source_packages(repo: Path) -> list[str]:
+    return sorted(
+        {
+            path.parent.name
+            for pattern in ("*/__init__.py", "src/*/__init__.py")
+            for path in repo.glob(pattern)
+            if importable(path.parent.name)
+        }
+    )
+
+
+def import_targets(repo: Path, top_level: list[str], project: str) -> list[str]:
+    """The modules the repository's own package should provide.
+
+    Build backends other than setuptools do not record them, so they are then read from the source
+    tree: everything under src/, else the package named like the project, else every package.
+    """
+    declared = sorted({name for name in top_level if importable(name)})
+    if declared:
+        return declared
+    packages = source_packages(repo)
+    in_src = [name for name in packages if (repo / "src" / name).is_dir()]
+    named = [name for name in packages if name.lower() == normalize_name(project).replace("-", "_")]
+    return in_src or named or packages
+
+
+def classify_failure(log: str) -> str:
+    for reason, pattern in FAILURE_REASONS:
+        if re.search(pattern, log):
+            return reason
+    return "other"
+
+
+def run(command: list[str], timeout: int, cwd: Path, env: dict | None = None):
+    """Return (exit code, combined output). The exit code is None on timeout."""
+    process = subprocess.Popen(
+        command,
+        cwd=cwd,
+        env=env,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        errors="replace",
+        start_new_session=True,
+    )
+    try:
+        output, _ = process.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, 9)
+        output, _ = process.communicate()
+        return None, output
+    return process.returncode, output
+
+
+def clone(spec: dict, repo: Path) -> tuple[str | None, str]:
+    """Return (commit, log). The commit is None if the clone failed."""
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1"}
+    commands = [["git", "clone", "--quiet", "--depth", "1", spec["repo_url"], str(repo)]]
+    if spec.get("commit"):
+        commands += [
+            ["git", "-C", str(repo), "fetch", "--quiet", "--depth", "1", "origin", spec["commit"]],
+            ["git", "-C", str(repo), "checkout", "--quiet", spec["commit"]],
+        ]
+    for command in commands:
+        code, output = run(command, CLONE_TIMEOUT, repo.parent, env)
+        if code != 0:
+            return None, output or "clone timed out"
+    return run(["git", "-C", str(repo), "rev-parse", "HEAD"], 60, repo)[1].strip(), ""
+
+
+def allows(specifier: str, version: str) -> bool:
+    """Whether a requires-python specifier admits some patch release of a "3.x" version."""
+    minor = tuple(map(int, version.split(".")))
+    for clause in specifier.split(","):
+        match = re.match(r"\s*(>=|<=|==|!=|~=|>|<)\s*(\d+(\.\d+)*)(\.\*)?", clause)
+        if not match:
+            continue
+        operator, parts = match[1], tuple(map(int, match[2].split(".")))
+        bound = (*parts, 0)[:2]
+        patch_given = len(parts) > 2
+        if operator == ">=" and minor < bound:
+            return False
+        if operator == ">" and (minor < bound or (minor == bound and not patch_given)):
+            return False
+        if operator == "<=" and minor > bound:
+            return False
+        if operator == "<" and (minor > bound or (minor == bound and not any(parts[2:]))):
+            return False
+        if operator == "==" and minor != bound:
+            return False
+        if operator == "!=" and minor == bound and not patch_given:
+            return False
+        if operator == "~=" and (minor[0] != bound[0] or (not patch_given and minor < bound)):
+            return False
+        if operator == "~=" and patch_given and minor != bound:
+            return False
+    return True
+
+
+def python_request(repo: Path, plan: dict, recipe: dict) -> str:
+    """The recipe's Python, else one the repository pins, else the default."""
+    if "python" in recipe:
+        return recipe["python"]
+    for name in ("environment.yml", "environment.yaml"):
+        pin = re.search(r"^\s*-\s*python\s*=+\s*(3\.\d+)", read_text(repo / name), re.MULTILINE)
+        if pin:
+            return pin[1]
+    pin = re.match(r"\s*(3\.\d+)", read_text(repo / ".python-version"))
+    if pin:
+        return pin[1]
+    if plan["packaged"]:
+        requires = load_pyproject(repo).get("project", {}).get("requires-python")
+        if requires:
+            return next((v for v in PYTHON_PREFERENCE if allows(requires, v)), requires)
+    return PYTHON_PREFERENCE[0]
+
+
+def install(repo: Path, venv: Path, plan: dict, recipe: dict) -> tuple[int | None, str]:
+    log = ""
+
+    def step(command: list[str], env: dict | None = None):
+        nonlocal log
+        code, output = run(command, INSTALL_TIMEOUT, repo, env)
+        log += f"$ {' '.join(command)}\n{output}\n"
+        return code
+
+    if recipe.get("apt"):
+        for command in (["update"], ["install", "-y", "--no-install-recommends", *recipe["apt"]]):
+            code = step(["sudo", "apt-get", *command])
+            if code != 0:
+                return code, log
+    code = step(["uv", "venv", "--python", python_request(repo, plan, recipe), str(venv)])
+    if code != 0:
+        return code, log
+
+    # Like pip, and unlike uv by default, consider every configured index for every package.
+    env = {
+        **os.environ,
+        "VIRTUAL_ENV": str(venv),
+        "UV_TORCH_BACKEND": "cpu",
+        "UV_INDEX_STRATEGY": "unsafe-best-match",
+    }
+    pip = ["uv", "pip", "install", "--python", str(venv / "bin" / "python")]
+    options = []
+    for field, flag in (("overrides", "--override"), ("build_constraints", "--build-constraint")):
+        if recipe.get(field):
+            path = venv / f"{field}.txt"
+            path.write_text("\n".join(recipe[field]) + "\n")
+            options += [flag, str(path)]
+    if recipe.get("pre_install"):
+        code = step([*pip, *options, *recipe["pre_install"]], env)
+        if code != 0:
+            return code, log
+    if recipe.get("no_build_isolation"):
+        options.append("--no-build-isolation")
+
+    targets = [arg for name in plan["requirements"] for arg in ("-r", name)]
+    if plan["packaged"]:
+        targets += ["-e", "."]
+    if not targets:
+        targets = plan["conda_pip"]
+    return step([*pip, *options, *targets, *recipe.get("extra", [])], env), log
+
+
+# Runs in the target environment to find what was installed.
+INSPECT = """
+import importlib.metadata as metadata, json, sys
+repo_uri, installed, top_level, project = sys.argv[1], [], [], None
+for dist in metadata.distributions():
+    installed.append(dist.metadata["Name"])
+    url = json.loads(dist.read_text("direct_url.json") or "{}").get("url", "")
+    if url.rstrip("/") == repo_uri:
+        project = dist.metadata["Name"]
+        top_level += (dist.read_text("top_level.txt") or "").split()
+print(json.dumps({"installed": installed, "top_level": top_level, "project": project}))
+"""
+
+IMPORT = """
+import importlib, json, sys
+module = importlib.import_module(sys.argv[1])
+paths = [getattr(module, "__file__", None), *getattr(module, "__path__", [])]
+print("\\nIMPORTED " + json.dumps([p for p in paths if p]))
+"""
+
+
+def import_from_repo(python: Path, module: str, repo: Path, cwd: Path) -> str | None:
+    """Return None if the module imports from the repository, otherwise what went wrong."""
+    code, output = run([str(python), "-I", "-c", IMPORT, module], IMPORT_TIMEOUT, cwd)
+    lines = [line for line in output.splitlines() if line.startswith("IMPORTED ")]
+    if code != 0 or not lines:
+        return output[-1000:] or f"import exited with {code}"
+    paths = json.loads(lines[-1].removeprefix("IMPORTED "))
+    if not any(Path(path).resolve().is_relative_to(repo.resolve()) for path in paths):
+        return f"{module} resolved outside the repository: {paths}"
+    return None
+
+
+def check(spec: dict) -> dict:
+    """Clone, install and import. "outcome" is the furthest point reached.
+
+    clone_failed, no_install_file, conda_only, install_failed, import_failed,
+    deps_installed (nothing of the repository's own to import) or imports.
+    """
+    recipe = validate_recipe(spec.get("recipe") or {})
+    workdir = Path(spec.get("workdir", "/tmp/repairgym"))
+    shutil.rmtree(workdir, ignore_errors=True)
+    workdir.mkdir(parents=True)
+    repo, venv, empty = workdir / "repo", workdir / "venv", workdir / "empty"
+    empty.mkdir()
+    result = {"commit": None, "reason": None, "files": [], "modules": [], "log": ""}
+
+    def done(outcome: str, reason: str | None = None, log: str = "") -> dict:
+        return {**result, "outcome": outcome, "reason": reason, "log": log[-LOG_CHARS:]}
+
+    result["commit"], log = clone(spec, repo)
+    if not result["commit"]:
+        return done("clone_failed", log=log)
+    plan = detect(repo)
+    result["files"] = plan["files"]
+    if not (plan["packaged"] or plan["requirements"] or plan["conda_pip"]):
+        conda = any(name.startswith("environment.") for name in plan["files"])
+        return done("conda_only" if conda else "no_install_file")
+    declared = declared_dependencies(repo, plan)
+
+    code, log = install(repo, venv, plan, recipe)
+    if code != 0:
+        return done("install_failed", "timeout" if code is None else classify_failure(log), log)
+
+    python = venv / "bin" / "python"
+    code, output = run([str(python), "-I", "-c", INSPECT, repo.resolve().as_uri()], 120, empty)
+    if code != 0:
+        return done("install_failed", "broken_environment", log + output)
+    environment = json.loads(output.splitlines()[-1])
+    missing = declared - {normalize_name(name) for name in environment["installed"]}
+    if missing:
+        return done("install_failed", "declared_dependency_missing", f"{log}\nmissing: {missing}")
+    if not plan["packaged"]:
+        return done("deps_installed", log=log)
+    if not environment["project"]:
+        return done("install_failed", "repository_package_missing", log)
+
+    modules = import_targets(repo, environment["top_level"], environment["project"])
+    result["modules"] = modules
+    if not modules:
+        return done("deps_installed", log=log)
+    errors = {name: import_from_repo(python, name, repo, empty) for name in modules}
+    errors = {name: error for name, error in errors.items() if error}
+    if errors:
+        text = "\n".join(f"import {name}:\n{error}" for name, error in errors.items())
+        return done("import_failed", classify_failure(text), text)
+    return done("imports", log=log)
+
+
+def main() -> None:
+    spec = json.loads(Path(sys.argv[1]).read_text())
+    print("\n" + RESULT_MARKER + json.dumps(check(spec)))
+
+
+if __name__ == "__main__":
+    main()
