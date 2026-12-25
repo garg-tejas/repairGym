@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="224" viewBox="0 0 760 224" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title>Older paper code installs less often</title>
+<rect width="760" height="224" fill="#ffffff"/>
+<text x="16" y="26" fill="#191919" font-size="15" font-weight="600">Older paper code installs less often</text>
+<text x="16" y="44" fill="#666666" font-size="12">Repositories with an install file whose dependencies installed in December 2026.</text>
+<line x1="200" y1="56" x2="200" y2="184" stroke="#e4e4e4"/>
+<text x="200" y="200" fill="#666666" font-size="12" text-anchor="middle">0%</text>
+<line x1="317.5" y1="56" x2="317.5" y2="184" stroke="#e4e4e4"/>
+<text x="317.5" y="200" fill="#666666" font-size="12" text-anchor="middle">25%</text>
+<line x1="435" y1="56" x2="435" y2="184" stroke="#e4e4e4"/>
+<text x="435" y="200" fill="#666666" font-size="12" text-anchor="middle">50%</text>
+<line x1="552.5" y1="56" x2="552.5" y2="184" stroke="#e4e4e4"/>
+<text x="552.5" y="200" fill="#666666" font-size="12" text-anchor="middle">75%</text>
+<line x1="670" y1="56" x2="670" y2="184" stroke="#e4e4e4"/>
+<text x="670" y="200" fill="#666666" font-size="12" text-anchor="middle">100%</text>
+<text x="190" y="75" fill="#191919" font-size="12" text-anchor="end">random, Oct 2023</text>
+<rect x="200" y="63" width="225.6" height="16" fill="#257de0"><title>random, Oct 2023: 36/75 = 48% (95% CI 37% to 59%)</title></rect>
+<path d="M374.2 67v8M374.2 71H477.9M477.9 67v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="75" fill="#191919" font-size="12">36/75</text>
+<text x="190" y="107" fill="#191919" font-size="12" text-anchor="end">random, Oct 2026</text>
+<rect x="200" y="95" width="401.8" height="16" fill="#257de0"><title>random, Oct 2026: 53/62 = 85% (95% CI 75% to 92%)</title></rect>
+<path d="M550.9 99v8M550.9 103H633.2M633.2 99v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="107" fill="#191919" font-size="12">53/62</text>
+<text x="190" y="139" fill="#191919" font-size="12" text-anchor="end">popular, 2023</text>
+<rect x="200" y="127" width="277.3" height="16" fill="#257de0"><title>popular, 2023: 59/100 = 59% (95% CI 49% to 68%)</title></rect>
+<path d="M431.2 131v8M431.2 135H520.2M520.2 131v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="139" fill="#191919" font-size="12">59/100</text>
+<text x="190" y="171" fill="#191919" font-size="12" text-anchor="end">popular, 2026</text>
+<rect x="200" y="159" width="371.3" height="16" fill="#257de0"><title>popular, 2026: 79/100 = 79% (95% CI 70% to 86%)</title></rect>
+<path d="M529.1 163v8M529.1 167H603.4M603.4 163v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="171" fill="#191919" font-size="12">79/100</text>
+<text x="200" y="216" fill="#666666" font-size="11">Lines are 95% Wilson intervals.</text>
+</svg>

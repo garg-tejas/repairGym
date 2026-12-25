@@ -10,7 +10,9 @@ _lock = threading.Lock()
 def read(path: Path) -> list[dict]:
     if not path.exists():
         return []
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    with _lock:
+        lines = path.read_text().splitlines()
+    return [json.loads(line) for line in lines if line.strip()]
 
 
 def append(path: Path, record: dict) -> None:

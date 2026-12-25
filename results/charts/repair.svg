@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="266" viewBox="0 0 760 266" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title>Failed installs repaired, by model</title>
+<rect width="760" height="266" fill="#ffffff"/>
+<text x="16" y="26" fill="#191919" font-size="15" font-weight="600">Failed installs repaired, by model</text>
+<text x="16" y="44" fill="#666666" font-size="12">Same 50 tasks, 15 steps, one run each. Passing the check does not mean experiments run.</text>
+<rect x="200" y="56" width="10" height="10" fill="#257de0"/>
+<text x="216" y="65" fill="#191919" font-size="12">without search</text>
+<rect x="350" y="56" width="10" height="10" fill="#f47230"/>
+<text x="366" y="65" fill="#191919" font-size="12">with search</text>
+<line x1="200" y1="76" x2="200" y2="226" stroke="#e4e4e4"/>
+<text x="200" y="242" fill="#666666" font-size="12" text-anchor="middle">0%</text>
+<line x1="317.5" y1="76" x2="317.5" y2="226" stroke="#e4e4e4"/>
+<text x="317.5" y="242" fill="#666666" font-size="12" text-anchor="middle">25%</text>
+<line x1="435" y1="76" x2="435" y2="226" stroke="#e4e4e4"/>
+<text x="435" y="242" fill="#666666" font-size="12" text-anchor="middle">50%</text>
+<line x1="552.5" y1="76" x2="552.5" y2="226" stroke="#e4e4e4"/>
+<text x="552.5" y="242" fill="#666666" font-size="12" text-anchor="middle">75%</text>
+<line x1="670" y1="76" x2="670" y2="226" stroke="#e4e4e4"/>
+<text x="670" y="242" fill="#666666" font-size="12" text-anchor="middle">100%</text>
+<text x="190" y="104" fill="#191919" font-size="12" text-anchor="end">DeepSeek-V4.1-Flash</text>
+<rect x="200" y="83" width="225.6" height="16" fill="#257de0"><title>DeepSeek-V4.1-Flash: 24/50 = 48% (95% CI 35% to 61%)</title></rect>
+<path d="M363.5 87v8M363.5 91H489.0M489.0 87v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="95" fill="#191919" font-size="12">24/50</text>
+<rect x="200" y="101" width="216.2" height="16" fill="#f47230"><title>DeepSeek-V4.1-Flash: 23/50 = 46% (95% CI 33% to 60%)</title></rect>
+<path d="M355.0 105v8M355.0 109H480.1M480.1 105v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="113" fill="#191919" font-size="12">23/50</text>
+<text x="190" y="154" fill="#191919" font-size="12" text-anchor="end">GLM-5.3-Flash</text>
+<rect x="200" y="133" width="197.4" height="16" fill="#257de0"><title>GLM-5.3-Flash: 21/50 = 42% (95% CI 29% to 56%)</title></rect>
+<path d="M338.1 137v8M338.1 141H462.1M462.1 137v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="145" fill="#191919" font-size="12">21/50</text>
+<rect x="200" y="151" width="206.8" height="16" fill="#f47230"><title>GLM-5.3-Flash: 22/50 = 44% (95% CI 31% to 58%)</title></rect>
+<path d="M346.5 155v8M346.5 159H471.2M471.2 155v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="163" fill="#191919" font-size="12">22/50</text>
+<text x="190" y="204" fill="#191919" font-size="12" text-anchor="end">Qwen3.5-9B</text>
+<rect x="200" y="183" width="75.2" height="16" fill="#257de0"><title>Qwen3.5-9B: 8/50 = 16% (95% CI 8% to 29%)</title></rect>
+<path d="M239.2 187v8M239.2 191H334.0M334.0 187v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="195" fill="#191919" font-size="12">8/50</text>
+<rect x="200" y="201" width="103.4" height="16" fill="#f47230"><title>Qwen3.5-9B: 11/50 = 22% (95% CI 13% to 35%)</title></rect>
+<path d="M259.9 205v8M259.9 209H365.6M365.6 205v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="213" fill="#191919" font-size="12">11/50</text>
+<text x="200" y="258" fill="#666666" font-size="11">Lines are 95% Wilson intervals.</text>
+</svg>

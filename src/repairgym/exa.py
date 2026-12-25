@@ -4,7 +4,7 @@ import os
 
 import httpx
 
-from repairgym.http import RateLimiter, request
+from repairgym.web import RateLimiter, request
 
 # The account limit is 10 requests per second.
 LIMITER = RateLimiter(per_second=8)

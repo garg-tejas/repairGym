@@ -2,6 +2,8 @@
 
 from collections import Counter
 
+from repairgym.check import same_version
+
 # E2B list prices in USD per second, used only to estimate cost.
 USD_PER_CPU_SECOND = 0.000014
 USD_PER_GIB_SECOND = 0.0000045
@@ -156,30 +158,100 @@ def cohort_report(cohorts: list[tuple[str, str, list[dict], list[dict]]]) -> str
     return "\n\n".join(parts) + "\n"
 
 
-def repair_report(episodes: list[dict]) -> str:
-    """Success with and without search, over the tasks both arms attempted."""
-    finished = [e for e in episodes if e["error"] is None]
-    parts = ["# Repair report"]
-    for model in sorted({e["model"] for e in finished}):
-        arms = {
-            search: {
-                e["repo_url"]: e["reward"] > 0
-                for e in finished
-                if e["model"] == model and e["search"] is search
-            }
-            for search in (True, False)
-        }
-        rows = [
-            [label, proportion(sum(arms[search].values()), len(arms[search]))]
-            for label, search in (("with search", True), ("without search", False))
-        ]
-        both = arms[True].keys() & arms[False].keys()
-        only_with = sum(arms[True][t] and not arms[False][t] for t in both)
-        only_without = sum(arms[False][t] and not arms[True][t] for t in both)
-        parts += [
-            f"## {model}",
-            table(["Arm", "Repaired (95% CI)"], rows),
-            f"Paired tasks: {len(both)}. Repaired only with search: {only_with}; "
-            f"only without: {only_without}.",
-        ]
-    return "\n\n".join(parts) + "\n"
+def changed_pins(grade: dict) -> list[str]:
+    """Exactly pinned dependencies that were installed at another version."""
+    return [
+        name
+        for name, pinned in grade["pins"].items()
+        if name in grade["versions"] and not same_version(pinned, grade["versions"][name])
+    ]
+
+
+def finished_episodes(tasks: list[dict], episodes: list[dict]) -> tuple[dict, list, list[str]]:
+    """Episodes by (repository, model, search), the arms, and the tasks every arm finished."""
+    finished = {(e["repo_url"], e["model"], e["search"]): e for e in episodes if e["error"] is None}
+    arms = sorted({key[1:] for key in finished})
+    common = [
+        t["repo_url"] for t in tasks if all((t["repo_url"], *arm) in finished for arm in arms)
+    ]
+    return finished, arms, common
+
+
+def repaired_by_arm(tasks: list[dict], episodes: list[dict]) -> dict[tuple, tuple[int, int]]:
+    finished, arms, common = finished_episodes(tasks, episodes)
+    return {
+        arm: (sum(finished[url, *arm]["reward"] > 0 for url in common), len(common)) for arm in arms
+    }
+
+
+def repair_report(tasks: list[dict], episodes: list[dict]) -> str:
+    """Success per model with and without search, on the tasks that every arm finished."""
+    finished, arms, common = finished_episodes(tasks, episodes)
+
+    def repaired(url: str, arm: tuple) -> bool:
+        return finished[url, *arm]["reward"] > 0
+
+    rows, paired = [], []
+    for model, search in arms:
+        mine = [finished[url, model, search] for url in common]
+        good = [e for e in mine if e["reward"] > 0]
+        cost = sum(e["usage"].get("usd_model", 0) for e in mine)
+        rows.append(
+            [
+                model,
+                "yes" if search else "no",
+                sum(e["usage"].get("searches", 0) > 0 for e in mine) if search else "-",
+                sum(e["grade"] is not None for e in mine),
+                proportion(len(good), len(mine)),
+                sum(e["grade"]["outcome"] == "imports" for e in good),
+                sum(not changed_pins(e["grade"]) for e in good),
+                f"${cost / len(mine):.4f}" if mine else "-",
+            ]
+        )
+    for model in sorted({model for model, _ in arms}):
+        if (model, True) in arms and (model, False) in arms:
+            won = [repaired(url, (model, True)) for url in common]
+            lost = [repaired(url, (model, False)) for url in common]
+            paired.append(
+                f"- {model}: repaired only with search "
+                f"{sum(a and not b for a, b in zip(won, lost, strict=True))}, only without "
+                f"{sum(b and not a for a, b in zip(won, lost, strict=True))}"
+            )
+    by_any = sum(any(repaired(url, arm) for arm in arms) for url in common)
+    total = {
+        key: sum(e["usage"].get(key, 0) for e in episodes) for key in ("usd_model", "searches")
+    }
+    errors = sum(e["error"] is not None for e in episodes)
+    regraded = [e for e in episodes if e.get("regraded")]
+    reversed_passes = sum(e["reward"] == 0 for e in regraded)
+    return (
+        "\n\n".join(
+            [
+                "# Repair report",
+                f"Tasks: {len(tasks)}. Tasks finished by every arm, which the table uses: "
+                f"{len(common)}. Tasks repaired by at least one arm: {by_any}.",
+                table(
+                    [
+                        "Model",
+                        "Search",
+                        "Tasks it searched on",
+                        "Submitted",
+                        "Repaired (95% CI)",
+                        "of which the package imports",
+                        "of which no exact pin changed",
+                        "Model cost per task",
+                    ],
+                    rows,
+                ),
+                f"Passing episodes graded again after the check was changed: {len(regraded)}, "
+                f"of which {reversed_passes} no longer pass.",
+                "## With against without search, same tasks",
+                "\n".join(paired) or "No model has both arms.",
+                "## Spending",
+                f"Model ${total['usd_model']:.2f}, {total['searches']} searches, "
+                f"{sum(e['seconds'] for e in episodes) / 3600:.1f} hours of episodes, "
+                f"{errors} failed attempts that were run again.",
+            ]
+        )
+        + "\n"
+    )

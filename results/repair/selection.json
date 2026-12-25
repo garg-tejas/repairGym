@@ -1,0 +1,16 @@
+{
+  "rule": "Failures from random-2026-10, random-2023-10, popular-2026, popular-2023, shuffled with seed 0, taken until 50 still failed at the same commit.",
+  "failures": 122,
+  "excluded": {
+    "the repository's package layout is rejected by the build": 4,
+    "an install file in the repository cannot be parsed": 11,
+    "needs a GPU": 4,
+    "a dependency shadows the repository's own module": 2,
+    "the repository imports a module of its own that it does not ship": 1,
+    "the repository lacks files or has broken packaging metadata": 6
+  },
+  "eligible": 94,
+  "tried": 50,
+  "passed_without_a_recipe": 0,
+  "chosen": 50
+}

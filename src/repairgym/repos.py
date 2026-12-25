@@ -5,7 +5,7 @@ import re
 import httpx
 
 from repairgym.exa import Exa
-from repairgym.http import request
+from repairgym.web import request
 
 GITHUB_LINK = re.compile(r"github\.com/([A-Za-z0-9-]+)/([A-Za-z0-9._-]+)", re.IGNORECASE)
 NOT_OWNERS = {"topics", "collections", "sponsors", "orgs", "features", "apps", "marketplace"}

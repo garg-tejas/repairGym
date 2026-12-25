@@ -3,7 +3,7 @@ from datetime import date
 import httpx
 import pytest
 
-from repairgym import exa, http, papers, repos
+from repairgym import exa, papers, repos, web
 
 PAPER = {
     "arxiv_id": "2610.01234",
@@ -18,7 +18,7 @@ ACCOUNT_LIMITER = exa.LIMITER
 @pytest.fixture(autouse=True)
 def no_waiting(monkeypatch):
     for module in (exa, papers):
-        monkeypatch.setattr(module, "LIMITER", http.RateLimiter(1e9))
+        monkeypatch.setattr(module, "LIMITER", web.RateLimiter(1e9))
 
 
 def test_github_links_are_reduced_to_repository_roots():
@@ -96,7 +96,7 @@ def test_resolve_does_not_search_when_the_author_link_verifies():
 
 def test_rate_limiter_spaces_requests():
     now, waits = [100.0], []
-    limiter = http.RateLimiter(8, clock=lambda: now[0], sleep=waits.append)
+    limiter = web.RateLimiter(8, clock=lambda: now[0], sleep=waits.append)
     for _ in range(3):
         limiter.wait()
     assert waits == [0.125, 0.25]
@@ -119,7 +119,7 @@ def test_requests_back_off_on_rate_limits():
     def handler(request):
         return replies.pop(0) if replies else httpx.Response(200)
 
-    response = http.request(client(handler), "GET", "https://x.test", sleep=waits.append)
+    response = web.request(client(handler), "GET", "https://x.test", sleep=waits.append)
     assert response.status_code == 200 and waits == [7.0, 2]
 
 

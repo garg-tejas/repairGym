@@ -10,7 +10,7 @@ from repairgym.env import RepairEnv
 
 
 class RepairAction(Action):
-    tool: Literal["shell", "search", "submit"]
+    tool: Literal["shell", "search", "try_recipe", "submit"]
     command: str = ""
     query: str = ""
     recipe: dict[str, Any] = {}
@@ -44,7 +44,12 @@ class OpenRepairEnv(Environment[RepairAction, RepairObservation, RepairState]):
     def step(
         self, action: RepairAction, timeout_s: float | None = None, **kwargs: Any
     ) -> RepairObservation:
-        value = {"shell": action.command, "search": action.query, "submit": action.recipe}
+        value = {
+            "shell": action.command,
+            "search": action.query,
+            "try_recipe": action.recipe,
+            "submit": action.recipe,
+        }
         observation = getattr(self.env, action.tool)(value[action.tool])
         self._state.step_count = self.env.steps
         return RepairObservation(

@@ -7,7 +7,7 @@ from datetime import date
 
 import httpx
 
-from repairgym.http import RateLimiter, request
+from repairgym.web import RateLimiter, request
 
 API = "https://export.arxiv.org/api/query"
 DAILY_PAPERS = "https://huggingface.co/api/daily_papers"

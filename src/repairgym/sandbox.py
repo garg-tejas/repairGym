@@ -1,6 +1,7 @@
 """Disposable E2B sandboxes, and running the check inside one."""
 
 import json
+import shlex
 import threading
 from collections.abc import Callable
 from contextlib import contextmanager
@@ -8,7 +9,7 @@ from pathlib import Path
 from typing import Protocol
 
 from repairgym import check
-from repairgym.http import RateLimiter
+from repairgym.web import RateLimiter
 
 TEMPLATE = "repairgym-4g"
 CPUS = 2
@@ -55,6 +56,8 @@ class E2BSandbox:
         return result.exit_code, result.stdout + result.stderr
 
     def write(self, path: str, text: str) -> None:
+        # The files API cannot overwrite a file in /tmp that a command user owns.
+        self.run(f"rm -f {shlex.quote(path)}", 30)
         self._sandbox.files.write(path, text)
 
     def kill(self) -> None:
@@ -109,11 +112,11 @@ def build_template(name: str = TEMPLATE) -> None:
     )
 
 
-def run_check(sandbox: Sandbox, spec: dict) -> dict:
+def run_check(sandbox: Sandbox, spec: dict, timeout: int = CHECK_TIMEOUT) -> dict:
     """Run check.py in the sandbox. Raises RuntimeError if it did not report a result."""
     sandbox.write(SCRIPT_PATH, Path(check.__file__).read_text())
     sandbox.write(SPEC_PATH, json.dumps(spec))
-    code, output = sandbox.run(f"python3 {SCRIPT_PATH} {SPEC_PATH}", CHECK_TIMEOUT)
+    code, output = sandbox.run(f"python3 {SCRIPT_PATH} {SPEC_PATH}", timeout)
     lines = [line for line in output.splitlines() if line.startswith(check.RESULT_MARKER)]
     if code != 0 or not lines:
         raise RuntimeError(f"check did not finish (exit {code}): {output[-1000:]}")

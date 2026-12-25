@@ -3,20 +3,20 @@
 import argparse
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
 import httpx
 
-from repairgym import agent, audit, papers, records, report, repos, sandbox
-from repairgym.env import MAX_STEPS, RepairEnv
+from repairgym import agent, audit, charts, papers, records, report, repos, sandbox, tasks
+from repairgym.env import MAX_SEARCHES, MAX_STEPS, SUCCESS, RepairEnv
 from repairgym.exa import Exa
 
 KEYS_HINT = "Keys are read from E2B_API_KEY, EXA_API_KEY and, for repair, HF_TOKEN."
 
 
-def new_papers_file(run_dir: Path) -> Path:
-    path = run_dir / "papers.jsonl"
+def new_file(path: Path) -> Path:
     if path.exists():
         sys.exit(f"{path} already exists; use a new --dir to draw another sample")
     return path
@@ -29,7 +29,7 @@ def save_selection(path: Path, chosen: list[dict], rule: str) -> None:
 
 
 def collect(args: argparse.Namespace) -> None:
-    path = new_papers_file(args.dir)
+    path = new_file(args.dir / "papers.jsonl")
     with httpx.Client(timeout=90, follow_redirects=True) as client:
         window = papers.fetch_window(args.start, args.end, client)
     chosen = papers.sample(window, args.count, args.seed)
@@ -43,7 +43,7 @@ def collect(args: argparse.Namespace) -> None:
 
 
 def collect_popular(args: argparse.Namespace) -> None:
-    path = new_papers_file(args.dir)
+    path = new_file(args.dir / "papers.jsonl")
     with httpx.Client(timeout=90, follow_redirects=True) as client:
         upvotes = {}
         for month in args.months:
@@ -120,30 +120,110 @@ def write_report(args: argparse.Namespace) -> None:
         records.read(args.dir / "repos.jsonl"),
         records.read(args.dir / "audit.jsonl"),
     )
-    episodes = records.read(args.dir / "episodes.jsonl")
-    if episodes:
-        text += "\n" + report.repair_report(episodes)
     (args.dir / "report.md").write_text(text)
     print(text)
 
 
+def select_tasks(args: argparse.Namespace) -> None:
+    """Take failures in shuffled order until enough of them still fail with an empty recipe."""
+    path = new_file(args.dir / "tasks.jsonl")
+    results = [r for d in args.sources for r in report.latest(records.read(d / "audit.jsonl"))]
+    candidates, excluded = tasks.eligible(results)
+    chosen, passed, tried = [], 0, 0
+    queue = tasks.shuffled(candidates, args.seed)
+
+    def still_fails(task: dict) -> bool:
+        spec = {"repo_url": task["repo_url"], "commit": task["commit"]}
+        with sandbox.opened(lambda: sandbox.E2BSandbox(args.template)) as box:
+            return sandbox.run_check(box, spec)["outcome"] not in SUCCESS
+
+    with ThreadPoolExecutor(audit.DEFAULT_CONCURRENCY) as pool:
+        while queue and len(chosen) < args.count:
+            batch = queue[: args.count - len(chosen)]
+            queue = queue[len(batch) :]
+            for task, fails in zip(batch, pool.map(still_fails, batch), strict=True):
+                tried += 1
+                passed += not fails
+                if fails:
+                    chosen.append(task)
+    for task in chosen:
+        records.append(path, task)
+    selection = {
+        "rule": f"Failures from {', '.join(d.name for d in args.sources)}, shuffled with seed "
+        f"{args.seed}, taken until {args.count} still failed at the same commit.",
+        "failures": len(candidates) + sum(excluded.values()),
+        "excluded": dict(excluded),
+        "eligible": len(candidates),
+        "tried": tried,
+        "passed_without_a_recipe": passed,
+        "chosen": len(chosen),
+    }
+    (args.dir / "selection.json").write_text(json.dumps(selection, indent=2) + "\n")
+    print(json.dumps(selection, indent=2))
+
+
+def write_repair_report(run_dir: Path) -> None:
+    todo = records.read(run_dir / "tasks.jsonl")
+    text = report.repair_report(todo, records.read(run_dir / "episodes.jsonl"))
+    (run_dir / "report.md").write_text(text)
+    print(text)
+
+
+def regrade(args: argparse.Namespace) -> None:
+    """Grade every passing recipe again in fresh sandboxes, after the check has changed."""
+    path = args.dir / "episodes.jsonl"
+    episodes = records.read(path)
+    commits = {t["repo_url"]: t["commit"] for t in records.read(args.dir / "tasks.jsonl")}
+
+    def key(episode: dict) -> str:
+        url = episode["repo_url"]
+        spec = {"repo_url": url, "commit": commits[url], "recipe": episode["recipe"]}
+        return json.dumps(spec, sort_keys=True)
+
+    def grade(spec: str) -> dict:
+        with sandbox.opened(lambda: sandbox.E2BSandbox(args.template)) as box:
+            return sandbox.run_check(box, json.loads(spec))
+
+    passed = [e for e in episodes if e["error"] is None and e["reward"] > 0]
+    specs = sorted({key(e) for e in passed})
+    with ThreadPoolExecutor(args.concurrency) as pool:
+        grades = dict(zip(specs, pool.map(grade, specs), strict=True))
+    for episode in passed:
+        result = grades[key(episode)]
+        episode |= {"grade": result, "reward": float(result["outcome"] in SUCCESS)}
+        episode["regraded"] = True
+        if not episode["reward"]:
+            print(f"{episode['repo_url']}: {result['outcome']} ({result['reason']})")
+    path.write_text("".join(json.dumps(e, sort_keys=True) + "\n" for e in episodes))
+    write_repair_report(args.dir)
+
+
+def draw(args: argparse.Namespace) -> None:
+    charts.write(args.results, args.out)
+
+
 def repair(args: argparse.Namespace) -> None:
-    search = Exa() if args.search else None
+    exa = Exa()
 
-    def make_env() -> RepairEnv:
-        return RepairEnv(lambda: sandbox.E2BSandbox(args.template), search, args.max_steps)
-
-    try:
-        agent.run_repairs(
-            report.latest(records.read(args.dir / "audit.jsonl")),
-            args.dir / "episodes.jsonl",
-            make_env,
-            agent.HuggingFaceModel(args.model),
-            args.model,
-            limit=args.limit,
+    def make_env(search: bool) -> RepairEnv:
+        return RepairEnv(
+            lambda: sandbox.E2BSandbox(args.template),
+            exa if search else None,
+            args.max_steps,
+            args.max_searches,
         )
-    finally:
-        sandbox.kill_all()
+
+    models = {name: agent.HuggingFaceModel(name) for name in args.models}
+    todo = records.read(args.dir / "tasks.jsonl")
+    agent.run_repairs(
+        todo[: args.limit],
+        [(models[name], name, search) for name in args.models for search in (True, False)],
+        args.dir / "episodes.jsonl",
+        make_env,
+        agent.Budget(args.max_model_usd, args.max_search_usd, args.max_sandbox_usd),
+        concurrency=args.concurrency,
+    )
+    write_repair_report(args.dir)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -175,6 +255,10 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_argument("dirs", nargs="+", type=Path)
     sub.add_argument("--out", type=Path, required=True)
 
+    sub = command("charts", draw, "draw the README charts from the result files", False)
+    sub.add_argument("--results", type=Path, default=Path("results"))
+    sub.add_argument("--out", type=Path, default=Path("results/charts"))
+
     sub = command("resolve", resolve, "find and verify code repositories")
     sub.add_argument("--max-repos", type=int, help="stop once this many are verified")
     sub.add_argument("--max-papers", type=int, help="stop once this many are looked up")
@@ -186,11 +270,27 @@ def build_parser() -> argparse.ArgumentParser:
 
     command("report", write_report, "write report.md")
 
-    sub = command("repair", repair, "let a model try to repair the failures")
-    sub.add_argument("--model", required=True, help="model id on Hugging Face Inference Providers")
-    sub.add_argument("--search", action=argparse.BooleanOptionalAction, required=True)
+    sub = command("tasks", select_tasks, "choose failures that a recipe might fix")
+    sub.add_argument("sources", nargs="+", type=Path, help="audited run directories")
+    sub.add_argument("--count", type=int, default=50)
+    sub.add_argument("--seed", type=int, default=0)
+    sub.add_argument("--template", default=sandbox.TEMPLATE)
+
+    sub = command("regrade", regrade, "grade the passing recipes again")
+    sub.add_argument("--concurrency", type=int, default=audit.DEFAULT_CONCURRENCY)
+    sub.add_argument("--template", default=sandbox.TEMPLATE)
+
+    sub = command("repair", repair, "let models repair the tasks, with and without search")
+    sub.add_argument(
+        "--models", nargs="+", required=True, help="Hugging Face model ids, optionally :provider"
+    )
+    sub.add_argument("--limit", type=int, help="only the first tasks")
     sub.add_argument("--max-steps", type=int, default=MAX_STEPS)
-    sub.add_argument("--limit", type=int)
+    sub.add_argument("--max-searches", type=int, default=MAX_SEARCHES)
+    sub.add_argument("--concurrency", type=int, default=audit.DEFAULT_CONCURRENCY)
+    sub.add_argument("--max-model-usd", type=float, required=True)
+    sub.add_argument("--max-search-usd", type=float, required=True)
+    sub.add_argument("--max-sandbox-usd", type=float, required=True)
     sub.add_argument("--template", default=sandbox.TEMPLATE)
     return parser
 

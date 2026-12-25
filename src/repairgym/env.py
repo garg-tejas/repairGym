@@ -6,25 +6,23 @@ with the submitted recipe. Nothing the agent does to its own sandbox reaches the
 
 import shlex
 from dataclasses import dataclass
-from pathlib import Path
 
 from repairgym import check, sandbox
 from repairgym.exa import Exa
 
 SUCCESS = {"imports", "deps_installed"}
 REPAIRABLE = {"install_failed", "import_failed"}
-MAX_STEPS = 30
-COMMAND_TIMEOUT = 600
-OUTPUT_CHARS = 4000
+MAX_STEPS = 15
+MAX_SEARCHES = 2
+COMMAND_TIMEOUT = 420
+OUTPUT_CHARS = 3000
 REPO_DIR = "/tmp/task"
 
 INSTRUCTIONS = """\
 A research code repository fails to install or import. Find an install recipe that fixes it.
-The repository is cloned at {repo_dir} in your sandbox. /tmp/check.py is the check that
-grades you; you can try a recipe with `python3 /tmp/check.py SPEC.json`, where SPEC.json holds
-{{"repo_url": ..., "commit": ..., "recipe": ..., "workdir": "/tmp/try"}}.
+The repository is cloned at {repo_dir} in your sandbox.
 
-Submit a recipe, a JSON object with any of these fields:
+A recipe is a JSON object with any of these fields:
   python              Python version, for example "3.9"
   apt                 Debian package names
   pre_install         requirements installed before the others (for build dependencies)
@@ -33,8 +31,16 @@ Submit a recipe, a JSON object with any of these fields:
   build_constraints   version limits for packages used to build other packages
   no_build_isolation  true to build against what is already installed
 Requirements are PyPI names with optional versions. URLs, paths and markers are rejected.
-The repository's files are never changed: every declared dependency must still be installed and
-its package must import from the repository. You have {max_steps} steps.
+
+How a recipe is checked: apt packages are installed, `uv venv` is created (the recipe's Python,
+else the repository's, else 3.11), then `pre_install`, then one `uv pip install` of the
+repository's requirements files and the repository itself (editable) plus `extra`, using CPU
+builds of PyTorch. Every declared dependency must end up installed and the package must import
+from the repository. The repository's files are never changed.
+
+Use `try_recipe` to run that check in your sandbox and see where it fails, then `submit` the
+recipe for grading in a fresh sandbox. You have {max_steps} steps. Only a submitted recipe can
+earn the reward, and only one can be submitted.{search_note}
 
 Repository: {repo_url}
 Commit: {commit}
@@ -58,10 +64,13 @@ class RepairEnv:
         factory: sandbox.Factory,
         search: Exa | None = None,
         max_steps: int = MAX_STEPS,
+        max_searches: int = MAX_SEARCHES,
     ):
         self.factory = factory
         self.search_client = search
         self.max_steps = max_steps
+        self.max_searches = max_searches
+        self.searches = 0
         self.task: dict | None = None
         self.box: sandbox.Sandbox | None = None
         self.steps = 0
@@ -72,15 +81,15 @@ class RepairEnv:
         if task["outcome"] not in REPAIRABLE:
             raise ValueError(f"nothing to repair: outcome is {task['outcome']}")
         self.close()
-        self.task, self.steps, self.done = task, 0, True
+        self.task, self.steps, self.searches, self.done = task, 0, 0, True
         box = self.box = sandbox.start(self.factory)
         try:
-            box.write(sandbox.SCRIPT_PATH, Path(check.__file__).read_text())
             url, commit = task["repo_url"], task["commit"]
             code, output = box.run(
                 f"set -e; git clone -q {shlex.quote(url)} {REPO_DIR}; cd {REPO_DIR}; "
                 f"git fetch -q --depth 1 origin {shlex.quote(commit)}; "
-                f"git checkout -q {shlex.quote(commit)}",
+                f"git checkout -q {shlex.quote(commit)}; "
+                "git submodule update -q --init --recursive --depth 1 || true",
                 COMMAND_TIMEOUT,
             )
             if code != 0:
@@ -89,7 +98,9 @@ class RepairEnv:
             self.close()
             raise
         self.done = False
-        return Observation(INSTRUCTIONS.format(max_steps=self.max_steps, repo_dir=REPO_DIR, **task))
+        note = f" You may search {self.max_searches} times." if self.search_client else ""
+        fields = {"max_steps": self.max_steps, "repo_dir": REPO_DIR, "search_note": note}
+        return Observation(INSTRUCTIONS.format(**fields, **task))
 
     def shell(self, command: str) -> Observation:
         self._spend_step()
@@ -100,9 +111,27 @@ class RepairEnv:
         self._spend_step()
         if not self.search_client:
             return self._observe("Search is not available in this episode.")
-        results = self.search_client.search(query, contents={"text": {"maxCharacters": 1200}})
+        if self.searches >= self.max_searches:
+            return self._observe("No searches left.")
+        self.searches += 1
+        results = self.search_client.search(
+            query, num_results=3, contents={"text": {"maxCharacters": 1200}}
+        )
         text = "\n\n".join(f"{r.get('title')}\n{r['url']}\n{r.get('text', '')}" for r in results)
         return self._observe(text[:OUTPUT_CHARS] or "No results.")
+
+    def try_recipe(self, recipe: dict) -> Observation:
+        """Run the check on a recipe in the exploration sandbox. This earns no reward."""
+        self._spend_step()
+        try:
+            check.validate_recipe(recipe)
+            result = sandbox.run_check(self.box, self._spec(recipe), COMMAND_TIMEOUT)
+        except ValueError as error:
+            return self._observe(f"Rejected: {error}")
+        except RuntimeError as error:
+            return self._observe(str(error)[-OUTPUT_CHARS:])
+        outcome = f"{result['outcome']} ({result['reason']})"
+        return self._observe(f"{outcome}\n{result['log'][-OUTPUT_CHARS:]}")
 
     def submit(self, recipe: dict) -> Observation:
         """Grade a recipe. A malformed one costs a step and can be corrected."""
@@ -112,9 +141,8 @@ class RepairEnv:
         except ValueError as error:
             return self._observe(f"Rejected: {error}")
         self.close()
-        spec = {"repo_url": self.task["repo_url"], "commit": self.task["commit"], "recipe": recipe}
         with sandbox.opened(self.factory) as grader:
-            result = sandbox.run_check(grader, spec)
+            result = sandbox.run_check(grader, self._spec(recipe))
         reward = float(result["outcome"] in SUCCESS and result["commit"] == self.task["commit"])
         return Observation(f"Graded: {result['outcome']}", True, reward, result)
 
@@ -128,6 +156,10 @@ class RepairEnv:
             sandbox.close(self.box)
             self.box = None
 
+    def _spec(self, recipe: dict) -> dict:
+        repo = {"repo_url": self.task["repo_url"], "commit": self.task["commit"]}
+        return repo | {"recipe": recipe}
+
     def _spend_step(self) -> None:
         if self.done or self.steps >= self.max_steps:
             raise RuntimeError("the episode is over; call reset")
@@ -137,4 +169,6 @@ class RepairEnv:
         self.done = self.steps >= self.max_steps
         if self.done:
             self.close()
-        return Observation(text, self.done)
+        left = self.max_steps - self.steps
+        warning = " The next one must be `submit`." if left == 1 else ""
+        return Observation(f"{text}\n[steps left: {left}]{warning}", self.done)

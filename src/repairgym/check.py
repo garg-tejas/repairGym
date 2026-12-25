@@ -12,6 +12,8 @@ import shutil
 import subprocess
 import sys
 import tomllib
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 RESULT_MARKER = "REPAIRGYM_RESULT "
@@ -37,6 +39,23 @@ NOT_PACKAGES = {
     "benchmark", "benchmarks", "experiment", "experiments", "build", "dist", "demo", "demos",
     "notebooks", "third_party", "thirdparty", "external",
 }  # fmt: skip
+
+# PyPI projects that are not what research code means by the name. A dependency's name alone
+# cannot tell them apart, and an unpinned one would otherwise pass.
+UNRELATED_PROJECTS = {
+    "apex": "a Pyramid web toolkit, not NVIDIA Apex",
+    "clip": "a clipboard manager, not OpenAI CLIP",
+    "emd": "empirical mode decomposition, not an earth mover's distance extension",
+    "models": "a database schema library",
+    "pymo": "MongoDB instrumentation, not the motion capture library",
+    "sam": "time series anomaly detection, not Segment Anything",
+    "utils": "an unrelated grab bag",
+}
+# "name==version" at the start of a requirements line or of a quoted string.
+EXACT_PIN = re.compile(
+    r"""(?:^|["'])[ \t-]*([A-Za-z0-9_.-]+)(?:\[[^\]\n]*\])?[ \t]*==[ \t]*([0-9][^\s;,#"'*]*)""",
+    re.MULTILINE,
+)
 
 # The first matching pattern wins, so specific causes come before generic ones.
 FAILURE_REASONS = [
@@ -200,6 +219,71 @@ def declared_dependencies(repo: Path, plan: dict) -> set[str]:
     if not plan["requirements"] and not plan["packaged"]:
         names |= names_in(plan["conda_pip"])
     return names
+
+
+def exact_pins(repo: Path, plan: dict) -> dict[str, str]:
+    """The exact versions asked for by the files that the check installs."""
+    texts = [read_text(repo / name) for name in plan["requirements"]]
+    if plan["packaged"]:
+        texts += [read_text(repo / name) for name in ("setup.py", "pyproject.toml")]
+    if not texts:
+        texts = plan["conda_pip"]
+    found = EXACT_PIN.findall("\n".join(texts))
+    return {normalize_name(name): version for name, version in found}
+
+
+def same_version(pinned: str, installed: str) -> bool:
+    """Ignores local labels such as +cpu, post-release spelling and trailing zeros."""
+
+    def normal(version: str) -> str:
+        version = version.split("+")[0].replace("-", ".post")
+        return re.sub(r"(\.0)+$", "", version)
+
+    return normal(pinned) == normal(installed)
+
+
+def release_numbers(version: str) -> tuple[int, ...]:
+    """The leading dotted numbers, without trailing zeros."""
+    match = re.match(r"\d+(\.\d+)*", version)
+    numbers = [int(part) for part in match[0].split(".")] if match else [0]
+    while numbers and not numbers[-1]:
+        numbers.pop()
+    return tuple(numbers)
+
+
+def pypi_versions(name: str) -> list[str]:
+    """Every version PyPI has released under a name; none if it has no such project."""
+    request = urllib.request.Request(
+        f"https://pypi.org/simple/{name}/",
+        headers={"Accept": "application/vnd.pypi.simple.v1+json"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return json.load(response)["versions"]
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return []
+        raise
+
+
+def wrong_packages(
+    names: set[str], pins: dict[str, str], installed: dict[str, str], released=pypi_versions
+) -> dict[str, str]:
+    """Installed packages that only share the name of what was asked for, and why.
+
+    Besides the known cases: a pin outside the whole range of versions PyPI ever released under
+    that name was written for some other project, so replacing it installs a different one.
+    """
+    wrong = {
+        name: UNRELATED_PROJECTS[name] for name in names & set(installed) & set(UNRELATED_PROJECTS)
+    }
+    for name, pinned in pins.items():
+        if name not in installed or same_version(pinned, installed[name]):
+            continue
+        versions = [release_numbers(version) for version in released(name)]
+        if versions and not min(versions) <= release_numbers(pinned) <= max(versions):
+            wrong.setdefault(name, f"PyPI never had a release near the pinned {pinned}")
+    return wrong
 
 
 def importable(name: str) -> bool:
@@ -404,14 +488,17 @@ def install(repo: Path, venv: Path, plan: dict, recipe: dict) -> tuple[int | Non
 # Runs in the target environment to find what was installed.
 INSPECT = """
 import importlib.metadata as metadata, json, sys
-repo_uri, installed, top_level, project = sys.argv[1], [], [], None
+repo_uri, installed, from_url, top_level, project = sys.argv[1], {}, [], [], None
 for dist in metadata.distributions():
-    installed.append(dist.metadata["Name"])
+    installed[dist.metadata["Name"]] = dist.version
     url = json.loads(dist.read_text("direct_url.json") or "{}").get("url", "")
+    if url:
+        from_url.append(dist.metadata["Name"])
     if url.rstrip("/") == repo_uri:
         project = dist.metadata["Name"]
         top_level += (dist.read_text("top_level.txt") or "").split()
-print(json.dumps({"installed": installed, "top_level": top_level, "project": project}))
+found = {"installed": installed, "from_url": from_url, "top_level": top_level, "project": project}
+print(json.dumps(found))
 """
 
 IMPORT = """
@@ -457,7 +544,15 @@ def check(spec: dict) -> dict:
     workdir.mkdir(parents=True)
     repo, venv, empty = workdir / "repo", workdir / "venv", workdir / "empty"
     empty.mkdir()
-    result = {"commit": None, "reason": None, "files": [], "modules": [], "log": ""}
+    result = {
+        "commit": None,
+        "reason": None,
+        "files": [],
+        "modules": [],
+        "log": "",
+        "versions": {},
+        "pins": {},
+    }
 
     def done(outcome: str, reason: str | None = None, log: str = "") -> dict:
         return {**result, "outcome": outcome, "reason": reason, "log": log[-LOG_CHARS:]}
@@ -471,6 +566,7 @@ def check(spec: dict) -> dict:
         conda = any(name.startswith("environment.") for name in plan["files"])
         return done("conda_only" if conda else "no_install_file")
     declared = declared_dependencies(repo, plan)
+    result["pins"] = exact_pins(repo, plan)
 
     code, log = install(repo, venv, plan, recipe)
     if code != 0:
@@ -481,7 +577,21 @@ def check(spec: dict) -> dict:
     if code != 0:
         return done("install_failed", "broken_environment", log + output)
     environment = json.loads(output.splitlines()[-1])
-    missing = declared - {normalize_name(name) for name in environment["installed"]}
+    installed = {normalize_name(name): v for name, v in environment["installed"].items()}
+    # What was installed for each declared dependency, so a passing recipe can be inspected.
+    result["versions"] = {name: installed[name] for name in sorted(declared & set(installed))}
+    requested = {
+        normalize_name(re.match(r"[A-Za-z0-9._-]+", requirement)[0])
+        for field in ("pre_install", "extra", "overrides")
+        for requirement in recipe.get(field, [])
+    }
+    # Only packages taken from an index: a repository may name the right one by its URL.
+    from_url = {normalize_name(name) for name in environment["from_url"]}
+    indexed = {name: version for name, version in installed.items() if name not in from_url}
+    wrong = wrong_packages(declared | requested, result["pins"], indexed)
+    if wrong:
+        return done("install_failed", "wrong_package", f"{log}\nwrong packages: {wrong}")
+    missing = declared - set(installed)
     if missing:
         return done("install_failed", "declared_dependency_missing", f"{log}\nmissing: {missing}")
     if not plan["packaged"]:
