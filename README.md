@@ -91,7 +91,8 @@ been served over HTTP.
 Python 3.11 or later.
 
 ```bash
-pip install -e .            # add [openenv] for the OpenEnv adapter, [dev] for tests
+uv venv && source .venv/bin/activate
+uv pip install -e .         # add [openenv] for the OpenEnv adapter, [dev] for tests
 export E2B_API_KEY=... EXA_API_KEY=...
 
 repairgym template          # once: builds the 4 GiB sandbox template
