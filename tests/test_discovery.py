@@ -145,3 +145,30 @@ def test_the_whole_window_is_paged_through(monkeypatch):
     assert [p["arxiv_id"] for p in found] == ids
     assert found[0]["title"] == "A title"
     assert papers.sample(found, 2, seed=1) == papers.sample(found[::-1], 2, seed=1)
+
+
+def test_the_most_upvoted_papers_are_taken_across_all_pages():
+    def entry(arxiv_id, upvotes):
+        return {"paper": {"id": arxiv_id, "upvotes": upvotes}}
+
+    def handler(request):
+        if "p=1" in str(request.url):
+            return httpx.Response(200, json=[entry("c", 9)])
+        next_page = '<https://huggingface.co/api/daily_papers?month=2023-05&p=1>; rel="next"'
+        page = [entry("a", 1), entry("b", 5)]
+        return httpx.Response(200, json=page, headers={"link": next_page})
+
+    assert papers.top_upvoted("2023-05", 2, client(handler)) == [("c", 9), ("b", 5)]
+
+
+@pytest.mark.parametrize(
+    "url, readme",
+    [
+        ("https://github.com/lucidrains/methodnet", "arXiv:2610.01234"),
+        ("https://github.com/x/methodnet-replication", "arXiv:2610.01234"),
+        (REPO, "Implementation of MethodNet (arXiv:2610.01234) in PyTorch"),
+    ],
+)
+def test_search_results_that_look_third_party_need_an_author_link(url, readme):
+    assert repos.verify(PAPER, url, readme) is None
+    assert repos.verify(PAPER, url, readme, author_link=True) == "arxiv_id"

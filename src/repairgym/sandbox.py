@@ -13,6 +13,8 @@ from repairgym.http import RateLimiter
 TEMPLATE = "repairgym-4g"
 CPUS = 2
 MEMORY_MB = 4096
+# Room for the CUDA builds of PyTorch, which some repositories require.
+FREE_DISK_MB = 20480
 UV_VERSION = "0.14.0"
 # A backstop in case this process dies; sandboxes are killed explicitly otherwise.
 LIFETIME_SECONDS = 3300
@@ -102,6 +104,7 @@ def build_template(name: str = TEMPLATE) -> None:
         name,
         cpu_count=CPUS,
         memory_mb=MEMORY_MB,
+        min_free_disk_mb=FREE_DISK_MB,
         on_build_logs=lambda entry: print(entry.message),
     )
 

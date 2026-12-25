@@ -104,6 +104,8 @@ def test_python_choice_respects_requires_python(tmp_path, requires, version):
         ("error: Unexpected '_', expected '-c', '-e'", "invalid_metadata"),
         ("Failed to build `x`\nfatal error: Python.h: No such file", "system_library"),
         ("Failed to build `x`\nModuleNotFoundError: No module named 'torch'", "missing_module"),
+        ("OSError: CUDA_HOME environment variable is not set", "needs_gpu"),
+        ("error: can't find Rust compiler", "system_library"),
         ("something new", "other"),
     ],
 )
@@ -223,3 +225,58 @@ def test_a_stand_in_package_outside_the_repository_fails(tmp_path, installed):
     result = run_check(tmp_path, files)
     assert result["outcome"] == "import_failed"
     assert "outside the repository" in result["log"]
+
+
+def test_editable_git_requirements_are_made_readable_by_uv(tmp_path):
+    (tmp_path / "requirements.txt").write_text("-e git+https://github.com/a/b#egg=b\n-e .\n")
+    name = check.uv_readable(tmp_path, "requirements.txt")
+    assert (tmp_path / name).read_text() == "git+https://github.com/a/b#egg=b\n-e .\n"
+
+
+def test_a_python_too_old_to_obtain_is_replaced_by_the_oldest_available(tmp_path):
+    (tmp_path / ".python-version").write_text("3.7\n")
+    assert check.python_request(tmp_path, {"packaged": False}, {}) == check.OLDEST_PYTHON
+
+
+@pytest.mark.parametrize(
+    "error, retried",
+    [("Failed to fetch: https://download.pytorch.org/whl/xformers-1.whl", True), ("boom", False)],
+)
+def test_cpu_backend_failures_are_retried_without_it(tmp_path, monkeypatch, error, retried):
+    backends = []
+
+    def run(command, timeout, cwd, env=None):
+        if command[1] == "venv":
+            return 0, ""
+        backends.append(env.get("UV_TORCH_BACKEND"))
+        return (1, error) if env.get("UV_TORCH_BACKEND") else (0, "")
+
+    monkeypatch.setattr(check, "run", run)
+    plan = {"requirements": ["requirements.txt"], "packaged": False, "conda_pip": []}
+    code, _ = check.install(tmp_path, tmp_path / "venv", plan, {})
+    assert (code, backends) == ((0, ["cpu", None]) if retried else (1, ["cpu"]))
+
+
+def test_a_project_that_demands_another_uv_is_installed_without_its_uv_settings(
+    tmp_path, monkeypatch
+):
+    commands = []
+
+    def run(command, timeout, cwd, env=None):
+        commands.append(command)
+        if command[1] == "pip" and "--no-config" not in command:
+            return 2, "error: Required uv version `==0.9.8` does not match"
+        return 0, ""
+
+    monkeypatch.setattr(check, "run", run)
+    plan = {"requirements": [], "packaged": True, "conda_pip": []}
+    assert check.install(tmp_path, tmp_path / "venv", plan, {})[0] == 0
+    assert commands[-1][-1] == "--no-config"
+
+
+def test_only_modules_from_the_checkout_count(tmp_path):
+    placeholder = "__editable__.method-0.1.finder.__path_hook__"
+    assert check.from_checkout([str(tmp_path / "method" / "__init__.py")], tmp_path)
+    assert check.from_checkout([placeholder], tmp_path)
+    assert not check.from_checkout(["/site-packages/method", placeholder], tmp_path)
+    assert not check.from_checkout([], tmp_path)

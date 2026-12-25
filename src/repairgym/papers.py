@@ -1,4 +1,4 @@
-"""Draw a uniform random sample of cs.LG / cs.CL papers from a submission-date window."""
+"""Choose the papers to audit: a random sample of a date window, or the most upvoted of a month."""
 
 import random
 import re
@@ -10,6 +10,7 @@ import httpx
 from repairgym.http import RateLimiter, request
 
 API = "https://export.arxiv.org/api/query"
+DAILY_PAPERS = "https://huggingface.co/api/daily_papers"
 ATOM = {"a": "http://www.w3.org/2005/Atom", "os": "http://a9.com/-/spec/opensearch/1.1/"}
 PAGE_SIZE = 200
 # arXiv asks API clients for at most one request every three seconds.
@@ -69,6 +70,36 @@ def fetch_window(start: date, end: date, client: httpx.Client) -> list[dict]:
         papers.update({paper["arxiv_id"]: paper for paper in page})
         offset += PAGE_SIZE
     return list(papers.values())
+
+
+def fetch_ids(ids: list[str], client: httpx.Client) -> list[dict]:
+    """arXiv records for the given identifiers, in the order asked. Unknown ones are left out."""
+    found: dict[str, dict] = {}
+    for start in range(0, len(ids), PAGE_SIZE):
+        batch = ids[start : start + PAGE_SIZE]
+        response = request(
+            client,
+            "GET",
+            API,
+            limiter=LIMITER,
+            params={"id_list": ",".join(batch), "max_results": len(batch)},
+        )
+        response.raise_for_status()
+        found.update({paper["arxiv_id"]: paper for paper in parse_feed(response.text)[1]})
+    return [found[arxiv_id] for arxiv_id in ids if arxiv_id in found]
+
+
+def top_upvoted(month: str, count: int, client: httpx.Client) -> list[tuple[str, int]]:
+    """(arXiv id, upvotes) of the most upvoted Hugging Face Daily Papers of a "YYYY-MM" month."""
+    url, params = DAILY_PAPERS, {"month": month, "limit": 100}
+    upvotes: dict[str, int] = {}
+    while url:
+        response = request(client, "GET", url, params=params)
+        response.raise_for_status()
+        for entry in response.json():
+            upvotes[entry["paper"]["id"]] = entry["paper"]["upvotes"]
+        url, params = response.links.get("next", {}).get("url"), None
+    return sorted(upvotes.items(), key=lambda item: (-item[1], item[0]))[:count]
 
 
 def sample(papers: list[dict], count: int, seed: int) -> list[dict]:

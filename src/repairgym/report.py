@@ -92,6 +92,70 @@ def audit_report(papers: list[dict], repos: list[dict], results: list[dict]) -> 
     return "\n\n".join(parts) + "\n"
 
 
+def measures(repos: list[dict], results: list[dict]) -> dict[str, tuple[int, int]]:
+    """The proportions that are compared between cohorts, as (successes, total)."""
+    final = latest(results)
+    outcomes = Counter(r["outcome"] for r in final)
+    packages = outcomes["imports"] + outcomes["import_failed"]
+    installable = len(final) - outcomes["no_install_file"] - outcomes["conda_only"]
+    installed = outcomes["imports"] + outcomes["import_failed"] + outcomes["deps_installed"]
+    return {
+        "Verified repository found": (sum(bool(r["repo_url"]) for r in repos), len(repos)),
+        "No install file": (outcomes["no_install_file"], len(final)),
+        "Dependencies installed": (installed, len(final)),
+        "Dependencies installed, given an install file": (installed, installable),
+        "Package imports, given a package": (outcomes["imports"], packages),
+    }
+
+
+def author_linked(repos: list[dict], results: list[dict]) -> list[dict]:
+    """Results for repositories the authors linked themselves, the most reliable matches."""
+    linked = {r["repo_url"].lower() for r in repos if r["source"] == "abstract"}
+    return [r for r in results if r["repo_url"].lower() in linked]
+
+
+def separated(names: list[str], values: list[dict]) -> str:
+    """Pairs of cohorts whose intervals do not overlap."""
+    lines = []
+    for measure in values[0]:
+        for i, first in enumerate(names):
+            for j in range(i + 1, len(names)):
+                low_a, high_a = wilson(*values[i][measure])
+                low_b, high_b = wilson(*values[j][measure])
+                if high_a < low_b or high_b < low_a:
+                    lines.append(f"- {measure}: {first} and {names[j]}")
+    return "\n".join(lines) or "None."
+
+
+def cohort_report(cohorts: list[tuple[str, str, list[dict], list[dict]]]) -> str:
+    """Cohorts are (name, selection rule, repos, results). They are never pooled."""
+    names = [name for name, *_ in cohorts]
+    everything = [measures(repos, results) for _, _, repos, results in cohorts]
+    linked = [measures(repos, author_linked(repos, results)) for _, _, repos, results in cohorts]
+    for values in linked:
+        del values["Verified repository found"]
+    parts = [
+        "# Cohort comparison",
+        "\n".join(f"- **{name}**: {rule}" for name, rule, *_ in cohorts),
+        "Proportions with 95% Wilson intervals. Under each table are the pairs whose intervals "
+        "do not overlap; every other difference is within the uncertainty. No correction is made "
+        "for the number of comparisons.",
+    ]
+    for title, values in (
+        ("All verified repositories", everything),
+        ("Only repositories linked by the authors", linked),
+    ):
+        parts += [
+            f"## {title}",
+            table(
+                ["Measure", *names],
+                [[m, *(proportion(*v[m]) for v in values)] for m in values[0]],
+            ),
+            separated(names, values),
+        ]
+    return "\n\n".join(parts) + "\n"
+
+
 def repair_report(episodes: list[dict]) -> str:
     """Success with and without search, over the tasks both arms attempted."""
     finished = [e for e in episodes if e["error"] is None]

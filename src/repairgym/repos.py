@@ -15,6 +15,20 @@ HEAD_CHARS = 5000
 MAX_OTHER_PAPERS = 8
 AGGREGATOR = re.compile(r"awesome|daily|paper-?list|reading-?list|arxiv", re.IGNORECASE)
 NOT_OFFICIAL = re.compile(r"\bunofficial\b|\b(re-?implementation|replication) of\b", re.IGNORECASE)
+# Applied to search results only, where nothing else says the authors stand behind the repository.
+REIMPLEMENTERS = {"lucidrains", "kyegomez", "camenduru"}
+REPRODUCTION = re.compile(r"replicat|re-?implement|reproduc", re.IGNORECASE)
+IMPLEMENTATION_OF = re.compile(r"\bimplementation of\b", re.IGNORECASE)
+OWNERSHIP = re.compile(r"\b(official|our|we)\b", re.IGNORECASE)
+
+
+def looks_third_party(repo_url: str, readme_head: str) -> bool:
+    owner, name = repo_url.split("/")[-2:]
+    return (
+        owner.lower() in REIMPLEMENTERS
+        or bool(REPRODUCTION.search(name))
+        or bool(IMPLEMENTATION_OF.search(readme_head) and not OWNERSHIP.search(readme_head))
+    )
 
 
 def github_links(text: str) -> list[str]:
@@ -58,6 +72,8 @@ def verify(paper: dict, repo_url: str, readme: str, author_link: bool = False) -
     name = repo_url.rsplit("/", 1)[-1]
     head = readme[:HEAD_CHARS]
     if AGGREGATOR.search(name) or NOT_OFFICIAL.search(head):
+        return None
+    if not author_link and looks_third_party(repo_url, head):
         return None
     arxiv_id = paper["arxiv_id"]
     other_ids = set(re.findall(r"(?<![\d.])\d{4}\.\d{4,5}(?!\d)", readme)) - {arxiv_id}

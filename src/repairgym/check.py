@@ -17,6 +17,16 @@ from pathlib import Path
 RESULT_MARKER = "REPAIRGYM_RESULT "
 # The first of these that a project's requires-python allows is used.
 PYTHON_PREFERENCE = ("3.11", "3.12", "3.10", "3.13", "3.9", "3.14", "3.8")
+# uv has no builds of anything older, so an older pin gets this one.
+OLDEST_PYTHON = "3.8"
+# uv is stricter than pip about a few things. When the log shows one, install once more without it.
+# Its CPU backend takes PyTorch packages from the PyTorch index alone, which cannot serve some
+# xformers releases or any CUDA pin.
+CPU_BACKEND_FAILURE = re.compile(r"whl/xformers|version of xformers|version of \S+\+cu\d+")
+UV_ONLY_FAILURES = (
+    ("Required uv version", "--no-config"),
+    ("tool.uv.sources", "--no-sources"),
+)
 CLONE_TIMEOUT = 300
 INSTALL_TIMEOUT = 900
 IMPORT_TIMEOUT = 300
@@ -32,8 +42,12 @@ NOT_PACKAGES = {
 FAILURE_REASONS = [
     ("out_of_disk", r"No space left on device"),
     ("out_of_memory", r"MemoryError|Cannot allocate memory|signal: 9|SIGKILL|\bKilled\b"),
+    ("resolved_elsewhere", r"resolved outside the repository"),
+    ("needs_gpu", r"CUDA_HOME|not compiled with CUDA|nvcc was not found|No CUDA GPUs"
+     r"|libcuda|NVIDIA driver"),
     ("system_library", r"fatal error: \S+: No such file|pg_config|command '(gcc|g\+\+|cc)' failed"
-     r"|(gcc|g\+\+|cmake|nvcc|cargo|make)('|`)?:? (command )?not found|CUDA_HOME"
+     r"|(gcc|g\+\+|cmake|nvcc|cargo|make)('|`)?:? (command )?not found"
+     r"|can't find Rust compiler|cargo is required"
      r"|No such file or directory: '(gcc|g\+\+|cmake|make|nvcc)'"),
     ("missing_module", r"ModuleNotFoundError: No module named"),
     ("git_or_url_dependency", r"Git operation failed|Failed to clone|HTTP status client error"),
@@ -260,6 +274,9 @@ def clone(spec: dict, repo: Path) -> tuple[str | None, str]:
         code, output = run(command, CLONE_TIMEOUT, repo.parent, env)
         if code != 0:
             return None, output or "clone timed out"
+    # As "git clone --recursive" would. A submodule that cannot be fetched is left empty.
+    submodules = ["submodule", "update", "--quiet", "--init", "--recursive", "--depth", "1"]
+    run(["git", "-C", str(repo), *submodules], CLONE_TIMEOUT, repo, env)
     return run(["git", "-C", str(repo), "rev-parse", "HEAD"], 60, repo)[1].strip(), ""
 
 
@@ -292,6 +309,10 @@ def allows(specifier: str, version: str) -> bool:
     return True
 
 
+def available(version: str) -> str:
+    return max(version, OLDEST_PYTHON, key=lambda v: tuple(map(int, v.split("."))))
+
+
 def python_request(repo: Path, plan: dict, recipe: dict) -> str:
     """The recipe's Python, else one the repository pins, else the default."""
     if "python" in recipe:
@@ -299,15 +320,25 @@ def python_request(repo: Path, plan: dict, recipe: dict) -> str:
     for name in ("environment.yml", "environment.yaml"):
         pin = re.search(r"^\s*-\s*python\s*=+\s*(3\.\d+)", read_text(repo / name), re.MULTILINE)
         if pin:
-            return pin[1]
+            return available(pin[1])
     pin = re.match(r"\s*(3\.\d+)", read_text(repo / ".python-version"))
     if pin:
-        return pin[1]
+        return available(pin[1])
     if plan["packaged"]:
         requires = load_pyproject(repo).get("project", {}).get("requires-python")
         if requires:
             return next((v for v in PYTHON_PREFERENCE if allows(requires, v)), requires)
     return PYTHON_PREFERENCE[0]
+
+
+def uv_readable(repo: Path, filename: str) -> str:
+    """pip installs "-e git+..." lines and uv refuses them, so they are made non-editable."""
+    text = read_text(repo / filename)
+    readable = re.sub(r"^(-e|--editable)[ =]+(?=git\+)", "", text, flags=re.MULTILINE)
+    if readable == text:
+        return filename
+    (repo / f".repairgym-{filename}").write_text(readable)
+    return f".repairgym-{filename}"
 
 
 def install(repo: Path, venv: Path, plan: dict, recipe: dict) -> tuple[int | None, str]:
@@ -324,7 +355,10 @@ def install(repo: Path, venv: Path, plan: dict, recipe: dict) -> tuple[int | Non
             code = step(["sudo", "apt-get", *command])
             if code != 0:
                 return code, log
-    code = step(["uv", "venv", "--python", python_request(repo, plan, recipe), str(venv)])
+    # A repository's uv settings can demand another uv version, which pip users never notice.
+    code = step(
+        ["uv", "venv", "--no-config", "--python", python_request(repo, plan, recipe), str(venv)]
+    )
     if code != 0:
         return code, log
 
@@ -349,12 +383,22 @@ def install(repo: Path, venv: Path, plan: dict, recipe: dict) -> tuple[int | Non
     if recipe.get("no_build_isolation"):
         options.append("--no-build-isolation")
 
-    targets = [arg for name in plan["requirements"] for arg in ("-r", name)]
+    targets = [arg for name in plan["requirements"] for arg in ("-r", uv_readable(repo, name))]
     if plan["packaged"]:
         targets += ["-e", "."]
     if not targets:
         targets = plan["conda_pip"]
-    return step([*pip, *options, *targets, *recipe.get("extra", [])], env), log
+    command = [*pip, *options, *targets, *recipe.get("extra", [])]
+    before = len(log)
+    code = step(command, env)
+    output = log[before:]
+    flags = [flag for marker, flag in UV_ONLY_FAILURES if marker in output]
+    cpu_backend = CPU_BACKEND_FAILURE.search(output)
+    if code not in (0, None) and (flags or cpu_backend):
+        if cpu_backend:
+            del env["UV_TORCH_BACKEND"]
+        code = step([*command, *flags], env)
+    return code, log
 
 
 # Runs in the target environment to find what was installed.
@@ -385,9 +429,20 @@ def import_from_repo(python: Path, module: str, repo: Path, cwd: Path) -> str | 
     if code != 0 or not lines:
         return output[-1000:] or f"import exited with {code}"
     paths = json.loads(lines[-1].removeprefix("IMPORTED "))
-    if not any(Path(path).resolve().is_relative_to(repo.resolve()) for path in paths):
+    if not from_checkout(paths, repo):
         return f"{module} resolved outside the repository: {paths}"
     return None
+
+
+def from_checkout(paths: list[str], repo: Path) -> bool:
+    """Whether an imported module, given its file and search paths, is the repository's.
+
+    A namespace package under a setuptools editable install can list only the finder's placeholder.
+    """
+    real = [Path(path) for path in paths if Path(path).is_absolute()]
+    if not real:
+        return any(path.startswith("__editable__") for path in paths)
+    return any(path.resolve().is_relative_to(repo.resolve()) for path in real)
 
 
 def check(spec: dict) -> dict:

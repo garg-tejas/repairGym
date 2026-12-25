@@ -56,3 +56,18 @@ def test_search_arms_are_compared_on_shared_tasks():
     )
     assert "Paired tasks: 1. Repaired only with search: 1; only without: 0." in text
     assert "| with search | 1/2 = 50%" in text
+
+
+def test_cohorts_are_shown_apart_and_only_clear_differences_are_listed():
+    def cohort(name, successes):
+        results = [
+            {"repo_url": f"{name}{n}", "outcome": "imports" if n < successes else "install_failed"}
+            for n in range(40)
+        ]
+        repos = [{"repo_url": r["repo_url"], "source": "search"} for r in results]
+        return name, "rule", repos, results
+
+    text = report.cohort_report([cohort("a", 38), cohort("b", 10), cohort("c", 35)])
+    assert "- Dependencies installed: a and b" in text
+    assert "- Dependencies installed: b and c" in text
+    assert "- Dependencies installed: a and c" not in text
