@@ -314,6 +314,11 @@ def transcript(messages: list[dict]) -> list[dict]:
     return kept
 
 
+def arguments_json(text: str):
+    """JSON from a model. A decimal stays as written: a Python of 3.10 must not become 3.1."""
+    return json.loads(text, parse_float=str)
+
+
 def act(env: RepairEnv, name: str, arguments: str) -> Observation:
     """Apply one tool call. Malformed calls still cost a step, so a confused model terminates."""
     actions = {
@@ -324,9 +329,9 @@ def act(env: RepairEnv, name: str, arguments: str) -> Observation:
     }
     try:
         method, key, kind = actions[name]
-        value = json.loads(arguments)[key]
+        value = arguments_json(arguments)[key]
         if kind is dict and isinstance(value, str):
-            value = json.loads(value)
+            value = arguments_json(value)
         if not isinstance(value, kind):
             raise TypeError(f"{key} must be of type {kind.__name__}")
     except (KeyError, TypeError, json.JSONDecodeError) as error:
@@ -359,8 +364,8 @@ def run_episode(env: RepairEnv, model: Model, task: dict, usage: Counter) -> dic
                     function = call["function"]
                     observation = act(env, function["name"], function["arguments"])
                     if function["name"] == "submit" and observation.result:
-                        recipe = json.loads(function["arguments"])["recipe"]
-                        recipe = json.loads(recipe) if isinstance(recipe, str) else recipe
+                        recipe = arguments_json(function["arguments"])["recipe"]
+                        recipe = arguments_json(recipe) if isinstance(recipe, str) else recipe
                 messages.append(
                     {"role": "tool", "tool_call_id": call["id"], "content": observation.text}
                 )

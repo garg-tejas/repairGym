@@ -86,3 +86,13 @@ def test_committed_grades_and_site_match_the_result_files(tmp_path):
         assert (tmp_path / "site" / name).read_text() == (docs / name).read_text()
     data = json.loads((docs / "data.js").read_text().removeprefix("window.REPAIRGYM = ")[:-2])
     assert len(data["tasks"]) == 50
+
+
+def test_a_limit_with_a_marker_holds_where_the_marker_applies(tmp_path):
+    (tmp_path / "requirements.txt").write_text(
+        'a~=0.6.0; platform_system == "Linux"\nb<1; python_version < "3.7"\n'
+    )
+    declared = grading.constraints(tmp_path)
+    grade = {"installed": {"a": "0.4.1", "b": "2.0"}, "versions": {}}
+    broken, checked, _ = grading.violations(grade, declared, set())
+    assert (len(broken), checked) == (1, 1) and broken[0].startswith("a~=0.6.0")

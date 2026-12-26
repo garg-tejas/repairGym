@@ -5,14 +5,14 @@ Recorded passing episodes graded again offline; nothing was run again. Each colu
 | Model | Search | Check passes (as published) | + package identity | + declared limits hold | + own package imports |
 | --- | --- | --- | --- | --- | --- |
 | Qwen/Qwen3.5-9B:primeintellect | no | 8/50 = 16% (95% CI 8% to 29%) | 8/50 = 16% (95% CI 8% to 29%) | 3/50 = 6% (95% CI 2% to 16%) | 3/50 = 6% (95% CI 2% to 16%) |
-| Qwen/Qwen3.5-9B:primeintellect | yes | 11/50 = 22% (95% CI 13% to 35%) | 11/50 = 22% (95% CI 13% to 35%) | 6/50 = 12% (95% CI 6% to 24%) | 6/50 = 12% (95% CI 6% to 24%) |
-| deepseek-ai/DeepSeek-V4.1-Flash:wafer | no | 24/50 = 48% (95% CI 35% to 61%) | 24/50 = 48% (95% CI 35% to 61%) | 16/50 = 32% (95% CI 21% to 46%) | 11/50 = 22% (95% CI 13% to 35%) |
-| deepseek-ai/DeepSeek-V4.1-Flash:wafer | yes | 23/50 = 46% (95% CI 33% to 60%) | 23/50 = 46% (95% CI 33% to 60%) | 19/50 = 38% (95% CI 26% to 52%) | 12/50 = 24% (95% CI 14% to 37%) |
-| zai-org/GLM-5.3-Flash:wafer | no | 21/50 = 42% (95% CI 29% to 56%) | 21/50 = 42% (95% CI 29% to 56%) | 16/50 = 32% (95% CI 21% to 46%) | 9/50 = 18% (95% CI 10% to 31%) |
-| zai-org/GLM-5.3-Flash:wafer | yes | 22/50 = 44% (95% CI 31% to 58%) | 22/50 = 44% (95% CI 31% to 58%) | 17/50 = 34% (95% CI 22% to 48%) | 11/50 = 22% (95% CI 13% to 35%) |
-| any of the arms | - | 25/50 = 50% (95% CI 37% to 63%) | 25/50 = 50% (95% CI 37% to 63%) | 21/50 = 42% (95% CI 29% to 56%) | 13/50 = 26% (95% CI 16% to 40%) |
+| Qwen/Qwen3.5-9B:primeintellect | yes | 11/50 = 22% (95% CI 13% to 35%) | 11/50 = 22% (95% CI 13% to 35%) | 5/50 = 10% (95% CI 4% to 21%) | 5/50 = 10% (95% CI 4% to 21%) |
+| deepseek-ai/DeepSeek-V4.1-Flash:wafer | no | 24/50 = 48% (95% CI 35% to 61%) | 24/50 = 48% (95% CI 35% to 61%) | 15/50 = 30% (95% CI 19% to 44%) | 10/50 = 20% (95% CI 11% to 33%) |
+| deepseek-ai/DeepSeek-V4.1-Flash:wafer | yes | 23/50 = 46% (95% CI 33% to 60%) | 23/50 = 46% (95% CI 33% to 60%) | 18/50 = 36% (95% CI 24% to 50%) | 11/50 = 22% (95% CI 13% to 35%) |
+| zai-org/GLM-5.3-Flash:wafer | no | 21/50 = 42% (95% CI 29% to 56%) | 21/50 = 42% (95% CI 29% to 56%) | 15/50 = 30% (95% CI 19% to 44%) | 8/50 = 16% (95% CI 8% to 29%) |
+| zai-org/GLM-5.3-Flash:wafer | yes | 22/50 = 44% (95% CI 31% to 58%) | 22/50 = 44% (95% CI 31% to 58%) | 16/50 = 32% (95% CI 21% to 46%) | 10/50 = 20% (95% CI 11% to 33%) |
+| any of the arms | - | 25/50 = 50% (95% CI 37% to 63%) | 25/50 = 50% (95% CI 37% to 63%) | 20/50 = 40% (95% CI 28% to 54%) | 12/50 = 24% (95% CI 14% to 37%) |
 
-Over 109 passing episodes, 1495 declared version limits were checked against a recorded installed version and 0 had none. Limits behind environment markers or Poetry tables are not read.
+Over 109 passing episodes, 1505 declared version limits were checked against a recorded installed version and 0 had none. Markers are evaluated for the sandbox. Poetry tables are not read.
 
 A repair that stops before the third column is not shown to be wrong: it moved a version the authors declared, and whether that was necessary is not tested.
 
@@ -25,6 +25,11 @@ A repair that stops before the third column is not shown to be wrong: it moved a
 | NExT-GPT/NExT-GPT | Qwen3.5-9B:primeintellect | yes | declared limits broken: torchvision==0.17.1+cu121 got 0.16.2+cpu |
 | bytedance/MVDream | GLM-5.3-Flash:wafer | no | declared limits broken: xformers==0.0.16 got 0.0.22.post7 |
 | bytedance/MVDream | DeepSeek-V4.1-Flash:wafer | no | declared limits broken: xformers==0.0.16 got 0.0.28.post3 |
+| SalesforceAIResearch/SRD | DeepSeek-V4.1-Flash:wafer | yes | declared limits broken: nvidia-resiliency-ext~=0.6.0 got 0.4.1 |
+| SalesforceAIResearch/SRD | DeepSeek-V4.1-Flash:wafer | no | declared limits broken: nvidia-resiliency-ext~=0.6.0 got 0.4.1 |
+| SalesforceAIResearch/SRD | GLM-5.3-Flash:wafer | yes | declared limits broken: nvidia-resiliency-ext~=0.6.0 got 0.4.1 |
+| SalesforceAIResearch/SRD | Qwen3.5-9B:primeintellect | yes | declared limits broken: nvidia-resiliency-ext~=0.6.0 got 0.4.1 |
+| SalesforceAIResearch/SRD | GLM-5.3-Flash:wafer | no | declared limits broken: nvidia-resiliency-ext~=0.6.0 got 0.4.1 |
 | facebookresearch/dinov2 | Qwen3.5-9B:primeintellect | no | declared limits broken: torch==2.0.0 got 2.16.0; xformers==0.0.18 got 0.0.36 |
 | jichengyuan/REUNION | DeepSeek-V4.1-Flash:wafer | no | declared limits broken: iopath==0.1.10 got 0.1.9 |
 | jichengyuan/REUNION | GLM-5.3-Flash:wafer | yes | declared limits broken: iopath==0.1.10 got 0.1.9; pillow==10.2.0 got 9.5.0 |

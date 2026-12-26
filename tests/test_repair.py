@@ -286,3 +286,22 @@ def test_failed_attempts_are_moved_out_and_unscored_tasks_count_as_not_repaired(
     assert repeats.summary(tasks, [row], grades)[0]["runs"] == []
     missing = [{"model": "m", "run": 2, "repo_url": "b"}]
     assert repeats.summary(tasks, [row], grades, missing)[0]["counts"][0] == [1]
+
+
+def test_a_numeric_python_in_a_recipe_keeps_its_digits():
+    assert agent.arguments_json('{"recipe": {"python": 3.10}}') == {"recipe": {"python": "3.10"}}
+
+
+def test_a_lost_connection_is_not_reported_as_a_time_limit():
+    from e2b import TimeoutException
+
+    class Commands:
+        def run(self, command, timeout):
+            raise TimeoutException("request timed out")
+
+    box = sandbox.E2BSandbox.__new__(sandbox.E2BSandbox)
+    box._sandbox = type("Client", (), {"commands": Commands()})()
+    with pytest.raises(TimeoutException):
+        box.run("true", 60)
+    # Once the command has had its time, it is a time limit.
+    assert box.run("true", 0)[0] == 124

@@ -66,11 +66,16 @@ class E2BSandbox:
         watchdog = threading.Timer(timeout + STALL_SECONDS, self.kill)
         watchdog.daemon = True
         watchdog.start()
+        started = time.monotonic()
         try:
             result = self._sandbox.commands.run(command, timeout=timeout)
         except CommandExitException as error:
             return error.exit_code, error.stdout + error.stderr
         except TimeoutException:
+            # E2B raises this for a lost or slow connection too. Only a command that had its
+            # time ran out of it; anything else is a fault of the sandbox, not a result.
+            if time.monotonic() - started < timeout:
+                raise
             return 124, f"command exceeded {timeout} seconds"
         finally:
             watchdog.cancel()

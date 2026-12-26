@@ -281,3 +281,13 @@ def test_only_modules_from_the_checkout_count(tmp_path):
     assert check.from_checkout([placeholder], tmp_path)
     assert not check.from_checkout(["/site-packages/method", placeholder], tmp_path)
     assert not check.from_checkout([], tmp_path)
+
+
+def test_placeholders_fail_and_a_git_built_pin_says_nothing():
+    wrong = check.wrong_packages(
+        {"cuml-cu11"},
+        {"quippy-ase": "0.9+gitnone"},
+        {"cuml-cu11": "0.0.1", "quippy-ase": "0.10.3"},
+        released=lambda name: ["0.9.4", "0.10.3"],
+    )
+    assert list(wrong) == ["cuml-cu11"]

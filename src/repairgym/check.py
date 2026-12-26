@@ -51,6 +51,10 @@ UNRELATED_PROJECTS = {
     "sam": "time series anomaly detection, not Segment Anything",
     "utils": "an unrelated grab bag",
 }
+# Releases with nothing in them, published under the name of a library that is served elsewhere.
+PLACEHOLDERS = {
+    ("cuml-cu11", "0.0.1"): "an empty example package, since yanked, not RAPIDS cuML",
+}
 # "name==version" at the start of a requirements line or of a quoted string.
 EXACT_PIN = re.compile(
     r"""(?:^|["'])[ \t-]*([A-Za-z0-9_.-]+)(?:\[[^\]\n]*\])?[ \t]*==[ \t]*([0-9][^\s;,#"'*]*)""",
@@ -274,13 +278,17 @@ def wrong_packages(
     """Installed packages that only share the name of what was asked for, and why.
 
     Besides the known cases: a pin outside the whole range of versions PyPI ever released under
-    that name was written for some other project, so replacing it installs a different one.
+    that name was written for some other project, so replacing it installs a different one. A
+    pin labelled +git names a build from a checkout, never a release, and says nothing.
     """
     wrong = {
         name: UNRELATED_PROJECTS[name] for name in names & set(installed) & set(UNRELATED_PROJECTS)
     }
+    for (name, version), why in PLACEHOLDERS.items():
+        if name in names and installed.get(name) == version:
+            wrong[name] = why
     for name, pinned in pins.items():
-        if name not in installed or same_version(pinned, installed[name]):
+        if name not in installed or "+git" in pinned or same_version(pinned, installed[name]):
             continue
         versions = [release_numbers(version) for version in released(name)]
         if versions and not min(versions) <= release_numbers(pinned) <= max(versions):

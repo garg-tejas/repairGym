@@ -185,13 +185,13 @@ Tasks repaired out of 50. The first column is the number published above, unchan
 
 | Model | Search | Check passes | + identity | + declared limits | + imports |
 | --- | --- | --- | --- | --- | --- |
-| DeepSeek-V4.1-Flash | no | 24 | 24 | 16 | 11 |
-| | yes | 23 | 23 | 19 | 12 |
-| GLM-5.3-Flash | no | 21 | 21 | 16 | 9 |
-| | yes | 22 | 22 | 17 | 11 |
+| DeepSeek-V4.1-Flash | no | 24 | 24 | 15 | 10 |
+| | yes | 23 | 23 | 18 | 11 |
+| GLM-5.3-Flash | no | 21 | 21 | 15 | 8 |
+| | yes | 22 | 22 | 16 | 10 |
 | Qwen3.5-9B | no | 8 | 8 | 3 | 3 |
-| | yes | 11 | 11 | 6 | 6 |
-| any of the six | | 25 | 25 | 21 | 13 |
+| | yes | 11 | 11 | 5 | 5 |
+| any of the six | | 25 | 25 | 20 | 12 |
 
 The identity review removed nothing: the two name-only matches found earlier were already failed by
 the check. The drop comes from moved versions and from repositories with no package to import. A
@@ -210,18 +210,26 @@ Each cell is the mean number of tasks repaired out of 50, with the lowest and hi
 
 | Model (provider, weights) | Check passes | + identity | + declared limits | + imports |
 | --- | --- | --- | --- | --- |
-| GPT-6 Luna (OpenAI) | 27.7 (27 to 29) | 27.7 (27 to 29) | 17.0 (17 to 17) | 10.7 (10 to 11) |
-| Claude Haiku 5.5 (Anthropic) | 27.0 (26 to 28) | 27.0 (26 to 28) | 18.7 (18 to 19) | 12.3 (12 to 13) |
-| DeepSeek-V4.1-Flash (wafer, mxfp4) | 22.0 (18 to 24) | 22.0 (18 to 24) | 15.3 (14 to 16) | 10.0 (9 to 11) |
-| gpt-oss-120b (crusoe, bf16) | 13.3 (11 to 15) | 13.3 (11 to 15) | 6.3 (5 to 7) | 3.7 (3 to 4) |
-| MiniMax-M3.1-Flash (modelrun, fp4) | 10.7 (10 to 11) | 10.7 (10 to 11) | 7.3 (6 to 9) | 6.3 (5 to 8) |
-| Qwen3-Coder-Next (parasail) | 9.3 (8 to 10) | 9.0 (8 to 10) | 4.7 (4 to 6) | 3.0 (2 to 4) |
+| GPT-6 Luna (OpenAI) | 28.3 (27 to 30) | 28.3 (27 to 30) | 16.0 (16 to 16) | 9.7 (9 to 10) |
+| Claude Haiku 5.5 (Anthropic) | 26.7 (26 to 27) | 26.7 (26 to 27) | 17.7 (17 to 18) | 11.3 (11 to 12) |
+| DeepSeek-V4.1-Flash (wafer, mxfp4) | 22.0 (18 to 24) | 22.0 (18 to 24) | 14.3 (13 to 15) | 9.0 (8 to 10) |
+| gpt-oss-120b (crusoe, bf16) | 13.3 (11 to 15) | 13.3 (11 to 15) | 6.0 (5 to 7) | 3.3 (3 to 4) |
+| MiniMax-M3.1-Flash (modelrun, fp4) | 10.7 (10 to 11) | 10.7 (10 to 11) | 6.3 (5 to 8) | 5.3 (4 to 7) |
+| Qwen3-Coder-Next (parasail) | 9.3 (8 to 10) | 9.0 (8 to 10) | 4.0 (3 to 5) | 2.3 (2 to 3) |
 
-- **GPT-6 Luna and Claude Haiku 5.5 passed the check most often, and about equally** (27.7 and
-  27.0, ranges overlapping). All their runs are above all three of DeepSeek's.
-- At "declared limits" and "imports" Haiku is ahead of Luna by under 2 tasks on average. That is a
-  small gap on 50 tasks and three runs. All these figures fall well below "check passes": many
-  passes moved a declared version or had no package to import.
+Two rows measure this harness as much as the model:
+
+- **MiniMax** submitted a recipe in only 12 to 14 of 50 tasks. The harness rejected a numeric
+  `python` in its recipes (in 6, 26 and 24 episodes of the three runs; numbers are accepted from
+  now on), and it sent about 90 to 110 empty replies a run.
+- **gpt-oss** submitted in only 11 to 17 of 50 tasks, and sometimes wrote a recipe as plain text
+  instead of calling a tool.
+
+- **GPT-6 Luna and Claude Haiku 5.5 passed the check most often** (28.3 and 26.7, ranges
+  touching). All their runs are above all three of DeepSeek's.
+- At "declared limits" and "imports" Haiku is ahead of Luna by under 2 tasks on average, a small
+  gap on 50 tasks and three runs. All these figures fall well below "check passes": many passes
+  moved a declared version or had no package to import.
 - The other three models are well behind. Among themselves the gaps are small, and at most levels
   their ranges overlap.
 - A single run can be several tasks off: DeepSeek passed the check on 24, 24 and 18. Do not read a
@@ -240,15 +248,24 @@ sandbox faults) were run again and are kept in
 [`errors.jsonl`](results/repeats/errors.jsonl); scored episodes are in
 [`episodes.jsonl`](results/repeats/episodes.jsonl). Five tasks never got a scored episode and are
 counted as not repaired: one in Qwen3-Coder-Next's run 2, where the sandbox kept failing, and four
-in Haiku's run 3, which its session skipped at its $2 sandbox cap. Those two runs could be up to
-one and four tasks higher. `errors.jsonl` also holds three attempts whose submitted recipe did not
-finish within the grader's 45 minutes, which is arguably the model's own failure: the Qwen task
-above; one by Luna, which failed again when rerun; and one by Haiku (run 2), which passed when
-rerun, so that run may be one too high. Faults found on the way were fixed in the
-harness without changing what the check accepts: a numeric `python` in a recipe crashed it, a
-dropped command stream could hang an episode, and a sandbox still busy with a timed-out build could
-refuse the next copy of the checker (not fully cured: that is what left the Qwen task unscored). The agent can read the checker in its own sandbox, and some did; the
-reward still comes from a fresh sandbox. Per run figures and costs:
+in Haiku's run 3, which were tried, hit sandbox errors and were not rerun within that session's $2
+sandbox cap. Those two runs could be up to one and four tasks higher. Some errors say a command
+exceeded its time: the harness used to report any E2B timeout or disconnect that way, so they do
+not show that anything ran too long, and agents may have seen the same message wrongly.
+
+A later audit found three faults in grading, now fixed: limits on lines with a marker were not
+read (this lowered the declared-limits figures, in both sets of tables); the rule for a pin outside
+PyPI's releases failed `quippy-ase`, the right project, built from git; and an empty placeholder
+package (`cuml-cu11==0.0.1`) counted as installed. The four affected recipes were run again in
+fresh sandboxes, keeping the first grade as `first_grade`. One, Luna's run 3 on MOFDiff, ran out of
+memory and on a second try out of install time, and is counted as failed although it passed a
+separate trial during the audit: that cell may be one low. MOFDiff's install is close to the
+sandbox's limits. Agents were also told of the false `quippy-ase` failure by `try_recipe`.
+
+Other fixes made while running: a numeric `python` no longer crashes the check, a dropped command
+stream no longer hangs an episode, and the checker is copied to a new path when a busy sandbox
+refuses the old one. The agent can read the checker in its own sandbox, and some did; the reward
+still comes from a fresh sandbox. Per run figures and costs:
 [`report.md`](results/repeats/report.md).
 
 ## Use it as an environment

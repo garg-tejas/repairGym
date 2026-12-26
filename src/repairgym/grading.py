@@ -23,6 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import httpx
+from packaging.markers import Marker
 from packaging.requirements import InvalidRequirement, Requirement
 from packaging.version import InvalidVersion, Version
 
@@ -30,6 +31,15 @@ from repairgym import check, records, report
 
 LEVELS = ("check", "identity", "constraints", "imports")
 ROOT_FILES = ("setup.py", "pyproject.toml")
+# The sandbox, for the markers on a requirement line.
+ENVIRONMENT = {
+    "implementation_name": "cpython",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_python_implementation": "CPython",
+    "platform_system": "Linux",
+    "sys_platform": "linux",
+}
 
 
 def passing(episodes: list[dict]) -> list[dict]:
@@ -97,7 +107,9 @@ def constraints(repo: Path) -> dict[str, list[str]]:
     """Version limits declared by the files the check installs, by package name. A dependency
     without a limit is listed with none.
 
-    Lines with a marker are left out, as are Poetry's own dependency tables.
+    A marker stays with its limit, as "~=1.0; python_version < '3.9'", and is evaluated when
+    grading, since it may depend on the Python that was used. Poetry's own dependency tables are
+    left out.
     """
     plan = check.detect(repo)
     lines = []
@@ -115,12 +127,16 @@ def constraints(repo: Path) -> dict[str, list[str]]:
             requirement = Requirement(line.split(" --")[0])
         except InvalidRequirement:
             continue
-        if requirement.marker:
+        # A line for another platform, or for a Python the check never uses, asks nothing of it.
+        if requirement.marker and not any(
+            applies(str(requirement.marker), python) for python in check.PYTHON_PREFERENCE
+        ):
             continue
         name = check.normalize_name(requirement.name)
         limits = found.setdefault(name, set())
         if requirement.specifier:
-            limits.add(str(requirement.specifier))
+            marker = f"; {requirement.marker}" if requirement.marker else ""
+            limits.add(f"{requirement.specifier}{marker}")
     return {name: sorted(specifiers) for name, specifiers in sorted(found.items())}
 
 
@@ -139,11 +155,20 @@ def exact_pin(specifier: str) -> str | None:
     return match[1] if match else None
 
 
-def violations(grade: dict, declared: dict, unreleased: set[str]) -> tuple[list[str], int, int]:
+def applies(marker: str, python: str) -> bool:
+    versions = {"python_version": python, "python_full_version": f"{python}.0"}
+    return not marker.strip() or Marker(marker).evaluate(ENVIRONMENT | versions)
+
+
+def violations(
+    grade: dict, declared: dict, unreleased: set[str], python: str = "3.11"
+) -> tuple[list[str], int, int]:
     """Broken limits, and how many limits could and could not be checked."""
     installed = installed_versions(grade)
     broken, checked, unchecked = [], 0, 0
-    for name, specifiers in declared.items():
+    for name, limits in declared.items():
+        parts = [limit.partition(";") for limit in limits]
+        specifiers = [spec for spec, _, marker in parts if applies(marker, python)]
         if name not in installed:
             unchecked += len(specifiers)
             continue
@@ -169,7 +194,13 @@ def assess(episode: dict, evidence: dict) -> dict:
     names = reviewable_names(episode, declared)
     reviewed = evidence["packages"]
     unknown = sorted(n for n in names if reviewed.get(n, {}).get("verdict") != "intended")
-    broken, checked, unchecked = violations(grade, declared, set(evidence["unreleased"]))
+    broken, checked, unchecked = violations(
+        grade,
+        declared,
+        set(evidence["unreleased"]),
+        # The recipe's Python, else the check's usual default.
+        episode["recipe"].get("python", check.PYTHON_PREFERENCE[0]),
+    )
     level, why = "check", None
     if unknown:
         why = f"not reviewed as the intended project: {', '.join(unknown)}"
@@ -243,8 +274,8 @@ def grade_run(run_dir: Path) -> str:
                     rows,
                 ),
                 f"Over {len(grades)} passing episodes, {checked} declared version limits were "
-                f"checked against a recorded installed version and {unchecked} had none. Limits "
-                "behind environment markers or Poetry tables are not read.",
+                f"checked against a recorded installed version and {unchecked} had none. Markers "
+                "are evaluated for the sandbox. Poetry tables are not read.",
                 "A repair that stops before the third column is not shown to be wrong: it moved a "
                 "version the authors declared, and whether that was necessary is not tested.",
                 "## Passing episodes that stop before the third column",
@@ -335,7 +366,7 @@ def gather(tasks: list[dict], episodes: list[dict], old: dict) -> dict:
             (name, pin)
             for limits in declared.values()
             for name, specifiers in limits.items()
-            for pin in map(exact_pin, specifiers)
+            for pin in (exact_pin(limit.partition(";")[0]) for limit in specifiers)
             if pin
         }
         with ThreadPoolExecutor(8) as pool:
