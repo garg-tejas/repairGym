@@ -70,7 +70,7 @@ def payload(run_dir: Path, repeat_dir: Path | None = None) -> dict:
     repeated = []
     if repeat_dir and (repeat_dir / "evidence.json").exists():
         again, strict = repeats.graded(run_dir, repeat_dir)
-        repeated = repeats.summary(tasks, again, strict)
+        repeated = repeats.summary(tasks, again, strict, repeats.unscored(repeat_dir))
         later = {(g["repo_url"], g["model"], g["run"]): g for g in strict}
         for episode in sorted(again, key=lambda e: (e["repo_url"], e["model"], e["run"])):
             # The first run of an already measured model is listed among the arms above.
@@ -83,6 +83,7 @@ def payload(run_dir: Path, repeat_dir: Path | None = None) -> dict:
     return {
         "levels": LEVELS,
         "arms": arms,
+        "unscored": len(repeats.unscored(repeat_dir)) if repeated else 0,
         "repeats": [
             {
                 "model": row["model"],

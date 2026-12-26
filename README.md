@@ -200,6 +200,49 @@ install, and that is not tested here. Intervals and the reason for every episode
 version: [`strict.md`](results/repair/strict.md). `repairgym grade --dir results/repair` rebuilds
 them without a network. Nothing was run again for these grades.
 
+### Repeated runs
+
+The tables above are one run per arm. Five models were then run three times each without search, on
+the same 50 tasks with the same instructions, 15 steps and grading, on 25 and 26 December 2026.
+Each cell is the mean number of tasks repaired out of 50, with the lowest and highest run.
+
+![Mean and range of repaired tasks over three runs](results/charts/repeats.svg)
+
+| Model (provider, weights) | Check passes | + identity | + declared limits | + imports |
+| --- | --- | --- | --- | --- |
+| GPT-6 Luna (OpenAI) | 27.7 (27 to 29) | 27.7 (27 to 29) | 17.0 (17 to 17) | 10.7 (10 to 11) |
+| DeepSeek-V4.1-Flash (wafer, mxfp4) | 22.0 (18 to 24) | 22.0 (18 to 24) | 15.3 (14 to 16) | 10.0 (9 to 11) |
+| gpt-oss-120b (crusoe, bf16) | 13.3 (11 to 15) | 13.3 (11 to 15) | 6.3 (5 to 7) | 3.7 (3 to 4) |
+| MiniMax-M3.1-Flash (modelrun, fp4) | 10.7 (10 to 11) | 10.7 (10 to 11) | 7.3 (6 to 9) | 6.3 (5 to 8) |
+| Qwen3-Coder-Next (parasail) | 9.3 (8 to 10) | 9.0 (8 to 10) | 4.7 (4 to 6) | 3.0 (2 to 4) |
+
+- **GPT-6 Luna passed the check most often**: all three of its runs are above all three of
+  DeepSeek's. The lead shrinks to under 2 tasks at "declared limits" and to within a run at
+  "imports": most of Luna's extra passes moved a declared version or had no package to import.
+- The other three models are well behind these two. Among themselves the gaps are small, and at
+  most levels their ranges overlap.
+- A single run can be several tasks off: DeepSeek passed the check on 24, 24 and 18. Do not read a
+  ranking into differences of that size in the one-run tables above.
+- These are not the models of the first run, except DeepSeek, whose first run above is its run 1
+  here. That run was interleaved with its search arm. GLM and Qwen3.5 were not repeated.
+
+Settings: open models through the Hugging Face router with the provider pinned, at its default
+sampling. GPT-6 Luna through OpenAI's Responses API at default reasoning effort (`medium`; its Chat
+Completions API allows tools only with reasoning off), at most 4,000 output tokens per call.
+
+Attempts stopped by the infrastructure (rate limits, exhausted credit, dropped connections,
+sandbox faults) were run again and are kept in
+[`errors.jsonl`](results/repeats/errors.jsonl); scored episodes are in
+[`episodes.jsonl`](results/repeats/episodes.jsonl). One task (Qwen3-Coder-Next, run 2,
+HarryShomer/LPFormer) never got a scored episode and is counted as not repaired, so that cell could
+be one higher. `errors.jsonl` also holds two episodes whose submitted recipe did not finish within
+the grader's 45 minutes: that one, and one by Luna which failed when run again. Faults found on the way were fixed in the
+harness without changing what the check accepts: a numeric `python` in a recipe crashed it, a
+dropped command stream could hang an episode, and a sandbox still busy with a timed-out build could
+refuse the next copy of the checker (not fully cured: that is what left the one task unscored). The agent can read the checker in its own sandbox, and some did; the
+reward still comes from a fresh sandbox. Per run figures and costs:
+[`report.md`](results/repeats/report.md).
+
 ## Use it as an environment
 
 The environment is packaged for [OpenEnv](https://github.com/huggingface/OpenEnv) 1.2
@@ -250,7 +293,7 @@ READMEs and search results.
 
 ```bash
 python -m http.server -d docs 8080      # preview at http://localhost:8080
-repairgym site --dir results/repair     # rebuild after the results change
+repairgym site --dir results/repair     # rebuild after the results change (reads results/repeats)
 ```
 
 To publish it with GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder
@@ -280,6 +323,9 @@ repairgym repair  --dir runs/repair --models <model id>[:provider] ... \
     --max-model-usd 5 --max-search-usd 3 --max-sandbox-usd 5   # with and without search
 repairgym regrade --dir runs/repair   # grade passing recipes again after changing the check
 repairgym grade   --dir runs/repair --collect  # stricter grades; review new packages
+repairgym repair  --dir runs/repeats --tasks runs/repair/tasks.jsonl --models <id> ... \
+    --no-search --run 2              # an extra run; <id>:openai and <id>:anthropic use those APIs
+repairgym repeats --base runs/repair --dir runs/repeats --collect   # mean and range over runs
 repairgym charts  --results results   # redraw the charts in this file
 ```
 

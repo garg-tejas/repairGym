@@ -3,9 +3,9 @@ from collections import Counter
 
 import httpx
 import pytest
-from conftest import Sandboxes
+from conftest import FakeSandbox, Sandboxes
 
-from repairgym import agent, records
+from repairgym import agent, check, records, repeats, sandbox
 from repairgym.env import RepairEnv
 
 GRADE = {"outcome": "imports", "reason": None, "commit": "abc123", "modules": ["method"]}
@@ -254,3 +254,35 @@ def test_the_openai_client_returns_reasoning_with_the_next_request(task):
     assert episode["reward"] == 1.0
     assert seen[1]["input"][1:3] == [reasoning, call | {"arguments": "{}"}]
     assert seen[1]["input"][3]["type"] == "function_call_output"
+
+
+def test_the_check_is_written_elsewhere_if_its_file_cannot_be_replaced():
+    class Stuck(FakeSandbox):
+        def write(self, path, text):
+            if path in (sandbox.SCRIPT_PATH, sandbox.SPEC_PATH):
+                raise OSError("permission denied")
+            super().write(path, text)
+
+        def run(self, command, timeout):
+            self.commands.append(command)
+            return 0, f"{check.RESULT_MARKER}{json.dumps(GRADE)}"
+
+    box = Stuck()
+    assert sandbox.run_check(box, {}) == GRADE
+    script, spec = box.files
+    assert box.commands == [f"python3 {script} {spec}"] and script.endswith(".py")
+
+
+def test_failed_attempts_are_moved_out_and_unscored_tasks_count_as_not_repaired(tmp_path):
+    row = {"model": "m", "run": 2, "repo_url": "a", "error": None, "usage": {}}
+    lines = [json.dumps(row) + "\n", json.dumps(row | {"repo_url": "b", "error": "429"}) + "\n"]
+    (tmp_path / "episodes.jsonl").write_text("".join(lines))
+    repeats.split(tmp_path)
+    assert (tmp_path / "episodes.jsonl").read_text() == lines[0]
+    assert (tmp_path / "errors.jsonl").read_text() == lines[1]
+
+    tasks = [{"repo_url": "a"}, {"repo_url": "b"}]
+    grades = [{"model": "m", "run": 2, "repo_url": "a", "level": "check"}]
+    assert repeats.summary(tasks, [row], grades)[0]["runs"] == []
+    missing = [{"model": "m", "run": 2, "repo_url": "b"}]
+    assert repeats.summary(tasks, [row], grades, missing)[0]["counts"][0] == [1]

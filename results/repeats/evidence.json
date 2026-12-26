@@ -1,0 +1,8109 @@
+{
+ "constraints": {
+  "https://github.com/Azure/MS-AMP": {
+   "colorlog": [
+    ">=6.7.0"
+   ],
+   "deepspeed": [
+    "==0.13.1"
+   ],
+   "mpi4py": [],
+   "torch": [],
+   "transformer-engine": []
+  },
+  "https://github.com/HarryShomer/LPFormer": {
+   "numpy": [],
+   "ogb": [
+    ">=1.3.4"
+   ],
+   "scikit-learn": [
+    ">=1.0.2"
+   ],
+   "torch": [
+    "==1.13.0"
+   ],
+   "torch-geometric": [
+    "==2.2.0"
+   ],
+   "torch-scatter": [],
+   "torch-sparse": []
+  },
+  "https://github.com/MineDojo/Voyager": {
+   "cchardet": [],
+   "chardet": [],
+   "chromadb": [
+    "==0.3.29"
+   ],
+   "gymnasium": [],
+   "javascript": [],
+   "langchain": [],
+   "minecraft-launcher-lib": [],
+   "openai": [],
+   "psutil": [],
+   "requests": [],
+   "setuptools": [],
+   "tiktoken": [],
+   "tqdm": []
+  },
+  "https://github.com/NExT-GPT/NExT-GPT": {
+   "accelerate": [
+    "==0.33.0"
+   ],
+   "datasets": [
+    "==2.21.0"
+   ],
+   "decord": [
+    "==0.6.0"
+   ],
+   "deepspeed": [
+    "==0.13.1"
+   ],
+   "diffusers": [
+    "==0.30.0"
+   ],
+   "einops": [
+    "==0.8.0"
+   ],
+   "ftfy": [
+    "==6.2.3"
+   ],
+   "gradio": [
+    "==3.44.0"
+   ],
+   "imageio": [
+    "==2.35.1"
+   ],
+   "iopath": [
+    "==0.1.9"
+   ],
+   "joblib": [
+    "==1.3.1"
+   ],
+   "matplotlib": [
+    "==3.9.2"
+   ],
+   "numpy": [
+    "==1.26.3"
+   ],
+   "pandas": [
+    "==2.2.2"
+   ],
+   "peft": [
+    "==0.12.0"
+   ],
+   "pillow": [
+    "==10.2.0"
+   ],
+   "pytorchvideo": [
+    "==0.1.5"
+   ],
+   "pyyaml": [
+    "==6.0.2"
+   ],
+   "regex": [
+    "==2024.7.24"
+   ],
+   "scipy": [
+    "==1.14.2"
+   ],
+   "tensorboard": [
+    "==2.17.1"
+   ],
+   "timm": [
+    "==1.0.8"
+   ],
+   "torch": [
+    "==2.1.2"
+   ],
+   "torchaudio": [
+    "==2.1.2"
+   ],
+   "torchvision": [
+    "==0.17.1+cu121"
+   ],
+   "transformers": [
+    "==4.42.0"
+   ]
+  },
+  "https://github.com/One-2-3-45/One-2-3-45": {
+   "albumentations": [
+    ">=1.3.1"
+   ],
+   "datasets": [
+    ">=2.14.4"
+   ],
+   "diffusers": [
+    ">=0.19.3"
+   ],
+   "dl-ext": [
+    ">=1.3.4"
+   ],
+   "einops": [
+    ">=0.6.1"
+   ],
+   "fire": [
+    ">=0.5.0"
+   ],
+   "gdown": [
+    ">=4.7.1"
+   ],
+   "gradio": [
+    "==3.44.0"
+   ],
+   "icecream": [
+    ">=2.1.3"
+   ],
+   "imageio": [
+    ">=2.31.1"
+   ],
+   "imageio-ffmpeg": [
+    ">=0.4.8"
+   ],
+   "ipykernel": [
+    ">=6.25.1"
+   ],
+   "ipywidgets": [
+    ">=8.1.0"
+   ],
+   "jupyter": [
+    ">=1.0.0"
+   ],
+   "jupyter-bokeh": [
+    ">=3.0.7"
+   ],
+   "jupyterlab": [
+    ">=4.0.5"
+   ],
+   "kornia": [
+    ">=0.7.0"
+   ],
+   "loguru": [
+    ">=0.7.0"
+   ],
+   "matplotlib": [
+    ">=3.7.2"
+   ],
+   "multipledispatch": [
+    ">=1.0.0"
+   ],
+   "ninja": [
+    ">=1.11.1"
+   ],
+   "omegaconf": [
+    ">=2.3.0"
+   ],
+   "onnx": [
+    ">=1.14.0"
+   ],
+   "onnxruntime": [
+    ">=1.15.1"
+   ],
+   "opencv-python": [
+    ">=4.8.0.76"
+   ],
+   "packaging": [
+    ">=23.1"
+   ],
+   "panel": [
+    ">=1.2.1"
+   ],
+   "pillow": [
+    ">=9.3.0"
+   ],
+   "plotly": [
+    ">=5.16.0"
+   ],
+   "pudb": [
+    ">=2022.1.3"
+   ],
+   "pyhocon": [
+    ">=0.3.60"
+   ],
+   "pymcubes": [
+    ">=0.1.4"
+   ],
+   "pytorch-lightning": [
+    ">=2.0.6"
+   ],
+   "pyyaml": [
+    ">=6.0.1"
+   ],
+   "rembg": [
+    ">=2.0.50"
+   ],
+   "rich": [
+    ">=13.5.2"
+   ],
+   "scikit-image": [
+    ">=0.21.0"
+   ],
+   "scikit-learn": [
+    ">=1.3.0"
+   ],
+   "scipy": [
+    ">=1.11.1"
+   ],
+   "setuptools": [
+    ">=59.6.0"
+   ],
+   "streamlit": [
+    ">=1.25.0"
+   ],
+   "tensorboardx": [
+    ">=2.6.2"
+   ],
+   "test-tube": [
+    ">=0.7.5"
+   ],
+   "torch-fidelity": [
+    ">=0.3.0"
+   ],
+   "torchmetrics": [
+    ">=1.0.3"
+   ],
+   "tqdm": [
+    ">=4.66.1"
+   ],
+   "transformers": [
+    ">=4.31.0"
+   ],
+   "transforms3d": [
+    ">=0.4.1"
+   ],
+   "trimesh": [
+    ">=3.23.1"
+   ],
+   "webdataset": [
+    ">=0.2.48"
+   ],
+   "yacs": [
+    ">=0.1.8"
+   ]
+  },
+  "https://github.com/PKU-Alignment/safe-rlhf": {
+   "accelerate": [],
+   "datasets": [],
+   "deepspeed": [],
+   "matplotlib": [],
+   "numpy": [],
+   "optree": [],
+   "rich": [],
+   "scipy": [],
+   "sentencepiece": [],
+   "tensorboard": [],
+   "tokenizers": [
+    ">=0.13.3"
+   ],
+   "torch": [
+    ">=1.13"
+   ],
+   "tqdm": [],
+   "transformers": [
+    ">=4.37"
+   ],
+   "wandb": []
+  },
+  "https://github.com/PixArt-alpha/PixArt-alpha": {
+   "accelerate": [],
+   "beautifulsoup4": [],
+   "bs4": [],
+   "einops": [],
+   "ftfy": [],
+   "gradio": [
+    "==4.1.1"
+   ],
+   "mmcv": [
+    "==1.7.0"
+   ],
+   "opencv-python": [],
+   "optimum": [],
+   "peft": [
+    "==0.6.2"
+   ],
+   "protobuf": [
+    "==3.20.2"
+   ],
+   "sentencepiece": [
+    "~=0.1.99"
+   ],
+   "tensorboard": [],
+   "tensorboardx": [],
+   "timm": [
+    "==0.6.12"
+   ],
+   "torch": [
+    "==2.1.1"
+   ],
+   "torchaudio": [
+    "==2.1.1"
+   ],
+   "torchvision": [
+    "==0.16.1"
+   ],
+   "transformers": [],
+   "xformers": [],
+   "yapf": [
+    "==0.40.1"
+   ]
+  },
+  "https://github.com/PolymathicAI/AstroCLIP": {
+   "astropy": [],
+   "datasets": [],
+   "dinov2": [],
+   "huggingface-hub": [],
+   "jaxtyping": [],
+   "lightning": [],
+   "plotly": [],
+   "provabgs": [],
+   "pycairo": [],
+   "pyro-ppl": [],
+   "python-dotenv": [],
+   "scikit-image": [],
+   "scikit-learn": [],
+   "torchvision": [
+    "==0.15.0"
+   ],
+   "wandb": []
+  },
+  "https://github.com/QwenLM/Qwen-Drive-1.0": {
+   "accelerate": [
+    "==1.12.0",
+    ">=1.0.0"
+   ],
+   "causal-conv1d": [
+    "==1.6.2.post1",
+    ">=1.6.2"
+   ],
+   "flash-attn": [
+    "==2.8.3",
+    ">=2.8.0"
+   ],
+   "flash-linear-attention": [
+    "==0.5.1",
+    ">=0.5.1"
+   ],
+   "matplotlib": [
+    "==3.10.7",
+    ">=3.8.0"
+   ],
+   "numpy": [
+    "==2.2.6",
+    ">=1.24"
+   ],
+   "opencv-python": [
+    "==5.0.0.93",
+    ">=4.10.0"
+   ],
+   "pillow": [
+    "==12.0.0",
+    ">=10.0.0"
+   ],
+   "safetensors": [
+    "==0.8.0",
+    ">=0.4.5"
+   ],
+   "torch": [
+    "==2.8.0",
+    ">=2.8.0"
+   ],
+   "torchvision": [
+    "==0.23.0",
+    ">=0.23.0"
+   ],
+   "tqdm": [
+    "==4.67.1",
+    ">=4.66"
+   ],
+   "transformers": [
+    "<5.15.0,>=5.14.0",
+    "==5.14.1"
+   ]
+  },
+  "https://github.com/SCUT-DLVCLab/LongHisDoc": {
+   "accelerate": [
+    "==1.4.0"
+   ],
+   "acres": [
+    "==0.3.0"
+   ],
+   "aiohappyeyeballs": [
+    "==2.4.8"
+   ],
+   "aiohttp": [
+    "==3.11.13"
+   ],
+   "aiosignal": [
+    "==1.3.2"
+   ],
+   "annotated-types": [
+    "==0.7.0"
+   ],
+   "anyio": [
+    "==4.8.0"
+   ],
+   "asttokens": [
+    "==3.0.0"
+   ],
+   "attrs": [
+    "==23.2.0"
+   ],
+   "av": [
+    "==14.2.0"
+   ],
+   "beautifulsoup4": [
+    "==4.13.3"
+   ],
+   "bert-score": [
+    "==0.3.13"
+   ],
+   "certifi": [
+    "==2025.1.31"
+   ],
+   "cffi": [
+    "==1.17.1"
+   ],
+   "charset-normalizer": [
+    "==3.4.1"
+   ],
+   "ci-info": [
+    "==0.3.0"
+   ],
+   "click": [
+    "==8.1.8"
+   ],
+   "colorama": [
+    "==0.4.6"
+   ],
+   "colpali-engine": [
+    "==0.3.8"
+   ],
+   "configobj": [
+    "==5.0.9"
+   ],
+   "configparser": [
+    "==7.2.0"
+   ],
+   "contourpy": [
+    "==1.3.1"
+   ],
+   "cycler": [
+    "==0.12.1"
+   ],
+   "dashscope": [
+    "==1.22.1"
+   ],
+   "dataclasses-json": [
+    "==0.6.7"
+   ],
+   "datasets": [
+    "==3.5.0"
+   ],
+   "decord": [
+    "==0.6.0"
+   ],
+   "deprecated": [
+    "==1.2.18"
+   ],
+   "dill": [
+    "==0.3.8"
+   ],
+   "dirtyjson": [
+    "==1.0.8"
+   ],
+   "distro": [
+    "==1.9.0"
+   ],
+   "einops": [
+    "==0.8.1"
+   ],
+   "et-xmlfile": [
+    "==2.0.0"
+   ],
+   "etelemetry": [
+    "==0.3.1"
+   ],
+   "executing": [
+    "==2.2.0"
+   ],
+   "filelock": [
+    "==3.17.0"
+   ],
+   "filetype": [
+    "==1.2.0"
+   ],
+   "fitz": [
+    "==0.0.1.dev2"
+   ],
+   "flash-attn": [
+    "==2.7.4.post1"
+   ],
+   "fonttools": [
+    "==4.56.0"
+   ],
+   "frozenlist": [
+    "==1.5.0"
+   ],
+   "fsspec": [
+    "==2024.12.0"
+   ],
+   "gputil": [
+    "==1.4.0"
+   ],
+   "greenlet": [
+    "==3.1.1"
+   ],
+   "h11": [
+    "==0.14.0"
+   ],
+   "hanlp": [
+    "==2.1.1"
+   ],
+   "hanlp-common": [
+    "==0.0.23"
+   ],
+   "hanlp-downloader": [
+    "==0.0.25"
+   ],
+   "hanlp-trie": [
+    "==0.0.5"
+   ],
+   "httpcore": [
+    "==1.0.7"
+   ],
+   "httplib2": [
+    "==0.22.0"
+   ],
+   "httpx": [
+    "==0.28.1"
+   ],
+   "huggingface-hub": [
+    "==0.30.2"
+   ],
+   "icecream": [
+    "==2.1.4"
+   ],
+   "idna": [
+    "==3.10"
+   ],
+   "importlib-resources": [
+    "==6.5.2"
+   ],
+   "iso639-lang": [
+    "==2.6.0"
+   ],
+   "isodate": [
+    "==0.6.1"
+   ],
+   "jieba": [
+    "==0.42.1"
+   ],
+   "jinja2": [
+    "==3.1.5"
+   ],
+   "jiter": [
+    "==0.8.2"
+   ],
+   "joblib": [
+    "==1.4.2"
+   ],
+   "kiwisolver": [
+    "==1.4.8"
+   ],
+   "kmeans-pytorch": [
+    "==0.3"
+   ],
+   "langconv": [
+    "==0.3.0"
+   ],
+   "llama-cloud": [
+    "==0.1.13"
+   ],
+   "llama-cloud-services": [
+    "==0.6.3"
+   ],
+   "llama-index": [
+    "==0.10.18"
+   ],
+   "llama-index-agent-openai": [
+    "==0.1.7"
+   ],
+   "llama-index-cli": [
+    "==0.1.13"
+   ],
+   "llama-index-core": [
+    "==0.12.22"
+   ],
+   "llama-index-embeddings-huggingface": [
+    "==0.5.2"
+   ],
+   "llama-index-embeddings-langchain": [
+    "==0.3.0"
+   ],
+   "llama-index-embeddings-openai": [
+    "==0.1.11"
+   ],
+   "llama-index-indices-managed-llama-cloud": [
+    "==0.1.6"
+   ],
+   "llama-index-legacy": [
+    "==0.9.48.post4"
+   ],
+   "llama-index-llms-openai": [
+    "==0.1.31"
+   ],
+   "llama-index-multi-modal-llms-openai": [
+    "==0.1.9"
+   ],
+   "llama-index-program-openai": [
+    "==0.1.7"
+   ],
+   "llama-index-question-gen-openai": [
+    "==0.1.3"
+   ],
+   "llama-index-readers-file": [
+    "==0.1.33"
+   ],
+   "llama-index-readers-llama-parse": [
+    "==0.1.6"
+   ],
+   "llama-parse": [
+    "==0.4.9"
+   ],
+   "llamaindex-py-client": [
+    "==0.1.19"
+   ],
+   "looseversion": [
+    "==1.3.0"
+   ],
+   "lxml": [
+    "==5.3.1"
+   ],
+   "markupsafe": [
+    "==3.0.2"
+   ],
+   "marshmallow": [
+    "==3.26.1"
+   ],
+   "matplotlib": [
+    "==3.10.1"
+   ],
+   "mpmath": [
+    "==1.3.0"
+   ],
+   "multidict": [
+    "==6.1.0"
+   ],
+   "multiprocess": [
+    "==0.70.16"
+   ],
+   "mypy-extensions": [
+    "==1.0.0"
+   ],
+   "natsort": [
+    "==8.4.0"
+   ],
+   "nest-asyncio": [
+    "==1.6.0"
+   ],
+   "networkx": [
+    "==3.4.2"
+   ],
+   "nibabel": [
+    "==5.3.2"
+   ],
+   "nipype": [
+    "==1.9.2"
+   ],
+   "nltk": [
+    "==3.9.1"
+   ],
+   "numpy": [
+    "==1.26.4"
+   ],
+   "nvidia-cublas-cu12": [
+    "==12.4.5.8"
+   ],
+   "nvidia-cuda-cupti-cu12": [
+    "==12.4.127"
+   ],
+   "nvidia-cuda-nvrtc-cu12": [
+    "==12.4.127"
+   ],
+   "nvidia-cuda-runtime-cu12": [
+    "==12.4.127"
+   ],
+   "nvidia-cudnn-cu12": [
+    "==9.1.0.70"
+   ],
+   "nvidia-cufft-cu12": [
+    "==11.2.1.3"
+   ],
+   "nvidia-curand-cu12": [
+    "==10.3.5.147"
+   ],
+   "nvidia-cusolver-cu12": [
+    "==11.6.1.9"
+   ],
+   "nvidia-cusparse-cu12": [
+    "==12.3.1.170"
+   ],
+   "nvidia-ml-py": [
+    "==12.570.86"
+   ],
+   "nvidia-nccl-cu12": [
+    "==2.21.5"
+   ],
+   "nvidia-nvjitlink-cu12": [
+    "==12.4.127"
+   ],
+   "nvidia-nvtx-cu12": [
+    "==12.4.127"
+   ],
+   "openai": [
+    "==1.65.2"
+   ],
+   "opencc": [
+    "==1.1.9"
+   ],
+   "opencc-python-reimplemented": [
+    "==0.1.7"
+   ],
+   "opencv-python": [
+    "==4.11.0.86"
+   ],
+   "openpyxl": [
+    "==3.1.5"
+   ],
+   "outcome": [
+    "==1.3.0.post0"
+   ],
+   "packaging": [
+    "==24.2"
+   ],
+   "pandas": [
+    "==2.2.3"
+   ],
+   "pathlib": [
+    "==1.0.1"
+   ],
+   "pdf2image": [
+    "==1.17.0"
+   ],
+   "peft": [
+    "==0.14.0"
+   ],
+   "phrasetree": [
+    "==0.0.9"
+   ],
+   "pillow": [
+    "==11.1.0"
+   ],
+   "pip": [
+    "==25.0"
+   ],
+   "propcache": [
+    "==0.3.0"
+   ],
+   "protobuf": [
+    "==6.30.2"
+   ],
+   "prov": [
+    "==2.0.1"
+   ],
+   "psutil": [
+    "==7.0.0"
+   ],
+   "puremagic": [
+    "==1.28"
+   ],
+   "pyarrow": [
+    "==19.0.1"
+   ],
+   "pycparser": [
+    "==2.22"
+   ],
+   "pydantic": [
+    "==2.10.6"
+   ],
+   "pydantic-core": [
+    "==2.27.2"
+   ],
+   "pydot": [
+    "==3.0.4"
+   ],
+   "pygments": [
+    "==2.19.1"
+   ],
+   "pymupdf": [
+    "==1.25.3"
+   ],
+   "pynvml": [
+    "==12.0.0"
+   ],
+   "pyparsing": [
+    "==3.2.1"
+   ],
+   "pypdf": [
+    "==4.3.1"
+   ],
+   "pypdf2": [
+    "==3.0.1"
+   ],
+   "pysocks": [
+    "==1.7.1"
+   ],
+   "python-dateutil": [
+    "==2.9.0.post0"
+   ],
+   "python-dotenv": [
+    "==1.0.1"
+   ],
+   "pytz": [
+    "==2025.1"
+   ],
+   "pyxnat": [
+    "==1.6.3"
+   ],
+   "pyyaml": [
+    "==6.0.2"
+   ],
+   "qwen-vl-utils": [
+    "==0.0.8"
+   ],
+   "rank-bm25": [
+    "==0.2.2"
+   ],
+   "rdflib": [
+    "==6.3.2"
+   ],
+   "regex": [
+    "==2024.11.6"
+   ],
+   "requests": [
+    "==2.32.3"
+   ],
+   "safetensors": [
+    "==0.5.3"
+   ],
+   "scikit-learn": [
+    "==1.6.1"
+   ],
+   "scipy": [
+    "==1.15.2"
+   ],
+   "seaborn": [
+    "==0.13.2"
+   ],
+   "selenium": [
+    "==4.31.0"
+   ],
+   "sentence-transformers": [
+    "==3.4.1"
+   ],
+   "sentencepiece": [
+    "==0.2.0"
+   ],
+   "setuptools": [
+    "==75.8.0"
+   ],
+   "simplejson": [
+    "==3.20.1"
+   ],
+   "six": [
+    "==1.17.0"
+   ],
+   "sniffio": [
+    "==1.3.1"
+   ],
+   "sortedcontainers": [
+    "==2.4.0"
+   ],
+   "soundfile": [
+    "==0.13.1"
+   ],
+   "soupsieve": [
+    "==2.6"
+   ],
+   "sqlalchemy": [
+    "==2.0.38"
+   ],
+   "striprtf": [
+    "==0.0.26"
+   ],
+   "sympy": [
+    "==1.13.1"
+   ],
+   "tenacity": [
+    "==8.5.0"
+   ],
+   "termcolor": [
+    "==2.5.0"
+   ],
+   "threadpoolctl": [
+    "==3.5.0"
+   ],
+   "tiktoken": [
+    "==0.8.0"
+   ],
+   "timm": [
+    "==1.0.15"
+   ],
+   "tokenizers": [
+    "==0.21.0"
+   ],
+   "toposort": [
+    "==1.5"
+   ],
+   "torch": [
+    "==2.5.1"
+   ],
+   "torchvision": [
+    "==0.20.1"
+   ],
+   "tqdm": [
+    "==4.67.1"
+   ],
+   "traits": [
+    "==7.0.2"
+   ],
+   "transformers": [
+    "==4.51.3"
+   ],
+   "trio": [
+    "==0.29.0"
+   ],
+   "trio-websocket": [
+    "==0.12.2"
+   ],
+   "triton": [
+    "==3.1.0"
+   ],
+   "typing-extensions": [
+    "==4.12.2"
+   ],
+   "typing-inspect": [
+    "==0.9.0"
+   ],
+   "tzdata": [
+    "==2025.1"
+   ],
+   "urllib3": [
+    "==2.3.0"
+   ],
+   "websocket-client": [
+    "==1.8.0"
+   ],
+   "wheel": [
+    "==0.45.1"
+   ],
+   "wrapt": [
+    "==1.17.2"
+   ],
+   "wsproto": [
+    "==1.2.0"
+   ],
+   "xxhash": [
+    "==3.5.0"
+   ],
+   "yarl": [
+    "==1.18.3"
+   ],
+   "zhconv": [
+    "==1.4.3"
+   ]
+  },
+  "https://github.com/SalesforceAIResearch/SRD": {
+   "accelerate": [],
+   "blake3": [],
+   "blobfile": [],
+   "datasets": [],
+   "httpx": [],
+   "hypothesis": [
+    ">=5.40"
+   ],
+   "mcp": [],
+   "memray": [],
+   "omegaconf": [],
+   "pillow": [],
+   "polars": [],
+   "pybase64": [],
+   "pylatexenc": [],
+   "pytest-asyncio": [],
+   "pyyaml": [],
+   "qwen-vl-utils": [],
+   "ray": [],
+   "requirements-txt": [],
+   "sglang-router": [
+    ">=0.2.3"
+   ],
+   "tensorboard": [],
+   "tqdm": [],
+   "transformers": [
+    "<5.13"
+   ],
+   "wandb": [],
+   "xxhash": [],
+   "zstandard": []
+  },
+  "https://github.com/SysCV/sam-pt": {
+   "einops": [
+    "==0.4.1"
+   ],
+   "flow-vis": [
+    "==0.1"
+   ],
+   "h5py": [
+    "==3.9.0"
+   ],
+   "hydra-core": [
+    "==1.3.2"
+   ],
+   "imageio": [
+    "==2.31.1"
+   ],
+   "matplotlib": [
+    "==3.5.1"
+   ],
+   "mediapy": [
+    "==1.1.8"
+   ],
+   "moviepy": [
+    "==1.0.3"
+   ],
+   "numpy": [
+    "==1.24.3"
+   ],
+   "opencv-python": [
+    "==4.7.0.72"
+   ],
+   "pandas": [
+    "==1.5.3"
+   ],
+   "pillow": [
+    "==9.5.0"
+   ],
+   "scikit-learn": [
+    "==1.1.1"
+   ],
+   "scikit-learn-extra": [
+    "==0.3.0"
+   ],
+   "seaborn": [
+    "==0.12.2"
+   ],
+   "tensorflow": [
+    "==2.12.1"
+   ],
+   "timm": [
+    "==0.9.2"
+   ],
+   "wandb": [
+    "==0.15.3"
+   ]
+  },
+  "https://github.com/Tencent-Hunyuan/HiLS-Attention": {
+   "accelerate": [
+    "==1.13.0",
+    "==1.14.0"
+   ],
+   "aiohappyeyeballs": [
+    "==2.6.1"
+   ],
+   "aiohttp": [
+    "==3.12.15"
+   ],
+   "aiosignal": [
+    "==1.4.0"
+   ],
+   "annotated-types": [
+    "==0.7.0"
+   ],
+   "antlr4-python3-runtime": [
+    "==4.9.3"
+   ],
+   "apache-tvm-ffi": [
+    "==0.1.7"
+   ],
+   "attrs": [
+    "==25.3.0"
+   ],
+   "blobfile": [
+    "==3.0.0"
+   ],
+   "certifi": [
+    "==2025.8.3"
+   ],
+   "cfgv": [
+    "==3.4.0"
+   ],
+   "charset-normalizer": [
+    "==3.4.3"
+   ],
+   "click": [
+    "==8.3.0"
+   ],
+   "cloudpickle": [
+    "==3.1.2"
+   ],
+   "contourpy": [
+    "==1.3.3"
+   ],
+   "cycler": [
+    "==0.12.1"
+   ],
+   "datasets": [
+    "==2.21.0",
+    "==4.8.5"
+   ],
+   "diffusers": [
+    "==0.31.0"
+   ],
+   "dill": [
+    "==0.3.8"
+   ],
+   "distlib": [
+    "==0.4.0"
+   ],
+   "einops": [
+    "==0.8.1"
+   ],
+   "expecttest": [
+    "==0.3.0"
+   ],
+   "filelock": [
+    "==3.19.1"
+   ],
+   "flash-attn": [
+    "==2.8.3"
+   ],
+   "flash-attn-3": [],
+   "fonttools": [
+    "==4.63.0"
+   ],
+   "frozenlist": [
+    "==1.7.0"
+   ],
+   "fsspec": [
+    "==2024.6.1"
+   ],
+   "fuzzywuzzy": [
+    "==0.18.0"
+   ],
+   "gitdb": [
+    "==4.0.12"
+   ],
+   "gitpython": [
+    "==3.1.45"
+   ],
+   "hf-transfer": [
+    "==0.1.9"
+   ],
+   "hf-xet": [
+    "==1.1.10"
+   ],
+   "huggingface-hub": [
+    "==0.35.1"
+   ],
+   "identify": [
+    "==2.6.14"
+   ],
+   "idna": [
+    "==3.10"
+   ],
+   "importlib-metadata": [
+    "==8.7.0"
+   ],
+   "iniconfig": [
+    "==2.1.0"
+   ],
+   "jieba": [
+    "==0.42.1"
+   ],
+   "jinja2": [
+    "==3.1.6"
+   ],
+   "kiwisolver": [
+    "==1.5.0"
+   ],
+   "levenshtein": [
+    "==0.27.3"
+   ],
+   "liger-kernel": [
+    "==0.6.2"
+   ],
+   "lxml": [
+    "==6.0.2"
+   ],
+   "markupsafe": [
+    "==3.0.3"
+   ],
+   "matplotlib": [
+    "==3.11.0"
+   ],
+   "mbridge": [
+    "==0.15.1"
+   ],
+   "ml-dtypes": [
+    "==0.5.4"
+   ],
+   "mpmath": [
+    "==1.3.0"
+   ],
+   "multidict": [
+    "==6.6.4"
+   ],
+   "multiprocess": [
+    "==0.70.16"
+   ],
+   "networkx": [
+    "==3.5"
+   ],
+   "ninja": [
+    "==1.13.0"
+   ],
+   "nodeenv": [
+    "==1.9.1"
+   ],
+   "numpy": [
+    "==1.26.4"
+   ],
+   "nvidia-cublas-cu12": [
+    "==12.8.4.1"
+   ],
+   "nvidia-cuda-cupti-cu12": [
+    "==12.8.90"
+   ],
+   "nvidia-cuda-nvrtc-cu12": [
+    "==12.8.93"
+   ],
+   "nvidia-cuda-runtime-cu12": [
+    "==12.8.90"
+   ],
+   "nvidia-cudnn-cu12": [
+    "==9.10.2.21"
+   ],
+   "nvidia-cufft-cu12": [
+    "==11.3.3.83"
+   ],
+   "nvidia-cufile-cu12": [
+    "==1.13.1.3"
+   ],
+   "nvidia-curand-cu12": [
+    "==10.3.9.90"
+   ],
+   "nvidia-cusolver-cu12": [
+    "==11.7.3.90"
+   ],
+   "nvidia-cusparse-cu12": [
+    "==12.5.8.93"
+   ],
+   "nvidia-cusparselt-cu12": [
+    "==0.7.1"
+   ],
+   "nvidia-nccl-cu12": [
+    "==2.27.3"
+   ],
+   "nvidia-nvjitlink-cu12": [
+    "==12.8.93"
+   ],
+   "nvidia-nvtx-cu12": [
+    "==12.8.90"
+   ],
+   "omegaconf": [
+    "==2.3.1"
+   ],
+   "packaging": [
+    "==25.0"
+   ],
+   "pandas": [
+    "==2.3.2"
+   ],
+   "pillow": [
+    "==11.3.0"
+   ],
+   "platformdirs": [
+    "==4.4.0"
+   ],
+   "pluggy": [
+    "==1.6.0"
+   ],
+   "pre-commit": [
+    "==4.3.0"
+   ],
+   "propcache": [
+    "==0.3.2"
+   ],
+   "protobuf": [
+    "==6.33.2"
+   ],
+   "psutil": [
+    "==7.1.0"
+   ],
+   "pyarrow": [
+    "==21.0.0"
+   ],
+   "pycryptodomex": [
+    "==3.23.0"
+   ],
+   "pydantic": [
+    "==2.11.9"
+   ],
+   "pydantic-core": [
+    "==2.33.2"
+   ],
+   "pyparsing": [
+    "==3.3.2"
+   ],
+   "pytest": [
+    "==7.4.4"
+   ],
+   "python-dateutil": [
+    "==2.9.0.post0"
+   ],
+   "python-levenshtein": [
+    "==0.27.3"
+   ],
+   "pytz": [
+    "==2025.2"
+   ],
+   "pyyaml": [
+    "==6.0.3"
+   ],
+   "rapidfuzz": [
+    "==3.14.5"
+   ],
+   "regex": [
+    "==2025.9.18"
+   ],
+   "requests": [
+    "==2.32.5"
+   ],
+   "rouge": [
+    "==1.0.1"
+   ],
+   "ruff": [
+    "==0.13.2"
+   ],
+   "safetensors": [
+    "==0.6.2"
+   ],
+   "sentry-sdk": [
+    "==2.39.0"
+   ],
+   "setuptools": [
+    "==80.9.0"
+   ],
+   "six": [
+    "==1.17.0"
+   ],
+   "smmap": [
+    "==5.0.2"
+   ],
+   "sympy": [
+    "==1.14.0"
+   ],
+   "tiktoken": [
+    "==0.11.0"
+   ],
+   "tilelang": [],
+   "timm": [
+    "==1.0.16"
+   ],
+   "tokenizers": [
+    "==0.22.1"
+   ],
+   "torch": [],
+   "torch-c-dlpack-ext": [
+    "==0.1.4"
+   ],
+   "torch-einops-utils": [
+    "==0.0.32"
+   ],
+   "torchaudio": [
+    "==2.8.0+cu128"
+   ],
+   "torchdata": [
+    "==0.11.0"
+   ],
+   "torchvision": [
+    "==0.23.0+cu128"
+   ],
+   "tqdm": [
+    "==4.67.1"
+   ],
+   "transformers": [
+    "==4.57.3"
+   ],
+   "triton": [
+    "==3.4.0"
+   ],
+   "typing-extensions": [
+    "==4.15.0"
+   ],
+   "typing-inspection": [
+    "==0.4.1"
+   ],
+   "tzdata": [
+    "==2025.2"
+   ],
+   "urllib3": [
+    "==2.5.0"
+   ],
+   "veomni": [],
+   "virtualenv": [
+    "==20.34.0"
+   ],
+   "wandb": [
+    "==0.22.0"
+   ],
+   "xxhash": [
+    "==3.5.0"
+   ],
+   "yarl": [
+    "==1.20.1"
+   ],
+   "z3-solver": [
+    "==4.15.4.0"
+   ],
+   "zipp": [
+    "==3.23.0"
+   ]
+  },
+  "https://github.com/TianZhuAI4S/DiffAffinity": {
+   "absl-py": [
+    "==1.4.0"
+   ],
+   "aiohttp": [
+    "==3.8.4"
+   ],
+   "aiosignal": [
+    "==1.3.1"
+   ],
+   "antlr4-python3-runtime": [
+    "==4.8"
+   ],
+   "appdirs": [
+    "==1.4.4"
+   ],
+   "asttokens": [
+    "==2.0.5"
+   ],
+   "async-timeout": [
+    "==4.0.2"
+   ],
+   "attrs": [
+    "==22.2.0"
+   ],
+   "autograd": [
+    "==1.5"
+   ],
+   "backcall": [
+    "==0.2.0"
+   ],
+   "biopython": [
+    "==1.81"
+   ],
+   "cachetools": [
+    "==5.3.0"
+   ],
+   "certifi": [
+    "==2022.12.7"
+   ],
+   "charset-normalizer": [
+    "==3.0.1"
+   ],
+   "chex": [
+    "==0.1.6"
+   ],
+   "click": [
+    "==8.1.3"
+   ],
+   "cloudpickle": [
+    "==2.2.1"
+   ],
+   "colorlog": [
+    "==6.7.0"
+   ],
+   "comm": [
+    "==0.1.2"
+   ],
+   "contourpy": [
+    "==1.0.7"
+   ],
+   "cycler": [
+    "==0.11.0"
+   ],
+   "debugpy": [
+    "==1.5.1"
+   ],
+   "decorator": [
+    "==5.1.1"
+   ],
+   "diffrax": [
+    "==0.2.2"
+   ],
+   "distrax": [
+    "==0.1.3"
+   ],
+   "dm-haiku": [
+    "==0.0.9"
+   ],
+   "dm-tree": [
+    "==0.1.8"
+   ],
+   "docker-pycreds": [
+    "==0.4.0"
+   ],
+   "easydict": [
+    "==1.10"
+   ],
+   "einops": [
+    "==0.6.0"
+   ],
+   "entrypoints": [
+    "==0.4"
+   ],
+   "equinox": [
+    "==0.9.2"
+   ],
+   "etils": [
+    "==1.0.0"
+   ],
+   "executing": [
+    "==0.8.3"
+   ],
+   "fonttools": [
+    "==4.38.0"
+   ],
+   "frozenlist": [
+    "==1.3.3"
+   ],
+   "fsspec": [
+    "==2023.1.0"
+   ],
+   "future": [
+    "==0.18.3"
+   ],
+   "gast": [
+    "==0.5.3"
+   ],
+   "geomstats": [
+    "==2.3.1"
+   ],
+   "gitdb": [
+    "==4.0.10"
+   ],
+   "gitpython": [
+    "==3.1.31"
+   ],
+   "google-auth": [
+    "==2.16.1"
+   ],
+   "google-auth-oauthlib": [
+    "==0.4.6"
+   ],
+   "grpcio": [
+    "==1.51.3"
+   ],
+   "hydra-colorlog": [
+    "==1.1.0"
+   ],
+   "hydra-core": [
+    "==1.1.1"
+   ],
+   "hydra-joblib-launcher": [
+    "==1.1.5"
+   ],
+   "hydra-submitit-launcher": [
+    "==1.2.0"
+   ],
+   "idna": [
+    "==3.4"
+   ],
+   "importlib-metadata": [
+    "==6.0.0"
+   ],
+   "importlib-resources": [
+    "==5.12.0"
+   ],
+   "ipykernel": [
+    "==6.19.2"
+   ],
+   "ipython": [
+    "==8.10.0"
+   ],
+   "jax": [
+    "==0.4.1"
+   ],
+   "jaxtyping": [
+    "==0.2.13"
+   ],
+   "jedi": [
+    "==0.18.1"
+   ],
+   "jmp": [
+    "==0.0.4"
+   ],
+   "joblib": [
+    "==1.2.0"
+   ],
+   "jupyter-client": [
+    "==7.4.9"
+   ],
+   "jupyter-core": [
+    "==5.2.0"
+   ],
+   "kiwisolver": [
+    "==1.4.4"
+   ],
+   "lmdb": [
+    "==1.4.0"
+   ],
+   "markdown": [
+    "==3.4.1"
+   ],
+   "markupsafe": [
+    "==2.1.2"
+   ],
+   "matplotlib": [
+    "==3.7.0"
+   ],
+   "matplotlib-inline": [
+    "==0.1.6"
+   ],
+   "multidict": [
+    "==6.0.4"
+   ],
+   "nest-asyncio": [
+    "==1.5.6"
+   ],
+   "numpy": [
+    "==1.22.4"
+   ],
+   "nvidia-cublas-cu11": [
+    "==11.10.3.66"
+   ],
+   "nvidia-cuda-nvrtc-cu11": [
+    "==11.7.99"
+   ],
+   "nvidia-cuda-runtime-cu11": [
+    "==11.7.99"
+   ],
+   "nvidia-cudnn-cu11": [
+    "==8.5.0.96"
+   ],
+   "oauthlib": [
+    "==3.2.2"
+   ],
+   "omegaconf": [
+    "==2.1.2"
+   ],
+   "opt-einsum": [
+    "==3.3.0"
+   ],
+   "optax": [
+    "==0.1.4"
+   ],
+   "packaging": [
+    "==23.0"
+   ],
+   "pandas": [
+    "==1.5.3"
+   ],
+   "parso": [
+    "==0.8.3"
+   ],
+   "pathtools": [
+    "==0.1.2"
+   ],
+   "pexpect": [
+    "==4.8.0"
+   ],
+   "pickleshare": [
+    "==0.7.5"
+   ],
+   "pillow": [
+    "==9.4.0"
+   ],
+   "pip": [
+    "==23.0.1"
+   ],
+   "platformdirs": [
+    "==2.5.2"
+   ],
+   "prompt-toolkit": [
+    "==3.0.36"
+   ],
+   "protobuf": [
+    "==4.22.0"
+   ],
+   "psutil": [
+    "==5.9.4"
+   ],
+   "ptyprocess": [
+    "==0.7.0"
+   ],
+   "pure-eval": [
+    "==0.2.2"
+   ],
+   "pyasn1": [
+    "==0.4.8"
+   ],
+   "pyasn1-modules": [
+    "==0.2.8"
+   ],
+   "pygments": [
+    "==2.11.2"
+   ],
+   "pyparsing": [
+    "==3.0.9"
+   ],
+   "python-dateutil": [
+    "==2.8.2"
+   ],
+   "pytz": [
+    "==2022.7.1"
+   ],
+   "pyyaml": [
+    "==6.0"
+   ],
+   "pyzmq": [
+    "==23.2.0"
+   ],
+   "requests": [
+    "==2.28.2"
+   ],
+   "requests-oauthlib": [
+    "==1.3.1"
+   ],
+   "rsa": [
+    "==4.9"
+   ],
+   "scikit-learn": [
+    "==1.2.1"
+   ],
+   "scipy": [
+    "==1.10.1"
+   ],
+   "seaborn": [
+    "==0.12.2"
+   ],
+   "sentry-sdk": [
+    "==1.16.0"
+   ],
+   "setproctitle": [
+    "==1.3.2"
+   ],
+   "setuptools": [
+    "==65.6.3"
+   ],
+   "six": [
+    "==1.16.0"
+   ],
+   "smmap": [
+    "==5.0.0"
+   ],
+   "stack-data": [
+    "==0.2.0"
+   ],
+   "submitit": [
+    "==1.4.0"
+   ],
+   "tabulate": [
+    "==0.9.0"
+   ],
+   "tensorboard": [
+    "==2.12.0"
+   ],
+   "tensorboard-data-server": [
+    "==0.7.0"
+   ],
+   "tensorboard-plugin-wit": [
+    "==1.8.1"
+   ],
+   "tensorflow-probability": [
+    "==0.19.0"
+   ],
+   "threadpoolctl": [
+    "==3.1.0"
+   ],
+   "toolz": [
+    "==0.12.0"
+   ],
+   "torch": [
+    "==1.13.1"
+   ],
+   "torch-tb-profiler": [
+    "==0.4.1"
+   ],
+   "torchaudio": [
+    "==0.13.1"
+   ],
+   "torchvision": [
+    "==0.14.1"
+   ],
+   "tornado": [
+    "==6.2"
+   ],
+   "tqdm": [
+    "==4.64.1"
+   ],
+   "traitlets": [
+    "==5.7.1"
+   ],
+   "typeguard": [
+    "==2.13.3"
+   ],
+   "typing-extensions": [
+    "==4.5.0"
+   ],
+   "urllib3": [
+    "==1.26.14"
+   ],
+   "wandb": [
+    "==0.13.10"
+   ],
+   "wcwidth": [
+    "==0.2.5"
+   ],
+   "werkzeug": [
+    "==2.2.3"
+   ],
+   "wheel": [
+    "==0.38.4"
+   ],
+   "yaml-include": [
+    "==1.0.0"
+   ],
+   "yarl": [
+    "==1.8.2"
+   ],
+   "zipp": [
+    "==3.15.0"
+   ]
+  },
+  "https://github.com/Violet24K/Eywa": {
+   "absl-py": [
+    "==2.4.0"
+   ],
+   "accelerate": [
+    "==1.12.0"
+   ],
+   "adagio": [
+    "==0.2.6"
+   ],
+   "aiohappyeyeballs": [
+    "==2.6.1"
+   ],
+   "aiohttp": [
+    "==3.13.3"
+   ],
+   "aiohttp-cors": [
+    "==0.8.1"
+   ],
+   "aiosignal": [
+    "==1.4.0"
+   ],
+   "alembic": [
+    "==1.18.4"
+   ],
+   "annotated-doc": [
+    "==0.0.4"
+   ],
+   "annotated-types": [
+    "==0.7.0"
+   ],
+   "anthropic": [
+    "==0.79.0"
+   ],
+   "antlr4-python3-runtime": [
+    "==4.9.3"
+   ],
+   "anyio": [
+    "==4.12.1"
+   ],
+   "apsw": [
+    "==3.51.2.0"
+   ],
+   "apswutils": [
+    "==0.1.2"
+   ],
+   "argon2-cffi": [
+    "==25.1.0"
+   ],
+   "argon2-cffi-bindings": [
+    "==25.1.0"
+   ],
+   "arrow": [
+    "==1.4.0"
+   ],
+   "asttokens": [
+    "==3.0.1"
+   ],
+   "async-lru": [
+    "==2.1.0"
+   ],
+   "attrs": [
+    "==25.4.0"
+   ],
+   "authlib": [
+    "==1.6.7"
+   ],
+   "autogluon": [
+    "==1.5.0"
+   ],
+   "autogluon-common": [
+    "==1.5.0"
+   ],
+   "autogluon-core": [
+    "==1.5.0"
+   ],
+   "autogluon-features": [
+    "==1.5.0"
+   ],
+   "autogluon-multimodal": [
+    "==1.5.0"
+   ],
+   "autogluon-tabular": [
+    "==1.5.0"
+   ],
+   "autogluon-timeseries": [
+    "==1.5.0"
+   ],
+   "babel": [
+    "==2.18.0"
+   ],
+   "backoff": [
+    "==2.2.1"
+   ],
+   "backports-tarfile": [
+    "==1.2.0"
+   ],
+   "beartype": [
+    "==0.22.9"
+   ],
+   "beautifulsoup4": [
+    "==4.14.3"
+   ],
+   "bleach": [
+    "==6.3.0"
+   ],
+   "blis": [
+    "==1.3.3"
+   ],
+   "boto3": [
+    "==1.42.48"
+   ],
+   "botocore": [
+    "==1.42.48"
+   ],
+   "bottleneck": [
+    "==1.6.0"
+   ],
+   "cachetools": [
+    "==7.0.1"
+   ],
+   "catalogue": [
+    "==2.0.10"
+   ],
+   "catboost": [
+    "==1.2.8"
+   ],
+   "certifi": [
+    "==2026.1.4"
+   ],
+   "cffi": [
+    "==2.0.0"
+   ],
+   "charset-normalizer": [
+    "==3.4.4"
+   ],
+   "chronos-forecasting": [
+    "==2.2.2"
+   ],
+   "click": [
+    "==8.2.1"
+   ],
+   "cloudpathlib": [
+    "==0.23.0"
+   ],
+   "cloudpickle": [
+    "==3.1.2"
+   ],
+   "colorama": [
+    "==0.4.6"
+   ],
+   "colorful": [
+    "==0.5.8"
+   ],
+   "colorlog": [
+    "==6.10.1"
+   ],
+   "comm": [
+    "==0.2.3"
+   ],
+   "confection": [
+    "==0.1.5"
+   ],
+   "contourpy": [
+    "==1.3.3"
+   ],
+   "coreforecast": [
+    "==0.0.16"
+   ],
+   "croniter": [
+    "==6.0.0"
+   ],
+   "cryptography": [
+    "==46.0.5"
+   ],
+   "cycler": [
+    "==0.12.1"
+   ],
+   "cyclopts": [
+    "==4.5.2"
+   ],
+   "cymem": [
+    "==2.0.13"
+   ],
+   "datasets": [
+    "==4.0.0"
+   ],
+   "debugpy": [
+    "==1.8.20"
+   ],
+   "decorator": [
+    "==5.2.1"
+   ],
+   "defusedxml": [
+    "==0.7.1"
+   ],
+   "dill": [
+    "==0.3.8"
+   ],
+   "diskcache": [
+    "==5.6.3"
+   ],
+   "distlib": [
+    "==0.4.0"
+   ],
+   "distro": [
+    "==1.9.0"
+   ],
+   "dnspython": [
+    "==2.8.0"
+   ],
+   "docstring-parser": [
+    "==0.17.0"
+   ],
+   "docutils": [
+    "==0.22.4"
+   ],
+   "einops": [
+    "==0.8.2"
+   ],
+   "einx": [
+    "==0.3.0"
+   ],
+   "email-validator": [
+    "==2.3.0"
+   ],
+   "eval-type-backport": [
+    "==0.3.1"
+   ],
+   "evaluate": [
+    "==0.4.6"
+   ],
+   "exceptiongroup": [
+    "==1.3.1"
+   ],
+   "executing": [
+    "==2.2.1"
+   ],
+   "fakeredis": [
+    "==2.33.0"
+   ],
+   "fastai": [
+    "==2.8.6"
+   ],
+   "fastcore": [
+    "==1.12.13"
+   ],
+   "fastdownload": [
+    "==0.0.7"
+   ],
+   "fastjsonschema": [
+    "==2.21.2"
+   ],
+   "fastlite": [
+    "==0.2.4"
+   ],
+   "fastmcp": [
+    "==2.14.5"
+   ],
+   "fastprogress": [
+    "==1.1.3"
+   ],
+   "fasttransform": [
+    "==0.0.2"
+   ],
+   "filelock": [
+    "==3.21.1"
+   ],
+   "filetype": [
+    "==1.2.0"
+   ],
+   "fonttools": [
+    "==4.61.1"
+   ],
+   "fqdn": [
+    "==1.5.1"
+   ],
+   "frozendict": [
+    "==2.4.7"
+   ],
+   "frozenlist": [
+    "==1.8.0"
+   ],
+   "fsspec": [
+    "==2025.3.0"
+   ],
+   "fugue": [
+    "==0.9.6"
+   ],
+   "future": [
+    "==1.0.0"
+   ],
+   "gdown": [
+    "==5.2.1"
+   ],
+   "gluonts": [
+    "==0.16.2"
+   ],
+   "google-api-core": [
+    "==2.29.0"
+   ],
+   "google-auth": [
+    "==2.48.0"
+   ],
+   "google-cloud-aiplatform": [
+    "==1.138.0"
+   ],
+   "google-cloud-bigquery": [
+    "==3.40.1"
+   ],
+   "google-cloud-core": [
+    "==2.5.0"
+   ],
+   "google-cloud-resource-manager": [
+    "==1.16.0"
+   ],
+   "google-cloud-storage": [
+    "==3.9.0"
+   ],
+   "google-cloud-vectorsearch": [
+    "==0.5.0"
+   ],
+   "google-crc32c": [
+    "==1.8.0"
+   ],
+   "google-genai": [
+    "==1.63.0"
+   ],
+   "google-resumable-media": [
+    "==2.8.0"
+   ],
+   "googleapis-common-protos": [
+    "==1.72.0"
+   ],
+   "graphviz": [
+    "==0.21"
+   ],
+   "greenlet": [
+    "==3.3.1"
+   ],
+   "grpc-google-iam-v1": [
+    "==0.14.3"
+   ],
+   "grpcio": [
+    "==1.78.1"
+   ],
+   "grpcio-status": [
+    "==1.78.1"
+   ],
+   "h11": [
+    "==0.16.0"
+   ],
+   "hf-xet": [
+    "==1.2.0"
+   ],
+   "httpcore": [
+    "==1.0.9"
+   ],
+   "httptools": [
+    "==0.7.1"
+   ],
+   "httpx": [
+    "==0.28.1"
+   ],
+   "httpx-sse": [
+    "==0.4.3"
+   ],
+   "huggingface-hub": [
+    "==0.36.2"
+   ],
+   "hyperopt": [
+    "==0.2.7"
+   ],
+   "idna": [
+    "==3.11"
+   ],
+   "imageio": [
+    "==2.37.2"
+   ],
+   "importlib-metadata": [
+    "==8.7.1"
+   ],
+   "iniconfig": [
+    "==2.3.0"
+   ],
+   "ipykernel": [
+    "==7.2.0"
+   ],
+   "ipython": [
+    "==9.10.0"
+   ],
+   "ipython-pygments-lexers": [
+    "==1.1.1"
+   ],
+   "ipywidgets": [
+    "==8.1.8"
+   ],
+   "isoduration": [
+    "==20.11.0"
+   ],
+   "itsdangerous": [
+    "==2.2.0"
+   ],
+   "jaraco-classes": [
+    "==3.4.0"
+   ],
+   "jaraco-context": [
+    "==6.1.0"
+   ],
+   "jaraco-functools": [
+    "==4.4.0"
+   ],
+   "jedi": [
+    "==0.19.2"
+   ],
+   "jinja2": [
+    "==3.1.6"
+   ],
+   "jiter": [
+    "==0.13.0"
+   ],
+   "jmespath": [
+    "==1.1.0"
+   ],
+   "joblib": [
+    "==1.5.3"
+   ],
+   "json5": [
+    "==0.13.0"
+   ],
+   "jsonpatch": [
+    "==1.33"
+   ],
+   "jsonpointer": [
+    "==3.0.0"
+   ],
+   "jsonref": [
+    "==1.1.0"
+   ],
+   "jsonschema": [
+    "==4.23.0"
+   ],
+   "jsonschema-path": [
+    "==0.3.4"
+   ],
+   "jsonschema-specifications": [
+    "==2025.9.1"
+   ],
+   "jupyter": [
+    "==1.1.1"
+   ],
+   "jupyter-client": [
+    "==8.8.0"
+   ],
+   "jupyter-console": [
+    "==6.6.3"
+   ],
+   "jupyter-core": [
+    "==5.9.1"
+   ],
+   "jupyter-events": [
+    "==0.12.0"
+   ],
+   "jupyter-lsp": [
+    "==2.3.0"
+   ],
+   "jupyter-server": [
+    "==2.17.0"
+   ],
+   "jupyter-server-terminals": [
+    "==0.5.4"
+   ],
+   "jupyterlab": [
+    "==4.5.4"
+   ],
+   "jupyterlab-pygments": [
+    "==0.3.0"
+   ],
+   "jupyterlab-server": [
+    "==2.28.0"
+   ],
+   "jupyterlab-widgets": [
+    "==3.0.16"
+   ],
+   "keyring": [
+    "==25.7.0"
+   ],
+   "kiwisolver": [
+    "==1.4.9"
+   ],
+   "langchain": [
+    "==1.2.10"
+   ],
+   "langchain-core": [
+    "==1.2.12"
+   ],
+   "langchain-google-genai": [
+    "==4.2.1"
+   ],
+   "langchain-google-vertexai": [
+    "==3.2.2"
+   ],
+   "langchain-mcp-adapters": [
+    "==0.2.1"
+   ],
+   "langchain-openai": [
+    "==1.1.9"
+   ],
+   "langchain-tests": [
+    "==1.1.5"
+   ],
+   "langgraph": [
+    "==1.0.8"
+   ],
+   "langgraph-checkpoint": [
+    "==4.0.0"
+   ],
+   "langgraph-prebuilt": [
+    "==1.0.7"
+   ],
+   "langgraph-sdk": [
+    "==0.3.5"
+   ],
+   "langsmith": [
+    "==0.7.1"
+   ],
+   "lark": [
+    "==1.3.1"
+   ],
+   "lazy-loader": [
+    "==0.4"
+   ],
+   "lightgbm": [
+    "==4.6.0"
+   ],
+   "lightning": [
+    "==2.5.6"
+   ],
+   "lightning-utilities": [
+    "==0.15.2"
+   ],
+   "llvmlite": [
+    "==0.46.0"
+   ],
+   "loguru": [
+    "==0.7.3"
+   ],
+   "lupa": [
+    "==2.6"
+   ],
+   "mako": [
+    "==1.3.10"
+   ],
+   "markdown": [
+    "==3.10.2"
+   ],
+   "markdown-it-py": [
+    "==4.0.0"
+   ],
+   "markupsafe": [
+    "==3.0.3"
+   ],
+   "matplotlib": [
+    "==3.10.8"
+   ],
+   "matplotlib-inline": [
+    "==0.2.1"
+   ],
+   "mcp": [
+    "==1.26.0"
+   ],
+   "mdurl": [
+    "==0.1.2"
+   ],
+   "mistune": [
+    "==3.2.0"
+   ],
+   "mlforecast": [
+    "==0.14.0"
+   ],
+   "model-index": [
+    "==0.1.11"
+   ],
+   "more-itertools": [
+    "==10.8.0"
+   ],
+   "mpmath": [
+    "==1.3.0"
+   ],
+   "msgpack": [
+    "==1.1.2"
+   ],
+   "multidict": [
+    "==6.7.1"
+   ],
+   "multiprocess": [
+    "==0.70.16"
+   ],
+   "murmurhash": [
+    "==1.0.15"
+   ],
+   "narwhals": [
+    "==2.16.0"
+   ],
+   "nbclient": [
+    "==0.10.4"
+   ],
+   "nbconvert": [
+    "==7.17.0"
+   ],
+   "nbformat": [
+    "==5.10.4"
+   ],
+   "nest-asyncio": [
+    "==1.6.0"
+   ],
+   "networkx": [
+    "==3.6.1"
+   ],
+   "nlpaug": [
+    "==1.1.11"
+   ],
+   "nltk": [
+    "==3.9.2"
+   ],
+   "notebook": [
+    "==7.5.3"
+   ],
+   "notebook-shim": [
+    "==0.2.4"
+   ],
+   "numba": [
+    "==0.63.1"
+   ],
+   "numexpr": [
+    "==2.14.1"
+   ],
+   "numpy": [
+    "==2.1.3"
+   ],
+   "nvidia-ml-py": [
+    "==13.590.48"
+   ],
+   "nvidia-ml-py3": [
+    "==7.352.0"
+   ],
+   "oauthlib": [
+    "==3.3.1"
+   ],
+   "omegaconf": [
+    "==2.3.0"
+   ],
+   "openai": [
+    "==2.20.0"
+   ],
+   "openapi-pydantic": [
+    "==0.5.1"
+   ],
+   "opencensus": [
+    "==0.11.4"
+   ],
+   "opencensus-context": [
+    "==0.1.3"
+   ],
+   "opendatalab": [
+    "==0.0.10"
+   ],
+   "openmim": [
+    "==0.3.9"
+   ],
+   "opentelemetry-api": [
+    "==1.39.1"
+   ],
+   "opentelemetry-exporter-prometheus": [
+    "==0.60b1"
+   ],
+   "opentelemetry-proto": [
+    "==1.39.1"
+   ],
+   "opentelemetry-sdk": [
+    "==1.39.1"
+   ],
+   "opentelemetry-semantic-conventions": [
+    "==0.60b1"
+   ],
+   "openxlab": [
+    "==0.0.11"
+   ],
+   "optuna": [
+    "==4.7.0"
+   ],
+   "ordered-set": [
+    "==4.1.0"
+   ],
+   "orjson": [
+    "==3.11.7"
+   ],
+   "ormsgpack": [
+    "==1.12.2"
+   ],
+   "overrides": [
+    "==7.7.0"
+   ],
+   "packaging": [],
+   "pandas": [
+    "==2.3.3"
+   ],
+   "pandocfilters": [
+    "==1.5.1"
+   ],
+   "parso": [
+    "==0.8.6"
+   ],
+   "pathable": [
+    "==0.4.4"
+   ],
+   "pathvalidate": [
+    "==3.3.1"
+   ],
+   "patsy": [
+    "==1.0.2"
+   ],
+   "pbr": [
+    "==7.0.3"
+   ],
+   "pdf2image": [
+    "==1.17.0"
+   ],
+   "peft": [
+    "==0.17.1"
+   ],
+   "pillow": [
+    "==11.3.0"
+   ],
+   "platformdirs": [
+    "==4.7.0"
+   ],
+   "plotly": [
+    "==6.5.2"
+   ],
+   "pluggy": [
+    "==1.6.0"
+   ],
+   "plum-dispatch": [
+    "==2.6.1"
+   ],
+   "posthog": [
+    "==6.9.3"
+   ],
+   "preshed": [
+    "==3.0.12"
+   ],
+   "prometheus-client": [
+    "==0.24.1"
+   ],
+   "prompt-toolkit": [
+    "==3.0.52"
+   ],
+   "propcache": [
+    "==0.4.1"
+   ],
+   "proto-plus": [
+    "==1.27.1"
+   ],
+   "protobuf": [
+    "==6.33.5"
+   ],
+   "psutil": [
+    "==7.1.3"
+   ],
+   "pure-eval": [
+    "==0.2.3"
+   ],
+   "py-cpuinfo": [
+    "==9.0.0"
+   ],
+   "py-key-value-aio": [
+    "==0.3.0"
+   ],
+   "py-key-value-shared": [
+    "==0.3.0"
+   ],
+   "py-spy": [
+    "==0.4.1"
+   ],
+   "py4j": [
+    "==0.10.9.9"
+   ],
+   "pyarrow": [
+    "==20.0.0"
+   ],
+   "pyasn1": [
+    "==0.6.2"
+   ],
+   "pyasn1-modules": [
+    "==0.4.2"
+   ],
+   "pycparser": [
+    "==3.0"
+   ],
+   "pycryptodome": [
+    "==3.23.0"
+   ],
+   "pydantic": [
+    "==2.12.5"
+   ],
+   "pydantic-core": [
+    "==2.41.5"
+   ],
+   "pydantic-settings": [
+    "==2.12.0"
+   ],
+   "pydocket": [
+    "==0.17.7"
+   ],
+   "pygments": [
+    "==2.19.2"
+   ],
+   "pyjwt": [
+    "==2.11.0"
+   ],
+   "pyparsing": [
+    "==3.3.2"
+   ],
+   "pyperclip": [
+    "==1.11.0"
+   ],
+   "pysocks": [
+    "==1.7.1"
+   ],
+   "pytesseract": [
+    "==0.3.13"
+   ],
+   "pytest": [
+    "==9.0.2"
+   ],
+   "pytest-asyncio": [
+    "==1.3.0"
+   ],
+   "pytest-benchmark": [
+    "==5.2.3"
+   ],
+   "pytest-codspeed": [
+    "==4.3.0"
+   ],
+   "pytest-recording": [
+    "==0.13.4"
+   ],
+   "pytest-socket": [
+    "==0.7.0"
+   ],
+   "python-dateutil": [
+    "==2.9.0.post0"
+   ],
+   "python-dotenv": [
+    "==1.2.1"
+   ],
+   "python-fasthtml": [
+    "==0.12.41"
+   ],
+   "python-json-logger": [
+    "==4.0.0"
+   ],
+   "python-multipart": [
+    "==0.0.22"
+   ],
+   "pytorch-lightning": [
+    "==2.6.1"
+   ],
+   "pytorch-metric-learning": [
+    "==2.8.1"
+   ],
+   "pytz": [
+    "==2025.2"
+   ],
+   "pywin32": [
+    "==311"
+   ],
+   "pywin32-ctypes": [
+    "==0.2.3"
+   ],
+   "pywinpty": [
+    "==3.0.3"
+   ],
+   "pyyaml": [
+    "==6.0.3"
+   ],
+   "pyzmq": [
+    "==27.1.0"
+   ],
+   "ray": [
+    "==2.52.1"
+   ],
+   "redis": [
+    "==7.1.1"
+   ],
+   "referencing": [
+    "==0.36.2"
+   ],
+   "regex": [
+    "==2026.1.15"
+   ],
+   "requests": [
+    "==2.32.5"
+   ],
+   "requests-toolbelt": [
+    "==1.0.0"
+   ],
+   "rfc3339-validator": [
+    "==0.1.4"
+   ],
+   "rfc3986-validator": [
+    "==0.1.1"
+   ],
+   "rfc3987-syntax": [
+    "==1.1.0"
+   ],
+   "rich": [
+    "==14.3.2"
+   ],
+   "rich-rst": [
+    "==1.3.2"
+   ],
+   "rpds-py": [
+    "==0.30.0"
+   ],
+   "rsa": [
+    "==4.9.1"
+   ],
+   "ruff": [
+    "==0.15.4"
+   ],
+   "s3transfer": [
+    "==0.16.0"
+   ],
+   "safetensors": [
+    "==0.7.0"
+   ],
+   "scikit-image": [
+    "==0.25.2"
+   ],
+   "scikit-learn": [
+    "==1.7.2"
+   ],
+   "scipy": [
+    "==1.16.3"
+   ],
+   "send2trash": [
+    "==2.1.0"
+   ],
+   "sentencepiece": [
+    "==0.2.1"
+   ],
+   "seqeval": [
+    "==1.2.2"
+   ],
+   "shellingham": [
+    "==1.5.4"
+   ],
+   "six": [
+    "==1.17.0"
+   ],
+   "smart-open": [
+    "==7.5.0"
+   ],
+   "sniffio": [
+    "==1.3.1"
+   ],
+   "sortedcontainers": [
+    "==2.4.0"
+   ],
+   "soupsieve": [
+    "==2.8.3"
+   ],
+   "spacy": [
+    "==3.8.11"
+   ],
+   "spacy-legacy": [
+    "==3.0.12"
+   ],
+   "spacy-loggers": [
+    "==1.0.5"
+   ],
+   "sqlalchemy": [
+    "==2.0.46"
+   ],
+   "srsly": [
+    "==2.5.2"
+   ],
+   "sse-starlette": [
+    "==3.2.0"
+   ],
+   "stack-data": [
+    "==0.6.3"
+   ],
+   "starlette": [
+    "==0.52.1"
+   ],
+   "statsforecast": [
+    "==2.0.1"
+   ],
+   "statsmodels": [
+    "==0.14.6"
+   ],
+   "stevedore": [
+    "==5.4.1"
+   ],
+   "sympy": [
+    "==1.14.0"
+   ],
+   "syrupy": [
+    "==5.1.0"
+   ],
+   "tabpfn": [
+    "==6.4.1"
+   ],
+   "tabpfn-common-utils": [
+    "==0.2.16"
+   ],
+   "tabulate": [
+    "==0.9.0"
+   ],
+   "tenacity": [
+    "==9.1.4"
+   ],
+   "tensorboard": [
+    "==2.20.0"
+   ],
+   "tensorboard-data-server": [
+    "==0.7.2"
+   ],
+   "tensorboardx": [
+    "==2.6.4"
+   ],
+   "terminado": [
+    "==0.18.1"
+   ],
+   "text-unidecode": [
+    "==1.3"
+   ],
+   "thinc": [
+    "==8.3.10"
+   ],
+   "threadpoolctl": [
+    "==3.6.0"
+   ],
+   "tifffile": [
+    "==2026.1.28"
+   ],
+   "tiktoken": [
+    "==0.12.0"
+   ],
+   "timm": [
+    "==1.0.3"
+   ],
+   "tinycss2": [
+    "==1.4.0"
+   ],
+   "tokenizers": [
+    "==0.22.2"
+   ],
+   "toolz": [
+    "==0.12.1"
+   ],
+   "torch": [
+    "==2.9.1"
+   ],
+   "torchmetrics": [
+    "==1.7.4"
+   ],
+   "torchvision": [
+    "==0.24.1"
+   ],
+   "tornado": [
+    "==6.5.4"
+   ],
+   "tqdm": [
+    "==4.67.3"
+   ],
+   "traitlets": [
+    "==5.14.3"
+   ],
+   "transformers": [
+    "==4.57.6"
+   ],
+   "triad": [
+    "==1.0.2"
+   ],
+   "typer": [
+    "==0.23.0"
+   ],
+   "typer-slim": [
+    "==0.23.0"
+   ],
+   "typing-extensions": [
+    "==4.15.0"
+   ],
+   "typing-inspection": [
+    "==0.4.2"
+   ],
+   "tzdata": [
+    "==2025.3"
+   ],
+   "uri-template": [
+    "==1.3.0"
+   ],
+   "urllib3": [
+    "==2.6.3"
+   ],
+   "utilsforecast": [
+    "==0.2.11"
+   ],
+   "uuid-utils": [
+    "==0.14.0"
+   ],
+   "uvicorn": [
+    "==0.40.0"
+   ],
+   "validators": [
+    "==0.35.0"
+   ],
+   "vcrpy": [
+    "==8.1.1"
+   ],
+   "virtualenv": [
+    "==20.36.1"
+   ],
+   "wasabi": [
+    "==1.1.3"
+   ],
+   "watchfiles": [
+    "==1.1.1"
+   ],
+   "wcwidth": [
+    "==0.6.0"
+   ],
+   "weasel": [
+    "==0.4.3"
+   ],
+   "webcolors": [
+    "==25.10.0"
+   ],
+   "webencodings": [
+    "==0.5.1"
+   ],
+   "websocket-client": [
+    "==1.9.0"
+   ],
+   "websockets": [
+    "==15.0.1"
+   ],
+   "werkzeug": [
+    "==3.1.5"
+   ],
+   "widgetsnbextension": [
+    "==4.0.15"
+   ],
+   "win32-setctime": [
+    "==1.2.0"
+   ],
+   "window-ops": [
+    "==0.0.15"
+   ],
+   "wrapt": [
+    "==2.1.1"
+   ],
+   "xgboost": [
+    "==3.1.3"
+   ],
+   "xxhash": [
+    "==3.6.0"
+   ],
+   "yarl": [
+    "==1.22.0"
+   ],
+   "zipp": [
+    "==3.23.0"
+   ],
+   "zstandard": [
+    "==0.25.0"
+   ]
+  },
+  "https://github.com/Ytchen981/Iterative-Feature-Merging": {
+   "easydict": [
+    "==1.9"
+   ],
+   "matplotlib": [
+    "==3.4.3"
+   ],
+   "numpy": [
+    "==1.26.4"
+   ],
+   "pillow": [
+    "==10.2.0"
+   ],
+   "pyyaml": [
+    "==6.0.1"
+   ],
+   "scipy": [
+    "==1.7.3"
+   ],
+   "tensorboardx": [
+    "==2.6.2.2"
+   ],
+   "thop": [
+    "==0.1.1.post2209072238"
+   ],
+   "tinyimagenet": [
+    "==0.9.9"
+   ],
+   "torch": [
+    "==1.10.1"
+   ],
+   "torchvision": [
+    "==0.11.2"
+   ],
+   "tqdm": [
+    "==4.56.2"
+   ]
+  },
+  "https://github.com/ZJU-REAL/SkillZero": {
+   "accelerate": [],
+   "codetiming": [],
+   "datasets": [],
+   "dill": [],
+   "fastapi": [],
+   "flash-attn": [],
+   "hydra-core": [],
+   "liger-kernel": [],
+   "numpy": [],
+   "packaging": [
+    ">=20.0"
+   ],
+   "pandas": [],
+   "peft": [],
+   "pre-commit": [],
+   "pyarrow": [
+    ">=19.0.0"
+   ],
+   "pybind11": [],
+   "pylatexenc": [],
+   "qwen-vl-utils": [],
+   "ray": [],
+   "tensordict": [
+    "<=0.6.2"
+   ],
+   "torchdata": [],
+   "transformers": [
+    "==4.51.1"
+   ],
+   "uvicorn": [],
+   "wandb": []
+  },
+  "https://github.com/ZethWang/AgentOPSD": {
+   "accelerate": [],
+   "codetiming": [],
+   "datasets": [],
+   "dill": [],
+   "fastapi": [],
+   "flash-attn": [],
+   "hydra-core": [],
+   "liger-kernel": [],
+   "numpy": [],
+   "packaging": [
+    ">=20.0"
+   ],
+   "pandas": [],
+   "peft": [],
+   "pre-commit": [],
+   "pyarrow": [
+    ">=19.0.0"
+   ],
+   "pybind11": [],
+   "pylatexenc": [],
+   "qwen-vl-utils": [],
+   "ray": [],
+   "tensordict": [
+    "<=0.6.2"
+   ],
+   "torchdata": [],
+   "transformers": [
+    "==4.51.1"
+   ],
+   "uvicorn": [],
+   "wandb": []
+  },
+  "https://github.com/aiwaves-cn/agents": {
+   "backoff": [
+    "==2.2.1"
+   ],
+   "beautifulsoup4": [
+    "==4.12.3"
+   ],
+   "bidict": [
+    "==0.23.1"
+   ],
+   "google-api-core": [
+    "==2.17.1"
+   ],
+   "google-api-python-client": [
+    "==2.122.0"
+   ],
+   "google-auth": [
+    "==2.28.2"
+   ],
+   "google-auth-httplib2": [
+    "==0.2.0"
+   ],
+   "google-auth-oauthlib": [
+    "==1.2.0"
+   ],
+   "google-search-results": [
+    "==2.4.2"
+   ],
+   "googleapis-common-protos": [
+    "==1.63.0"
+   ],
+   "gradio": [
+    "==4.21.0"
+   ],
+   "langchain-community": [
+    "==0.0.29"
+   ],
+   "langchain-core": [
+    "==0.1.33"
+   ],
+   "litellm": [
+    "==1.35.38"
+   ],
+   "numpy": [
+    "==1.26.4"
+   ],
+   "open-interpreter": [
+    "==0.2.5"
+   ],
+   "openai": [
+    "==1.14.0"
+   ],
+   "pandas": [
+    "==1.5.3"
+   ],
+   "pymilvus": [
+    "==2.4.0"
+   ],
+   "qdrant-client": [
+    "==1.8.2"
+   ],
+   "selenium": [
+    "==4.18.1"
+   ],
+   "sentence-transformers": [
+    "==2.5.1"
+   ],
+   "text2vec": [
+    "==1.2.9"
+   ],
+   "torch": [
+    "==2.2.0"
+   ],
+   "tqdm": [
+    "==4.66.2"
+   ],
+   "unstructured": [
+    "==0.12.5"
+   ],
+   "unstructured-client": [
+    "==0.18.0"
+   ],
+   "unstructured-inference": [
+    "==0.7.23"
+   ],
+   "unstructured-pytesseract": [
+    "==0.3.12"
+   ],
+   "wandb": [
+    "==0.16.6"
+   ]
+  },
+  "https://github.com/bytedance/MVDream": {
+   "einops": [],
+   "gradio": [
+    ">=3.13.2"
+   ],
+   "huggingface-hub": [],
+   "imageio": [],
+   "imageio-ffmpeg": [],
+   "numpy": [],
+   "omegaconf": [],
+   "open-clip-torch": [
+    "==2.7.0"
+   ],
+   "opencv-python": [],
+   "torch": [],
+   "tqdm": [],
+   "transformers": [
+    "==4.27.1"
+   ],
+   "xformers": [
+    "==0.0.16"
+   ]
+  },
+  "https://github.com/crkim64/brainmagick-image-recon": {
+   "absl-py": [
+    "==1.3.0"
+   ],
+   "antlr4-python3-runtime": [
+    "==4.8"
+   ],
+   "anyio": [
+    "==3.6.2"
+   ],
+   "argon2-cffi": [
+    "==21.3.0"
+   ],
+   "argon2-cffi-bindings": [
+    "==21.2.0"
+   ],
+   "clip": [
+    "==1.0"
+   ],
+   "contourpy": [
+    "==1.1.1"
+   ],
+   "cycler": [
+    "==0.11.0"
+   ],
+   "easydict": [
+    "==1.9"
+   ],
+   "einops": [
+    "==0.3.0"
+   ],
+   "filelock": [
+    "==3.8.0"
+   ],
+   "fire": [
+    "==0.4.0"
+   ],
+   "fonttools": [
+    "==4.57.0"
+   ],
+   "fsspec": [
+    "==2025.3.0"
+   ],
+   "ftfy": [
+    "==6.1.1"
+   ],
+   "gauss": [
+    "==0.0.9"
+   ],
+   "h5py": [
+    "==3.7.0"
+   ],
+   "huggingface-hub": [
+    "==0.11.0"
+   ],
+   "imageio": [
+    "==2.22.4"
+   ],
+   "importlib-resources": [
+    "==6.4.5"
+   ],
+   "kiwisolver": [
+    "==1.4.7"
+   ],
+   "kornia": [
+    "==0.6.8"
+   ],
+   "lazy-loader": [
+    "==0.4"
+   ],
+   "lpips": [
+    "==0.1.3"
+   ],
+   "matplotlib": [
+    "==3.7.5"
+   ],
+   "mne": [
+    "==1.6.1"
+   ],
+   "mpmath": [
+    "==1.3.0"
+   ],
+   "networkx": [
+    "==3.1"
+   ],
+   "nibabel": [
+    "==4.0.2"
+   ],
+   "nvidia-cublas-cu12": [
+    "==12.4.2.65"
+   ],
+   "nvidia-cuda-cupti-cu12": [
+    "==12.4.99"
+   ],
+   "nvidia-cuda-nvrtc-cu12": [
+    "==12.4.99"
+   ],
+   "nvidia-cuda-runtime-cu12": [
+    "==12.4.99"
+   ],
+   "nvidia-cudnn-cu12": [
+    "==9.1.0.70"
+   ],
+   "nvidia-cufft-cu12": [
+    "==11.2.0.44"
+   ],
+   "nvidia-curand-cu12": [
+    "==10.3.5.119"
+   ],
+   "nvidia-cusolver-cu12": [
+    "==11.6.0.99"
+   ],
+   "nvidia-cusparse-cu12": [
+    "==12.3.0.142"
+   ],
+   "nvidia-nccl-cu12": [
+    "==2.20.5"
+   ],
+   "nvidia-nvjitlink-cu12": [
+    "==12.4.99"
+   ],
+   "nvidia-nvtx-cu12": [
+    "==12.4.99"
+   ],
+   "omegaconf": [
+    "==2.1.1"
+   ],
+   "opencv-python": [
+    "==4.5.1.48"
+   ],
+   "pywavelets": [
+    "==1.4.1"
+   ],
+   "regex": [
+    "==2024.11.6"
+   ],
+   "scikit-image": [
+    "==0.17.2"
+   ],
+   "scipy": [
+    "==1.9.3"
+   ],
+   "setuptools": [
+    "==65.7.0"
+   ],
+   "sniffio": [
+    "==1.3.1"
+   ],
+   "sympy": [
+    "==1.13.3"
+   ],
+   "termcolor": [
+    "==2.4.0"
+   ],
+   "tifffile": [
+    "==2023.7.10"
+   ],
+   "tokenizers": [
+    "==0.12.1"
+   ],
+   "torch": [
+    "==2.4.1+cu124"
+   ],
+   "torchaudio": [
+    "==2.4.1"
+   ],
+   "torchvision": [
+    "==0.19.1+cu124"
+   ],
+   "tqdm": [
+    "==4.60.0"
+   ],
+   "transformers": [
+    "==4.19.2"
+   ],
+   "triton": [
+    "==3.0.0"
+   ],
+   "typing-extensions": [
+    "==4.13.2"
+   ]
+  },
+  "https://github.com/eudald-seeslab/connectome": {
+   "aiohappyeyeballs": [
+    "==2.4.4"
+   ],
+   "aiohttp": [
+    "==3.11.11"
+   ],
+   "aiosignal": [
+    "==1.3.2"
+   ],
+   "annotated-types": [
+    "==0.7.0"
+   ],
+   "attrs": [
+    "==25.1.0"
+   ],
+   "blinker": [
+    "==1.9.0"
+   ],
+   "certifi": [
+    "==2025.1.31"
+   ],
+   "charset-normalizer": [
+    "==3.4.1"
+   ],
+   "click": [
+    "==8.1.8"
+   ],
+   "colorama": [
+    "==0.4.6"
+   ],
+   "contourpy": [
+    "==1.3.1"
+   ],
+   "cycler": [
+    "==0.12.1"
+   ],
+   "dash": [
+    "==2.18.2"
+   ],
+   "dash-core-components": [
+    "==2.0.0"
+   ],
+   "dash-html-components": [
+    "==2.0.0"
+   ],
+   "dash-table": [
+    "==5.0.0"
+   ],
+   "docker-pycreds": [
+    "==0.4.0"
+   ],
+   "filelock": [
+    "==3.17.0"
+   ],
+   "flask": [
+    "==3.0.3"
+   ],
+   "fonttools": [
+    "==4.55.8"
+   ],
+   "frozenlist": [
+    "==1.5.0"
+   ],
+   "fsspec": [
+    "==2025.2.0"
+   ],
+   "gitdb": [
+    "==4.0.12"
+   ],
+   "gitpython": [
+    "==3.1.44"
+   ],
+   "idna": [
+    "==3.10"
+   ],
+   "importlib-metadata": [
+    "==8.6.1"
+   ],
+   "itsdangerous": [
+    "==2.2.0"
+   ],
+   "jinja2": [
+    "==3.1.5"
+   ],
+   "kiwisolver": [
+    "==1.4.8"
+   ],
+   "markupsafe": [
+    "==3.0.2"
+   ],
+   "matplotlib": [
+    "==3.10.0"
+   ],
+   "mpmath": [
+    "==1.3.0"
+   ],
+   "multidict": [
+    "==6.1.0"
+   ],
+   "narwhals": [
+    "==1.25.1"
+   ],
+   "nest-asyncio": [
+    "==1.6.0"
+   ],
+   "networkx": [
+    "==3.4.2"
+   ],
+   "numpy": [
+    "==2.2.2"
+   ],
+   "packaging": [
+    "==24.2"
+   ],
+   "pandas": [
+    "==2.2.3"
+   ],
+   "pillow": [
+    "==11.1.0"
+   ],
+   "platformdirs": [
+    "==4.3.6"
+   ],
+   "plotly": [
+    "==6.0.0"
+   ],
+   "propcache": [
+    "==0.2.1"
+   ],
+   "protobuf": [
+    "==5.29.3"
+   ],
+   "psutil": [
+    "==6.1.1"
+   ],
+   "pydantic": [
+    "==2.10.6"
+   ],
+   "pydantic-core": [
+    "==2.27.2"
+   ],
+   "pyparsing": [
+    "==3.2.1"
+   ],
+   "python-dateutil": [
+    "==2.9.0.post0"
+   ],
+   "pytz": [
+    "==2025.1"
+   ],
+   "pyyaml": [
+    "==6.0.2"
+   ],
+   "requests": [
+    "==2.32.3"
+   ],
+   "retrying": [
+    "==1.3.4"
+   ],
+   "scipy": [
+    "==1.15.1"
+   ],
+   "seaborn": [
+    "==0.13.2"
+   ],
+   "sentry-sdk": [
+    "==2.20.0"
+   ],
+   "setproctitle": [
+    "==1.3.4"
+   ],
+   "six": [
+    "==1.17.0"
+   ],
+   "smmap": [
+    "==5.0.2"
+   ],
+   "sympy": [
+    "==1.13.1"
+   ],
+   "torch": [
+    "==2.6.0"
+   ],
+   "torch-geometric": [
+    "==2.6.1"
+   ],
+   "torch-scatter": [
+    "==2.1.2"
+   ],
+   "torch-sparse": [
+    "==0.6.18"
+   ],
+   "tqdm": [
+    "==4.67.1"
+   ],
+   "typing-extensions": [
+    "==4.12.2"
+   ],
+   "tzdata": [
+    "==2025.1"
+   ],
+   "urllib3": [
+    "==2.3.0"
+   ],
+   "wandb": [
+    "==0.19.6"
+   ],
+   "werkzeug": [
+    "==3.0.6"
+   ],
+   "yarl": [
+    "==1.18.3"
+   ],
+   "zipp": [
+    "==3.21.0"
+   ]
+  },
+  "https://github.com/facebookresearch/audiocraft": {
+   "av": [
+    "==11.0.0"
+   ],
+   "demucs": [],
+   "einops": [],
+   "encodec": [],
+   "flashy": [
+    ">=0.0.1"
+   ],
+   "gradio": [],
+   "huggingface-hub": [],
+   "hydra-colorlog": [],
+   "hydra-core": [
+    ">=1.1"
+   ],
+   "julius": [],
+   "librosa": [],
+   "num2words": [],
+   "numpy": [
+    "<2.0.0"
+   ],
+   "pesq": [],
+   "protobuf": [],
+   "pystoi": [],
+   "sentencepiece": [],
+   "soundfile": [],
+   "spacy": [
+    "==3.7.6"
+   ],
+   "torch": [
+    "==2.1.0"
+   ],
+   "torchaudio": [
+    "<2.1.2,>=2.0.0"
+   ],
+   "torchdiffeq": [],
+   "torchmetrics": [],
+   "torchtext": [
+    "==0.16.0"
+   ],
+   "torchvision": [
+    "==0.16.0"
+   ],
+   "tqdm": [],
+   "transformers": [
+    ">=4.31.0"
+   ],
+   "xformers": [
+    "<0.0.23"
+   ]
+  },
+  "https://github.com/facebookresearch/dinov2": {
+   "cuml-cu11": [],
+   "fvcore": [],
+   "iopath": [],
+   "omegaconf": [],
+   "submitit": [],
+   "torch": [
+    "==2.0.0"
+   ],
+   "torchmetrics": [
+    "==0.10.3"
+   ],
+   "torchvision": [
+    "==0.15.0"
+   ],
+   "xformers": [
+    "==0.0.18"
+   ]
+  },
+  "https://github.com/facebookresearch/nougat": {
+   "albumentations": [
+    "<=1.4.24,>=1.0.0"
+   ],
+   "datasets": [],
+   "lightning": [
+    "<2022,>=2.0.0"
+   ],
+   "nltk": [],
+   "opencv-python-headless": [],
+   "orjson": [],
+   "pypdf": [
+    ">=3.1.0"
+   ],
+   "pypdfium2": [],
+   "rapidfuzz": [],
+   "sconf": [
+    ">=0.2.3"
+   ],
+   "sentencepiece": [],
+   "timm": [
+    "==0.5.4"
+   ],
+   "transformers": [
+    "<=4.38.2,>=4.25.1"
+   ]
+  },
+  "https://github.com/github-anonymous-submission/pose2motion_submission": {
+   "absl-py": [
+    "==1.4.0"
+   ],
+   "appdirs": [
+    "==1.4.4"
+   ],
+   "asttokens": [
+    "==2.2.1"
+   ],
+   "backcall": [
+    "==0.2.0"
+   ],
+   "beautifulsoup4": [
+    "==4.12.2"
+   ],
+   "blessed": [
+    "==1.20.0"
+   ],
+   "cachetools": [
+    "==5.3.0"
+   ],
+   "click": [
+    "==8.1.3"
+   ],
+   "comm": [
+    "==0.1.3"
+   ],
+   "configargparse": [
+    "==1.5.3"
+   ],
+   "contourpy": [
+    "==1.0.7"
+   ],
+   "cycler": [
+    "==0.11.0"
+   ],
+   "debugpy": [
+    "==1.6.7"
+   ],
+   "decorator": [
+    "==4.4.2"
+   ],
+   "dictparse": [
+    "==1.4"
+   ],
+   "docker-pycreds": [
+    "==0.4.0"
+   ],
+   "executing": [
+    "==1.2.0"
+   ],
+   "filelock": [
+    "==3.12.0"
+   ],
+   "fonttools": [
+    "==4.39.3"
+   ],
+   "gdown": [
+    "==4.7.1"
+   ],
+   "gitdb": [
+    "==4.0.10"
+   ],
+   "gitpython": [
+    "==3.1.31"
+   ],
+   "google-auth": [
+    "==2.17.3"
+   ],
+   "google-auth-oauthlib": [
+    "==1.0.0"
+   ],
+   "gpustat": [
+    "==1.1"
+   ],
+   "grpcio": [
+    "==1.54.0"
+   ],
+   "h5py": [
+    "==3.8.0"
+   ],
+   "imageio": [
+    "==2.28.0"
+   ],
+   "imageio-ffmpeg": [
+    "==0.4.8"
+   ],
+   "importlib-metadata": [
+    "==6.5.0"
+   ],
+   "importlib-resources": [
+    "==5.12.0"
+   ],
+   "ipykernel": [
+    "==6.22.0"
+   ],
+   "ipython": [
+    "==8.12.0"
+   ],
+   "jedi": [
+    "==0.18.2"
+   ],
+   "joblib": [
+    "==1.2.0"
+   ],
+   "jupyter-client": [
+    "==8.2.0"
+   ],
+   "jupyter-core": [
+    "==5.3.0"
+   ],
+   "kiwisolver": [
+    "==1.4.4"
+   ],
+   "lazy-loader": [
+    "==0.3"
+   ],
+   "markdown": [
+    "==3.4.3"
+   ],
+   "markupsafe": [
+    "==2.1.2"
+   ],
+   "matplotlib": [
+    "==3.7.1"
+   ],
+   "matplotlib-inline": [
+    "==0.1.6"
+   ],
+   "moviepy": [
+    "==1.0.3"
+   ],
+   "nest-asyncio": [
+    "==1.5.6"
+   ],
+   "networkx": [
+    "==3.2.1"
+   ],
+   "nvidia-ml-py": [
+    "==11.525.112"
+   ],
+   "oauthlib": [
+    "==3.2.2"
+   ],
+   "packaging": [
+    "==23.1"
+   ],
+   "pandas": [
+    "==2.0.1"
+   ],
+   "parso": [
+    "==0.8.3"
+   ],
+   "pathtools": [
+    "==0.1.2"
+   ],
+   "pexpect": [
+    "==4.8.0"
+   ],
+   "pickleshare": [
+    "==0.7.5"
+   ],
+   "platformdirs": [
+    "==3.2.0"
+   ],
+   "proglog": [
+    "==0.1.10"
+   ],
+   "prompt-toolkit": [
+    "==3.0.38"
+   ],
+   "protobuf": [
+    "==4.22.3"
+   ],
+   "psutil": [
+    "==5.9.5"
+   ],
+   "ptyprocess": [
+    "==0.7.0"
+   ],
+   "pure-eval": [
+    "==0.2.2"
+   ],
+   "pyasn1": [
+    "==0.4.8"
+   ],
+   "pyasn1-modules": [
+    "==0.2.8"
+   ],
+   "pygments": [
+    "==2.15.1"
+   ],
+   "pymo": [
+    "==0.0.1"
+   ],
+   "pyparsing": [
+    "==3.0.9"
+   ],
+   "python-dateutil": [
+    "==2.8.2"
+   ],
+   "pytz": [
+    "==2023.3"
+   ],
+   "pyzmq": [
+    "==25.0.2"
+   ],
+   "requests-oauthlib": [
+    "==1.3.1"
+   ],
+   "rsa": [
+    "==4.9"
+   ],
+   "scikit-image": [
+    "==0.22.0"
+   ],
+   "scikit-learn": [
+    "==1.2.2"
+   ],
+   "scipy": [
+    "==1.10.1"
+   ],
+   "sentry-sdk": [
+    "==1.19.1"
+   ],
+   "setproctitle": [
+    "==1.3.2"
+   ],
+   "smmap": [
+    "==5.0.0"
+   ],
+   "soupsieve": [
+    "==2.4.1"
+   ],
+   "stack-data": [
+    "==0.6.2"
+   ],
+   "tensorboard": [
+    "==2.12.2"
+   ],
+   "tensorboard-data-server": [
+    "==0.7.0"
+   ],
+   "tensorboard-plugin-wit": [
+    "==1.8.1"
+   ],
+   "threadpoolctl": [
+    "==3.1.0"
+   ],
+   "tifffile": [
+    "==2023.12.9"
+   ],
+   "torchgeometry": [
+    "==0.1.2"
+   ],
+   "tornado": [
+    "==6.3"
+   ],
+   "traitlets": [
+    "==5.9.0"
+   ],
+   "tzdata": [
+    "==2023.3"
+   ],
+   "v": [
+    "==1"
+   ],
+   "wandb": [
+    "==0.14.2"
+   ],
+   "wcwidth": [
+    "==0.2.6"
+   ],
+   "werkzeug": [
+    "==2.2.3"
+   ],
+   "zipp": [
+    "==3.15.0"
+   ]
+  },
+  "https://github.com/graphdeco-inria/gaussian-splatting": {
+   "joblib": [],
+   "opencv-python": []
+  },
+  "https://github.com/guochengqian/Magic123": {
+   "accelerate": [],
+   "carvekit-colab": [],
+   "dearpygui": [],
+   "debugpy-run": [],
+   "diffusers": [
+    "<1.0,>=0.9.0",
+    ">=0.9.0"
+   ],
+   "easydict": [],
+   "einops": [],
+   "gdown": [],
+   "huggingface-hub": [
+    "<1.0"
+   ],
+   "imageio": [],
+   "imageio-ffmpeg": [],
+   "jupyterlab": [],
+   "kornia": [],
+   "lpips": [],
+   "matplotlib": [],
+   "ninja": [],
+   "numpy": [],
+   "omegaconf": [],
+   "opencv-python": [],
+   "pandas": [],
+   "psutil": [],
+   "pymcubes": [],
+   "pymeshlab": [
+    "==2022.2.post4"
+   ],
+   "pytorch-lightning": [],
+   "rembg": [],
+   "rich": [],
+   "scikit-learn": [],
+   "scipy": [],
+   "sentencepiece": [],
+   "taming-transformers-rom1504": [],
+   "tensorboard": [],
+   "tensorboardx": [],
+   "termcolor": [],
+   "timm": [
+    "==0.6.7"
+   ],
+   "torch": [],
+   "torch-ema": [],
+   "torchvision": [],
+   "tqdm": [],
+   "transformers": [
+    "<5,>=4.25"
+   ],
+   "trimesh": [],
+   "wandb": [],
+   "xatlas": []
+  },
+  "https://github.com/haoheliu/AudioLDM2": {
+   "huggingface-hub": [],
+   "torch": [
+    ">=2.0"
+   ],
+   "transformers": [
+    "==4.30.2"
+   ]
+  },
+  "https://github.com/huangyangyi/TeCH": {
+   "accelerate": [
+    "==0.17.1"
+   ],
+   "albumentations": [
+    "==1.1.0"
+   ],
+   "boto3": [],
+   "chumpy": [],
+   "dataclasses": [],
+   "dearpygui": [
+    "==1.8.0"
+   ],
+   "diffusers": [
+    "==0.15.0"
+   ],
+   "einops": [
+    "==0.4.1"
+   ],
+   "imageio": [
+    "==2.26.0"
+   ],
+   "imageio-ffmpeg": [
+    "==0.4.8"
+   ],
+   "kornia": [
+    "==0.6",
+    ">0.4.0"
+   ],
+   "lpips": [
+    "==0.1.4"
+   ],
+   "matplotlib": [
+    "==3.7.1"
+   ],
+   "mediapipe": [],
+   "mesh-to-sdf": [
+    "==0.0.14"
+   ],
+   "ninja": [
+    "==1.11.1"
+   ],
+   "numpy": [
+    "==1.24.3"
+   ],
+   "omegaconf": [
+    "==2.1.1"
+   ],
+   "open3d": [],
+   "opencv-contrib-python": [],
+   "opencv-python": [
+    "==4.7.0.72"
+   ],
+   "packaging": [
+    "==23.0"
+   ],
+   "pandas": [
+    "==1.5.3"
+   ],
+   "pillow": [
+    "==9.0.1"
+   ],
+   "protobuf": [],
+   "pudb": [
+    "==2019.2"
+   ],
+   "pyfqmr": [],
+   "pymcubes": [
+    "==0.1.4"
+   ],
+   "pymeshfix": [
+    "==0.16.2"
+   ],
+   "pymeshlab": [
+    "==2022.2.post3"
+   ],
+   "pyopengl": [
+    "==3.1.5"
+   ],
+   "pyrender": [
+    "==0.1.45"
+   ],
+   "pyrr": [
+    "==0.10.3"
+   ],
+   "pytorch-lightning": [
+    "==1.9.1"
+   ],
+   "pyvista": [
+    "==0.38.5"
+   ],
+   "replicate": [],
+   "rich": [
+    "==13.3.2"
+   ],
+   "rtree": [],
+   "scikit-image": [],
+   "scikit-learn": [
+    "==1.2.2"
+   ],
+   "scipy": [
+    "==1.9.1"
+   ],
+   "setuptools": [
+    "==59.5.0"
+   ],
+   "streamlit": [
+    ">=0.73.1"
+   ],
+   "tensorboardx": [
+    "==2.6"
+   ],
+   "termcolor": [],
+   "test-tube": [
+    ">=0.7.5"
+   ],
+   "tetgen": [
+    "==0.6.2"
+   ],
+   "torch-ema": [
+    "==0.3"
+   ],
+   "torch-fidelity": [
+    "==0.3.0"
+   ],
+   "torchmetrics": [
+    "==0.6.0"
+   ],
+   "tqdm": [
+    "==4.62.3"
+   ],
+   "transformers": [
+    "==4.27.1"
+   ],
+   "trimesh": [
+    "==3.20.2"
+   ],
+   "xatlas": [
+    "==0.0.7"
+   ],
+   "yacs": [
+    "==0.1.8"
+   ]
+  },
+  "https://github.com/ifm-ai/uno": {
+   "accelerate": [
+    "==1.7.0"
+   ],
+   "datasets": [
+    "==3.6.0"
+   ],
+   "deepspeed": [
+    "==0.16.9"
+   ],
+   "einops": [
+    "<1,>=0.8.1"
+   ],
+   "flash-attn": [
+    "==2.8.3"
+   ],
+   "huggingface-hub": [
+    "<1,>=0.34"
+   ],
+   "ninja": [
+    "==1.13.0"
+   ],
+   "numpy": [
+    "==1.26.4"
+   ],
+   "peft": [
+    "==0.15.2"
+   ],
+   "pyyaml": [
+    "==6.0.2"
+   ],
+   "safetensors": [
+    "==0.5.3"
+   ],
+   "torch": [
+    "==2.11.0"
+   ],
+   "tqdm": [
+    "<5,>=4.67"
+   ],
+   "transformers": [
+    "==4.55.0"
+   ],
+   "triton": [
+    "==3.6.0"
+   ],
+   "wandb": [
+    "<1,>=0.19"
+   ],
+   "xxhash": [
+    "<4,>=3.5"
+   ]
+  },
+  "https://github.com/ifm-ai/xllm-loop": {
+   "blobfile": [],
+   "einops": [],
+   "fire": [],
+   "nltk": [],
+   "nvidia-ml-py": [],
+   "pathlib": [],
+   "rouge-score": [],
+   "sentencepiece": [],
+   "submitit": [],
+   "tensorboard": [],
+   "tiktoken": [
+    "==0.8.0"
+   ],
+   "tqdm": [],
+   "typeguard": [
+    ">=4.5.0"
+   ],
+   "wandb": []
+  },
+  "https://github.com/jhejna/cpl": {},
+  "https://github.com/jichengyuan/REUNION": {
+   "detectron2": [],
+   "fvcore": [
+    "==0.1.5.post20221221"
+   ],
+   "iopath": [
+    "==0.1.10"
+   ],
+   "matplotlib": [
+    "==3.8.3"
+   ],
+   "numpy": [
+    "==1.26.4"
+   ],
+   "opencv-python-headless": [
+    "==4.9.0.80"
+   ],
+   "pillow": [
+    "==10.2.0"
+   ],
+   "pycocotools": [
+    "==2.0.7"
+   ],
+   "pytest": [
+    "==8.0.2"
+   ],
+   "pyyaml": [
+    "==6.0.1"
+   ],
+   "scipy": [
+    "==1.11.4"
+   ],
+   "torch": [
+    "==2.1.2"
+   ],
+   "torchvision": [
+    "==0.16.2"
+   ]
+  },
+  "https://github.com/jinyangwu/SEED": {
+   "accelerate": [],
+   "codetiming": [],
+   "datasets": [],
+   "dill": [],
+   "fastapi": [],
+   "flash-attn": [],
+   "hydra-core": [],
+   "liger-kernel": [],
+   "numpy": [],
+   "packaging": [
+    ">=20.0"
+   ],
+   "pandas": [],
+   "peft": [],
+   "pre-commit": [],
+   "pyarrow": [
+    ">=19.0.0"
+   ],
+   "pybind11": [],
+   "pylatexenc": [],
+   "qwen-vl-utils": [],
+   "ray": [],
+   "tensordict": [
+    "<=0.6.2"
+   ],
+   "torchdata": [],
+   "uvicorn": [],
+   "wandb": []
+  },
+  "https://github.com/jinyi12/DGFS-CVCS": {
+   "numpy": [],
+   "omegaconf": [],
+   "openmm": [],
+   "torch": []
+  },
+  "https://github.com/jsksxs360/prompt-event-coref-emnlp2023": {
+   "allennlp": [
+    "==2.9.2"
+   ],
+   "numpy": [
+    "==1.22.3"
+   ],
+   "scikit-learn": [
+    "==1.1.2"
+   ],
+   "torch": [
+    "==1.11.0"
+   ],
+   "transformers": [
+    "==4.17.0"
+   ]
+  },
+  "https://github.com/kevinyaobytedance/llm_eval": {
+   "jsonlines": [
+    "==3.1.0"
+   ],
+   "nltk": [
+    "==3.8.1"
+   ],
+   "numpy": [
+    "==1.11.1"
+   ],
+   "openai": [
+    "==0.27.8"
+   ],
+   "scikit-learn": [
+    "==1.0.2"
+   ],
+   "sentence-transformers": [
+    "==2.2.2"
+   ],
+   "tenacity": [
+    "==8.2.2"
+   ],
+   "torch": [
+    "==1.10.0"
+   ],
+   "transformers": [
+    "==4.30.2"
+   ]
+  },
+  "https://github.com/leaplabthu/simple-wam": {
+   "accelerate": [
+    "==1.12.0"
+   ],
+   "av": [
+    "==16.0.1"
+   ],
+   "boto3": [
+    "==1.35.99"
+   ],
+   "datasets": [
+    "==3.6.0"
+   ],
+   "deepspeed": [
+    "==0.18.5"
+   ],
+   "einops": [
+    "==0.8.1"
+   ],
+   "gitpython": [
+    "==3.1.45"
+   ],
+   "huggingface-hub": [
+    "==0.29.2"
+   ],
+   "hydra-core": [
+    "==1.3.2"
+   ],
+   "imageio": [
+    "==2.37.0"
+   ],
+   "imageio-ffmpeg": [
+    "==0.6.0"
+   ],
+   "jsonlines": [
+    "==4.0.0"
+   ],
+   "modelscope": [
+    "==1.34.0"
+   ],
+   "numpy": [
+    "==1.26.4"
+   ],
+   "omegaconf": [
+    "==2.3.0"
+   ],
+   "packaging": [
+    "==25.0"
+   ],
+   "pandas": [
+    "==2.2.3"
+   ],
+   "pillow": [
+    "==12.0.0"
+   ],
+   "pyarrow": [
+    "==23.0.0"
+   ],
+   "regex": [
+    "==2025.11.3"
+   ],
+   "rich": [
+    "==14.2.0"
+   ],
+   "safetensors": [
+    "==0.5.3"
+   ],
+   "termcolor": [
+    "==2.5.0"
+   ],
+   "torch": [
+    "==2.7.1+cu128"
+   ],
+   "torchcodec": [
+    "==0.5"
+   ],
+   "torchvision": [
+    "==0.22.1+cu128"
+   ],
+   "tqdm": [
+    "==4.66.5"
+   ],
+   "transformers": [
+    "==4.49.0"
+   ],
+   "typing-extensions": [
+    "==4.15.0"
+   ],
+   "wandb": [
+    "==0.23.1"
+   ]
+  },
+  "https://github.com/libeineu/MMT-VQA": {
+   "bitarray": [],
+   "cffi": [],
+   "cython": [],
+   "hydra-core": [
+    "<1.1,>=1.0.7"
+   ],
+   "omegaconf": [
+    "<2.1"
+   ],
+   "regex": [],
+   "sacrebleu": [
+    ">=1.4.12"
+   ],
+   "torch": [],
+   "torchaudio": [
+    ">=0.8.0"
+   ],
+   "tqdm": []
+  },
+  "https://github.com/mengdi-li/vanilla-RLAIF-pipeline": {
+   "accelerate": [
+    "==0.34.2"
+   ],
+   "datasets": [
+    "==3.0.1"
+   ],
+   "deepspeed": [
+    "==0.15.4"
+   ],
+   "peft": [
+    "==0.14.0"
+   ],
+   "torch": [
+    "==2.5.1"
+   ],
+   "tqdm": [
+    "==4.66.5"
+   ],
+   "transformers": [
+    "==4.48.0dev0"
+   ],
+   "trl": [
+    "==0.13.0.dev0"
+   ],
+   "wandb": [
+    "==0.19.0"
+   ]
+  },
+  "https://github.com/microsoft/MOFDiff": {
+   "absl-py": [
+    "==2.1.0"
+   ],
+   "aiohttp": [
+    "==3.9.2"
+   ],
+   "aiosignal": [
+    "==1.3.1"
+   ],
+   "antlr4-python3-runtime": [
+    "==4.9.3"
+   ],
+   "appdirs": [
+    "==1.4.4"
+   ],
+   "ase": [
+    "==3.22.1"
+   ],
+   "async-timeout": [
+    "==4.0.3"
+   ],
+   "attrs": [
+    "==23.2.0"
+   ],
+   "backports-cached-property": [
+    "==1.0.2"
+   ],
+   "black": [
+    "==24.1.1"
+   ],
+   "blinker": [
+    "==1.7.0"
+   ],
+   "brotli": [
+    "==1.1.0"
+   ],
+   "cachetools": [
+    "==5.3.2"
+   ],
+   "certifi": [
+    "==2023.11.17"
+   ],
+   "cffi": [
+    "==1.16.0"
+   ],
+   "charset-normalizer": [
+    "==3.3.2"
+   ],
+   "click": [
+    "==8.1.7"
+   ],
+   "colorama": [
+    "==0.4.6"
+   ],
+   "contourpy": [
+    "==1.2.0"
+   ],
+   "cryptography": [
+    "==42.0.4"
+   ],
+   "cycler": [
+    "==0.12.1"
+   ],
+   "dill": [
+    "==0.3.8"
+   ],
+   "docker-pycreds": [
+    "==0.4.0"
+   ],
+   "element-coder": [
+    "==0.0.8"
+   ],
+   "f90wrap": [
+    "==0.2.13"
+   ],
+   "flask": [
+    "==3.0.1"
+   ],
+   "fonttools": [
+    "==4.47.2"
+   ],
+   "frozenlist": [
+    "==1.4.1"
+   ],
+   "fsspec": [
+    "==2023.12.2"
+   ],
+   "future": [
+    "==0.18.3"
+   ],
+   "gitdb": [
+    "==4.0.11"
+   ],
+   "gitpython": [
+    "==3.1.41"
+   ],
+   "gmpy2": [
+    "==2.1.2"
+   ],
+   "google-auth": [
+    "==2.27.0"
+   ],
+   "google-auth-oauthlib": [
+    "==1.2.0"
+   ],
+   "greenlet": [
+    "==3.0.3"
+   ],
+   "grpcio": [
+    "==1.60.0"
+   ],
+   "hydra-core": [
+    "==1.3.2"
+   ],
+   "idna": [
+    "==3.6"
+   ],
+   "importlib-metadata": [
+    "==7.0.1"
+   ],
+   "itsdangerous": [
+    "==2.1.2"
+   ],
+   "jinja2": [
+    "==3.1.3"
+   ],
+   "joblib": [
+    "==1.3.2"
+   ],
+   "kiwisolver": [
+    "==1.4.5"
+   ],
+   "lammps": [
+    "==2023.11.21"
+   ],
+   "lammps-interface": [
+    "==0.2.2"
+   ],
+   "latexcodec": [
+    "==2.0.1"
+   ],
+   "libconeangle": [
+    "==0.1.2"
+   ],
+   "llvmlite": [
+    "==0.41.1"
+   ],
+   "lmdb": [
+    "==1.4.1"
+   ],
+   "loguru": [
+    "==0.7.2"
+   ],
+   "markdown": [
+    "==3.5.2"
+   ],
+   "markupsafe": [
+    "==2.1.4"
+   ],
+   "matplotlib": [
+    "==3.8.2"
+   ],
+   "mendeleev": [
+    "==0.15.0"
+   ],
+   "mofchecker": [
+    "==0.9.6"
+   ],
+   "monty": [
+    "==2024.1.26"
+   ],
+   "mpmath": [
+    "==1.3.0"
+   ],
+   "multidict": [
+    "==6.0.4"
+   ],
+   "multiprocess": [
+    "==0.70.16"
+   ],
+   "munkres": [
+    "==1.1.4"
+   ],
+   "mypy-extensions": [
+    "==1.0.0"
+   ],
+   "networkx": [
+    "==3.2.1"
+   ],
+   "numba": [
+    "==0.58.1"
+   ],
+   "numpy": [
+    "==1.26.3"
+   ],
+   "oauthlib": [
+    "==3.2.2"
+   ],
+   "omegaconf": [
+    "==2.3.0"
+   ],
+   "p-tqdm": [
+    "==1.4.0"
+   ],
+   "packaging": [
+    "==23.2"
+   ],
+   "palettable": [
+    "==3.3.3"
+   ],
+   "pandas": [
+    "==2.2.0"
+   ],
+   "pathos": [
+    "==0.3.2"
+   ],
+   "pathspec": [
+    "==0.12.1"
+   ],
+   "pillow": [
+    "==10.2.0"
+   ],
+   "pip": [
+    "==23.3.2"
+   ],
+   "platformdirs": [
+    "==4.2.0"
+   ],
+   "plotly": [
+    "==5.18.0"
+   ],
+   "ply": [
+    "==3.11"
+   ],
+   "pox": [
+    "==0.3.4"
+   ],
+   "ppft": [
+    "==1.7.6.8"
+   ],
+   "protobuf": [
+    "==4.25.1"
+   ],
+   "psutil": [
+    "==5.9.8"
+   ],
+   "pyasn1": [
+    "==0.5.1"
+   ],
+   "pyasn1-modules": [
+    "==0.3.0"
+   ],
+   "pybind11": [
+    "==2.11.1"
+   ],
+   "pybtex": [
+    "==0.24.0"
+   ],
+   "pycparser": [
+    "==2.21"
+   ],
+   "pydeprecate": [
+    "==0.3.2"
+   ],
+   "pyeqeq": [
+    "==0.0.10"
+   ],
+   "pyfiglet": [
+    "==0.8.post1"
+   ],
+   "pygments": [
+    "==2.17.2"
+   ],
+   "pyjwt": [
+    "==2.8.0"
+   ],
+   "pymatgen": [
+    "==2024.2.20"
+   ],
+   "pyopenssl": [
+    "==24.0.0"
+   ],
+   "pyparsing": [
+    "==3.1.1"
+   ],
+   "pyqt5": [
+    "==5.15.9"
+   ],
+   "pyqt5-sip": [
+    "==12.12.2"
+   ],
+   "pysocks": [
+    "==1.7.1"
+   ],
+   "python-dateutil": [
+    "==2.8.2"
+   ],
+   "python-dotenv": [
+    "==1.0.1"
+   ],
+   "pytorch-lightning": [
+    "==1.6.1"
+   ],
+   "pytz": [
+    "==2023.4"
+   ],
+   "pyu2f": [
+    "==0.1.5"
+   ],
+   "pyyaml": [
+    "==6.0.1"
+   ],
+   "quippy-ase": [
+    "==0.9+gitnone"
+   ],
+   "requests": [
+    "==2.31.0"
+   ],
+   "requests-oauthlib": [
+    "==1.3.1"
+   ],
+   "rsa": [
+    "==4.9"
+   ],
+   "ruamel-yaml": [
+    "==0.18.5"
+   ],
+   "ruamel-yaml-clib": [
+    "==0.2.7"
+   ],
+   "scikit-learn": [
+    "==1.4.0"
+   ],
+   "scipy": [
+    "==1.12.0"
+   ],
+   "sentry-sdk": [
+    "==1.40.0"
+   ],
+   "setproctitle": [
+    "==1.3.3"
+   ],
+   "setuptools": [
+    "==65.5.1"
+   ],
+   "sip": [
+    "==6.7.12"
+   ],
+   "six": [
+    "==1.16.0"
+   ],
+   "smmap": [
+    "==5.0.1"
+   ],
+   "spglib": [
+    "==2.3.0"
+   ],
+   "sqlalchemy": [
+    "==2.0.25"
+   ],
+   "structuregraph-helpers": [
+    "==0.0.9"
+   ],
+   "sympy": [
+    "==1.12"
+   ],
+   "tabulate": [
+    "==0.9.0"
+   ],
+   "tenacity": [
+    "==8.2.3"
+   ],
+   "tensorboard": [
+    "==2.15.1"
+   ],
+   "tensorboard-data-server": [
+    "==0.7.0"
+   ],
+   "threadpoolctl": [
+    "==3.2.0"
+   ],
+   "toml": [
+    "==0.10.2"
+   ],
+   "tomli": [
+    "==2.0.1"
+   ],
+   "torch": [
+    "==1.13.1"
+   ],
+   "torch-geometric": [
+    "==2.4.0"
+   ],
+   "torch-scatter": [
+    "==2.1.1"
+   ],
+   "torch-sparse": [
+    "==0.6.17"
+   ],
+   "torchmetrics": [
+    "==0.7.3"
+   ],
+   "tornado": [
+    "==6.3.3"
+   ],
+   "tqdm": [
+    "==4.66.1"
+   ],
+   "typing-extensions": [
+    "==4.9.0"
+   ],
+   "tzdata": [
+    "==2023.4"
+   ],
+   "uncertainties": [
+    "==3.1.7"
+   ],
+   "unicodedata2": [
+    "==15.1.0"
+   ],
+   "urllib3": [
+    "==2.2.0"
+   ],
+   "wandb": [
+    "==0.16.2"
+   ],
+   "werkzeug": [
+    "==3.0.1"
+   ],
+   "wheel": [
+    "==0.42.0"
+   ],
+   "yarl": [
+    "==1.9.4"
+   ],
+   "zipp": [
+    "==3.17.0"
+   ]
+  },
+  "https://github.com/pradhan-a/GP-DNN": {
+   "numpy": [
+    "==1.23.5"
+   ],
+   "scipy": [
+    "==1.9.3"
+   ],
+   "tensorflow": [
+    "==2.11.0"
+   ],
+   "tensorflow-probability": [
+    "==0.19.0"
+   ]
+  },
+  "https://github.com/somebodyhh1/GRACEIS": {
+   "numpy": [],
+   "pyyaml": [],
+   "sklearn": [],
+   "torch": [
+    ">=1.4.0"
+   ],
+   "torch-cluster": [],
+   "torch-geometric": [
+    ">=1.4.3"
+   ],
+   "torch-scatter": [],
+   "torch-sparse": [],
+   "torch-spline": []
+  },
+  "https://github.com/source-data/soda-data": {
+   "datasets": [
+    "~=2.10.0"
+   ],
+   "lxml": [
+    "==4.6.2"
+   ],
+   "neo4j": [
+    "==5.16.0"
+   ],
+   "nltk": [
+    "==3.5"
+   ],
+   "numpy": [
+    "==1.22.2"
+   ],
+   "py2neo": [
+    "==2021.2.4"
+   ],
+   "python-dotenv": [
+    "==0.15.0"
+   ],
+   "responses": [
+    "<0.19"
+   ],
+   "scikit-learn": [
+    "==0.24.0"
+   ],
+   "seqeval": [
+    "==1.2.2"
+   ],
+   "torch": [],
+   "transformers": [
+    "==4.20"
+   ]
+  },
+  "https://github.com/tencent-ailab/IP-Adapter": {},
+  "https://github.com/theoxo/self-repair": {
+   "colorama": [],
+   "numpy": [],
+   "openai": [
+    "==0.28"
+   ],
+   "pebble": [],
+   "pyext": [],
+   "tqdm": [],
+   "vllm": []
+  },
+  "https://github.com/wagner-group/pubdef": {
+   "annotated-types": [
+    "==0.5.0"
+   ],
+   "anyio": [
+    "==3.7.1"
+   ],
+   "appdirs": [
+    "==1.4.4"
+   ],
+   "argon2-cffi": [
+    "==21.3.0"
+   ],
+   "argon2-cffi-bindings": [
+    "==21.2.0"
+   ],
+   "arrow": [
+    "==1.2.3"
+   ],
+   "asttokens": [],
+   "async-lru": [
+    "==2.0.4"
+   ],
+   "attrs": [
+    "==23.1.0"
+   ],
+   "autoattack": [],
+   "babel": [
+    "==2.12.1"
+   ],
+   "backcall": [],
+   "backports-functools-lru-cache": [],
+   "beautifulsoup4": [
+    "==4.12.2"
+   ],
+   "black": [
+    "==23.1.0"
+   ],
+   "bleach": [
+    "==6.0.0"
+   ],
+   "certifi": [
+    "==2023.5.7"
+   ],
+   "cffi": [
+    "==1.15.1"
+   ],
+   "chardet": [
+    "==4.0.0"
+   ],
+   "charset-normalizer": [
+    "==2.1.1"
+   ],
+   "click": [
+    "==8.1.3"
+   ],
+   "clip": [],
+   "cmake": [
+    "==3.25.0"
+   ],
+   "comm": [
+    "==0.1.3"
+   ],
+   "contourpy": [
+    "==1.0.7"
+   ],
+   "cutmix": [],
+   "cycler": [
+    "==0.11.0"
+   ],
+   "debugpy": [],
+   "decorator": [],
+   "defusedxml": [
+    "==0.7.1"
+   ],
+   "docker-pycreds": [
+    "==0.4.0"
+   ],
+   "eagerpy": [
+    "==0.30.0"
+   ],
+   "easydict": [
+    "==1.10"
+   ],
+   "einops": [
+    "==0.6.0"
+   ],
+   "entrypoints": [],
+   "exceptiongroup": [
+    "==1.1.2"
+   ],
+   "executing": [],
+   "fastjsonschema": [
+    "==2.17.1"
+   ],
+   "filelock": [
+    "==3.9.0"
+   ],
+   "fonttools": [
+    "==4.39.2"
+   ],
+   "foolbox": [
+    "==3.3.3"
+   ],
+   "fqdn": [
+    "==1.5.1"
+   ],
+   "frozendict": [
+    "==2.3.5"
+   ],
+   "fsspec": [
+    "==2023.5.0"
+   ],
+   "ftfy": [
+    "==6.1.1"
+   ],
+   "gdown": [
+    "==4.7.1"
+   ],
+   "geotorch": [
+    "==0.3.0"
+   ],
+   "gitdb": [
+    "==4.0.10"
+   ],
+   "gitpython": [
+    "==3.1.31"
+   ],
+   "h5py": [
+    "==3.8.0"
+   ],
+   "huggingface-hub": [
+    "==0.14.1"
+   ],
+   "idna": [
+    "==2.10"
+   ],
+   "imageio": [
+    "==2.26.1"
+   ],
+   "ipykernel": [],
+   "ipython": [],
+   "ipython-genutils": [
+    "==0.2.0"
+   ],
+   "ipywidgets": [
+    "==8.0.7"
+   ],
+   "isoduration": [
+    "==20.11.0"
+   ],
+   "jaxtyping": [
+    "==0.2.14"
+   ],
+   "jedi": [],
+   "jinja2": [
+    "==3.1.2"
+   ],
+   "joblib": [
+    "==1.3.2"
+   ],
+   "json5": [
+    "==0.9.14"
+   ],
+   "jsonpointer": [
+    "==2.4"
+   ],
+   "jsonschema": [
+    "==4.18.3"
+   ],
+   "jsonschema-specifications": [
+    "==2023.6.1"
+   ],
+   "jupyter": [
+    "==1.0.0"
+   ],
+   "jupyter-client": [
+    "==8.3.0"
+   ],
+   "jupyter-console": [
+    "==6.6.3"
+   ],
+   "jupyter-core": [],
+   "jupyter-events": [
+    "==0.6.3"
+   ],
+   "jupyter-lsp": [
+    "==2.2.0"
+   ],
+   "jupyter-server": [
+    "==2.7.0"
+   ],
+   "jupyter-server-terminals": [
+    "==0.4.4"
+   ],
+   "jupyterlab": [
+    "==4.0.6"
+   ],
+   "jupyterlab-pygments": [
+    "==0.2.2"
+   ],
+   "jupyterlab-server": [
+    "==2.25.0"
+   ],
+   "jupyterlab-widgets": [
+    "==3.0.8"
+   ],
+   "kiwisolver": [
+    "==1.4.4"
+   ],
+   "kornia": [
+    "==0.6.12"
+   ],
+   "lazy-loader": [
+    "==0.1"
+   ],
+   "lit": [
+    "==15.0.7"
+   ],
+   "markupsafe": [
+    "==2.1.2"
+   ],
+   "matplotlib": [
+    "==3.7.1"
+   ],
+   "matplotlib-inline": [],
+   "mistune": [
+    "==3.0.1"
+   ],
+   "more-click": [
+    "==0.1.2"
+   ],
+   "mpmath": [
+    "==1.2.1"
+   ],
+   "mypy-extensions": [
+    "==1.0.0"
+   ],
+   "nbclassic": [
+    "==1.0.0"
+   ],
+   "nbclient": [
+    "==0.8.0"
+   ],
+   "nbconvert": [
+    "==7.7.1"
+   ],
+   "nbformat": [
+    "==5.9.1"
+   ],
+   "nest-asyncio": [],
+   "networkx": [
+    "==3.0"
+   ],
+   "notebook": [
+    "==6.5.4"
+   ],
+   "notebook-shim": [
+    "==0.2.3"
+   ],
+   "numpy": [
+    "==1.24.1"
+   ],
+   "nvidia-cublas-cu11": [
+    "==11.10.3.66"
+   ],
+   "nvidia-cuda-cupti-cu11": [
+    "==11.7.101"
+   ],
+   "nvidia-cuda-nvrtc-cu11": [
+    "==11.7.99"
+   ],
+   "nvidia-cuda-runtime-cu11": [
+    "==11.7.99"
+   ],
+   "nvidia-cudnn-cu11": [
+    "==8.5.0.96"
+   ],
+   "nvidia-cufft-cu11": [
+    "==10.9.0.58"
+   ],
+   "nvidia-curand-cu11": [
+    "==10.2.10.91"
+   ],
+   "nvidia-cusolver-cu11": [
+    "==11.4.0.1"
+   ],
+   "nvidia-cusparse-cu11": [
+    "==11.7.4.91"
+   ],
+   "nvidia-nccl-cu11": [
+    "==2.14.3"
+   ],
+   "nvidia-nvtx-cu11": [
+    "==11.7.91"
+   ],
+   "onedrivesdk": [
+    "==2.0.1"
+   ],
+   "overrides": [
+    "==7.3.1"
+   ],
+   "packaging": [
+    "==23.0"
+   ],
+   "pandas": [
+    "==1.3.5"
+   ],
+   "pandocfilters": [
+    "==1.5.0"
+   ],
+   "parso": [],
+   "pathspec": [
+    "==0.11.1"
+   ],
+   "pathtools": [
+    "==0.1.2"
+   ],
+   "pexpect": [],
+   "pickleshare": [],
+   "pillow": [
+    "==9.3.0"
+   ],
+   "pip": [
+    "==23.2.1"
+   ],
+   "platformdirs": [
+    "==3.1.1"
+   ],
+   "prometheus-client": [
+    "==0.17.1"
+   ],
+   "prompt-toolkit": [],
+   "protobuf": [
+    "==4.22.1"
+   ],
+   "psutil": [],
+   "ptyprocess": [],
+   "pure-eval": [],
+   "pycodestyle": [
+    "==2.10.0"
+   ],
+   "pycparser": [
+    "==2.21"
+   ],
+   "pydantic": [
+    "==2.3.0"
+   ],
+   "pydantic-core": [
+    "==2.6.3"
+   ],
+   "pydocstyle": [
+    "==6.3.0"
+   ],
+   "pygments": [],
+   "pyparsing": [
+    "==3.0.9"
+   ],
+   "pysocks": [
+    "==1.7.1"
+   ],
+   "pystow": [
+    "==0.5.0"
+   ],
+   "python-dateutil": [],
+   "python-json-logger": [
+    "==2.0.7"
+   ],
+   "pytorch-triton": [
+    "==2.1.0+2c32f43999"
+   ],
+   "pytz": [
+    "==2023.3"
+   ],
+   "pywavelets": [
+    "==1.4.1"
+   ],
+   "pyyaml": [
+    "==6.0"
+   ],
+   "pyzmq": [],
+   "qtconsole": [
+    "==5.4.3"
+   ],
+   "qtpy": [
+    "==2.3.1"
+   ],
+   "referencing": [
+    "==0.29.1"
+   ],
+   "regex": [
+    "==2023.5.5"
+   ],
+   "requests": [
+    "==2.31.0"
+   ],
+   "rfc3339-validator": [
+    "==0.1.4"
+   ],
+   "rfc3986-validator": [
+    "==0.1.1"
+   ],
+   "robustbench": [],
+   "rpds-py": [
+    "==0.8.11"
+   ],
+   "safetensors": [
+    "==0.3.1"
+   ],
+   "scikit-image": [
+    "==0.20.0"
+   ],
+   "scikit-learn": [
+    "==1.3.1"
+   ],
+   "scipy": [
+    "==1.10.1"
+   ],
+   "seaborn": [
+    "==0.12.2"
+   ],
+   "send2trash": [
+    "==1.8.2"
+   ],
+   "sentry-sdk": [
+    "==1.17.0"
+   ],
+   "setproctitle": [
+    "==1.3.2"
+   ],
+   "setuptools": [
+    "==65.6.3"
+   ],
+   "six": [],
+   "smmap": [
+    "==5.0.0"
+   ],
+   "sniffio": [
+    "==1.3.0"
+   ],
+   "snowballstemmer": [
+    "==2.2.0"
+   ],
+   "soupsieve": [
+    "==2.4.1"
+   ],
+   "stack-data": [],
+   "sympy": [
+    "==1.11.1"
+   ],
+   "tabulate": [
+    "==0.9.0"
+   ],
+   "termcolor": [
+    "==2.2.0"
+   ],
+   "terminado": [
+    "==0.17.1"
+   ],
+   "threadpoolctl": [
+    "==3.2.0"
+   ],
+   "tifffile": [
+    "==2023.3.15"
+   ],
+   "timm": [
+    "==0.6.13"
+   ],
+   "tinycss2": [
+    "==1.2.1"
+   ],
+   "tokenizers": [
+    "==0.13.3"
+   ],
+   "tomli": [
+    "==2.0.1"
+   ],
+   "torch": [
+    "==2.0.0+cu118"
+   ],
+   "torchaudio": [
+    "==2.0.1+cu118"
+   ],
+   "torchdiffeq": [
+    "==0.2.3"
+   ],
+   "torchmetrics": [
+    "==0.11.4"
+   ],
+   "torchvision": [
+    "==0.15.1+cu118"
+   ],
+   "tornado": [
+    "==6.3.2"
+   ],
+   "tqdm": [
+    "==4.65.0"
+   ],
+   "traitlets": [],
+   "transformers": [
+    "==4.29.2"
+   ],
+   "triton": [
+    "==2.0.0"
+   ],
+   "typeguard": [
+    "==3.0.1"
+   ],
+   "typing-extensions": [],
+   "uri-template": [
+    "==1.3.0"
+   ],
+   "urllib3": [
+    "==1.26.13"
+   ],
+   "wandb": [
+    "==0.15.8"
+   ],
+   "wcwidth": [],
+   "webcolors": [
+    "==1.13"
+   ],
+   "webencodings": [
+    "==0.5.1"
+   ],
+   "websocket-client": [
+    "==1.6.1"
+   ],
+   "wheel": [
+    "==0.38.4"
+   ],
+   "widgetsnbextension": [
+    "==4.0.8"
+   ],
+   "zenodo-client": [
+    "==0.3.2"
+   ]
+  },
+  "https://github.com/xueren-ge/DKEC": {
+   "accelerate": [
+    "==0.24.1"
+   ],
+   "aiohttp": [
+    "==3.8.6"
+   ],
+   "aiosignal": [
+    "==1.3.1"
+   ],
+   "annotated-types": [
+    "==0.6.0"
+   ],
+   "anyio": [
+    "==3.6.2"
+   ],
+   "appdirs": [
+    "==1.4.4"
+   ],
+   "argon2-cffi": [
+    "==21.3.0"
+   ],
+   "argon2-cffi-bindings": [
+    "==21.2.0"
+   ],
+   "arrow": [
+    "==1.2.3"
+   ],
+   "asttokens": [
+    "==2.2.1"
+   ],
+   "async-timeout": [
+    "==4.0.3"
+   ],
+   "attrs": [
+    "==23.1.0"
+   ],
+   "backcall": [
+    "==0.2.0"
+   ],
+   "bardapi": [
+    "==0.1.38"
+   ],
+   "beautifulsoup4": [
+    "==4.12.2"
+   ],
+   "bleach": [
+    "==6.0.0"
+   ],
+   "blis": [
+    "==0.7.11"
+   ],
+   "browser-cookie3": [
+    "==0.19.1"
+   ],
+   "cachetools": [
+    "==5.3.2"
+   ],
+   "captum": [
+    "==0.6.0"
+   ],
+   "catalogue": [
+    "==2.0.10"
+   ],
+   "certifi": [
+    "==2022.12.7"
+   ],
+   "cffi": [
+    "==1.15.1"
+   ],
+   "charset-normalizer": [
+    "==3.1.0"
+   ],
+   "click": [
+    "==8.1.3"
+   ],
+   "cloudpathlib": [
+    "==0.15.1"
+   ],
+   "colorama": [
+    "==0.4.6"
+   ],
+   "comm": [
+    "==0.1.3"
+   ],
+   "confection": [
+    "==0.1.3"
+   ],
+   "contourpy": [
+    "==1.0.7"
+   ],
+   "cycler": [
+    "==0.11.0"
+   ],
+   "cymem": [
+    "==2.0.8"
+   ],
+   "cython": [
+    "==0.29.37"
+   ],
+   "dataclasses-json": [
+    "==0.6.4"
+   ],
+   "debugpy": [
+    "==1.6.7"
+   ],
+   "decorator": [
+    "==5.1.1"
+   ],
+   "deep-translator": [
+    "==1.11.4"
+   ],
+   "defusedxml": [
+    "==0.7.1"
+   ],
+   "distro": [
+    "==1.9.0"
+   ],
+   "docker-pycreds": [
+    "==0.4.0"
+   ],
+   "en-core-web-sm": [
+    "==3.5.0"
+   ],
+   "et-xmlfile": [
+    "==1.1.0"
+   ],
+   "eval4ner": [
+    "==0.1.0"
+   ],
+   "exceptiongroup": [
+    "==1.1.3"
+   ],
+   "executing": [
+    "==1.2.0"
+   ],
+   "fastjsonschema": [
+    "==2.16.3"
+   ],
+   "fhirclient": [
+    "==4.1.0"
+   ],
+   "filelock": [
+    "==3.12.0"
+   ],
+   "fire": [
+    "==0.6.0"
+   ],
+   "fonttools": [
+    "==4.39.3"
+   ],
+   "fqdn": [
+    "==1.5.1"
+   ],
+   "freebase": [
+    "==1.0.8"
+   ],
+   "frozenlist": [
+    "==1.4.0"
+   ],
+   "fsspec": [
+    "==2023.10.0"
+   ],
+   "gensim": [
+    "==4.3.1"
+   ],
+   "gitdb": [
+    "==4.0.10"
+   ],
+   "gitpython": [
+    "==3.1.31"
+   ],
+   "google-ai-generativelanguage": [
+    "==0.4.0"
+   ],
+   "google-api-core": [
+    "==2.15.0"
+   ],
+   "google-auth": [
+    "==2.25.1"
+   ],
+   "google-cloud-core": [
+    "==2.3.3"
+   ],
+   "google-cloud-translate": [
+    "==3.12.1"
+   ],
+   "google-generativeai": [
+    "==0.3.2"
+   ],
+   "googleapis-common-protos": [
+    "==1.62.0"
+   ],
+   "greenlet": [
+    "==3.0.3"
+   ],
+   "grpcio": [
+    "==1.60.0"
+   ],
+   "grpcio-status": [
+    "==1.60.0"
+   ],
+   "h11": [
+    "==0.14.0"
+   ],
+   "h2": [
+    "==4.1.0"
+   ],
+   "hpack": [
+    "==4.0.0"
+   ],
+   "httpcore": [
+    "==1.0.2"
+   ],
+   "httpx": [
+    "==0.25.2"
+   ],
+   "huggingface-hub": [
+    "==0.17.3"
+   ],
+   "hyperframe": [
+    "==6.0.1"
+   ],
+   "idna": [
+    "==3.4"
+   ],
+   "iniconfig": [
+    "==2.0.0"
+   ],
+   "install": [
+    "==1.3.5"
+   ],
+   "ipykernel": [
+    "==6.22.0"
+   ],
+   "ipython": [
+    "==8.13.1"
+   ],
+   "ipython-genutils": [
+    "==0.2.0"
+   ],
+   "isodate": [
+    "==0.6.1"
+   ],
+   "isoduration": [
+    "==20.11.0"
+   ],
+   "jedi": [
+    "==0.18.2"
+   ],
+   "jeepney": [
+    "==0.8.0"
+   ],
+   "jinja2": [
+    "==3.1.2"
+   ],
+   "joblib": [
+    "==1.2.0"
+   ],
+   "jsonpatch": [
+    "==1.33"
+   ],
+   "jsonpointer": [
+    "==2.3"
+   ],
+   "jsonschema": [
+    "==4.17.3"
+   ],
+   "jupyter-client": [
+    "==8.2.0"
+   ],
+   "jupyter-core": [
+    "==5.3.0"
+   ],
+   "jupyter-events": [
+    "==0.6.3"
+   ],
+   "jupyter-server": [
+    "==2.5.0"
+   ],
+   "jupyter-server-terminals": [
+    "==0.4.4"
+   ],
+   "jupyterlab-pygments": [
+    "==0.2.2"
+   ],
+   "kiwisolver": [
+    "==1.4.4"
+   ],
+   "langchain": [
+    "==0.1.6"
+   ],
+   "langchain-community": [
+    "==0.0.19"
+   ],
+   "langchain-core": [
+    "==0.1.22"
+   ],
+   "langcodes": [
+    "==3.3.0"
+   ],
+   "langdetect": [
+    "==1.0.9"
+   ],
+   "langsmith": [
+    "==0.0.87"
+   ],
+   "leveldb": [
+    "==0.201"
+   ],
+   "lz4": [
+    "==4.3.2"
+   ],
+   "markupsafe": [
+    "==2.1.2"
+   ],
+   "marshmallow": [
+    "==3.20.2"
+   ],
+   "matplotlib": [
+    "==3.7.1"
+   ],
+   "matplotlib-inline": [
+    "==0.1.6"
+   ],
+   "medspacy": [
+    "==1.0.0"
+   ],
+   "medspacy-quickumls": [
+    "==2.6"
+   ],
+   "medspacy-simstring": [
+    "==2.1"
+   ],
+   "medspacy-unqlite": [
+    "==0.9.6"
+   ],
+   "mistune": [
+    "==2.0.5"
+   ],
+   "mpmath": [
+    "==1.3.0"
+   ],
+   "multidict": [
+    "==6.0.4"
+   ],
+   "munkres": [
+    "==1.1.4"
+   ],
+   "murmurhash": [
+    "==1.0.10"
+   ],
+   "mypy-extensions": [
+    "==1.0.0"
+   ],
+   "nbclassic": [
+    "==0.5.6"
+   ],
+   "nbclient": [
+    "==0.7.4"
+   ],
+   "nbconvert": [
+    "==7.3.1"
+   ],
+   "nbformat": [
+    "==5.8.0"
+   ],
+   "nervaluate": [
+    "==0.1.8"
+   ],
+   "nest-asyncio": [
+    "==1.5.6"
+   ],
+   "networkx": [
+    "==3.2.1"
+   ],
+   "nltk": [
+    "==3.8.1"
+   ],
+   "notebook": [
+    "==6.5.4"
+   ],
+   "notebook-shim": [
+    "==0.2.3"
+   ],
+   "nvidia-cublas-cu11": [
+    "==11.11.3.6"
+   ],
+   "nvidia-cuda-cupti-cu11": [
+    "==11.8.87"
+   ],
+   "nvidia-cuda-nvrtc-cu11": [
+    "==11.8.89"
+   ],
+   "nvidia-cuda-runtime-cu11": [
+    "==11.8.89"
+   ],
+   "nvidia-cudnn-cu11": [
+    "==8.7.0.84"
+   ],
+   "nvidia-cufft-cu11": [
+    "==10.9.0.58"
+   ],
+   "nvidia-curand-cu11": [
+    "==10.3.0.86"
+   ],
+   "nvidia-cusolver-cu11": [
+    "==11.4.1.48"
+   ],
+   "nvidia-cusparse-cu11": [
+    "==11.7.5.86"
+   ],
+   "nvidia-nccl-cu11": [
+    "==2.19.3"
+   ],
+   "nvidia-nvtx-cu11": [
+    "==11.8.86"
+   ],
+   "openai": [
+    "==1.12.0"
+   ],
+   "openpyxl": [
+    "==3.1.2"
+   ],
+   "outcome": [
+    "==1.3.0.post0"
+   ],
+   "owlready2": [
+    "==0.44"
+   ],
+   "packaging": [
+    "==23.2"
+   ],
+   "pandas": [
+    "==2.0.1"
+   ],
+   "pandocfilters": [
+    "==1.5.0"
+   ],
+   "parso": [
+    "==0.8.3"
+   ],
+   "pathtools": [
+    "==0.1.2"
+   ],
+   "pathy": [
+    "==0.10.2"
+   ],
+   "pdf2image": [
+    "==1.17.0"
+   ],
+   "pexpect": [
+    "==4.8.0"
+   ],
+   "pharmpy": [
+    "==0.0.2"
+   ],
+   "pickleshare": [
+    "==0.7.5"
+   ],
+   "pillow": [
+    "==10.2.0"
+   ],
+   "platformdirs": [
+    "==3.5.0"
+   ],
+   "pluggy": [
+    "==1.3.0"
+   ],
+   "preshed": [
+    "==3.0.9"
+   ],
+   "prometheus-client": [
+    "==0.16.0"
+   ],
+   "prompt-toolkit": [
+    "==3.0.38"
+   ],
+   "proto-plus": [
+    "==1.23.0"
+   ],
+   "protobuf": [
+    "==4.25.2"
+   ],
+   "psutil": [
+    "==5.9.5"
+   ],
+   "psycopg2": [
+    "==2.9.6"
+   ],
+   "ptyprocess": [
+    "==0.7.0"
+   ],
+   "pure-eval": [
+    "==0.2.2"
+   ],
+   "pyasn1": [
+    "==0.5.1"
+   ],
+   "pyasn1-modules": [
+    "==0.3.0"
+   ],
+   "pycparser": [
+    "==2.21"
+   ],
+   "pycryptodomex": [
+    "==3.19.0"
+   ],
+   "pydantic": [
+    "==1.10.17"
+   ],
+   "pydantic-core": [
+    "==2.10.1"
+   ],
+   "pyfastner": [
+    "==1.0.10"
+   ],
+   "pygments": [
+    "==2.15.1"
+   ],
+   "pymedtermino": [
+    "==0.3.3"
+   ],
+   "pymetamap": [
+    "==0.2"
+   ],
+   "pyparsing": [
+    "==3.0.9"
+   ],
+   "pypdf2": [
+    "==3.0.1"
+   ],
+   "pyreadstat": [
+    "==1.2.3"
+   ],
+   "pyrsistent": [
+    "==0.19.3"
+   ],
+   "pyrush": [
+    "==1.0.8"
+   ],
+   "pysbd": [
+    "==0.3.4"
+   ],
+   "pysimstring": [
+    "==1.2.1"
+   ],
+   "pysocks": [
+    "==1.7.1"
+   ],
+   "pytest": [
+    "==7.4.2"
+   ],
+   "python-dateutil": [
+    "==2.8.2"
+   ],
+   "python-json-logger": [
+    "==2.0.7"
+   ],
+   "pytz": [
+    "==2023.3"
+   ],
+   "pyyaml": [
+    "==6.0"
+   ],
+   "pyzmq": [
+    "==25.0.2"
+   ],
+   "quicksectx": [
+    "==0.3.9"
+   ],
+   "quickumls-simstring": [
+    "==1.1.5.post1"
+   ],
+   "rank-bm25": [
+    "==0.2.2"
+   ],
+   "ratelimit": [
+    "==2.2.1"
+   ],
+   "regex": [
+    "==2023.5.4"
+   ],
+   "replicate": [
+    "==0.23.1"
+   ],
+   "requests": [
+    "==2.29.0"
+   ],
+   "rfc3339-validator": [
+    "==0.1.4"
+   ],
+   "rfc3986-validator": [
+    "==0.1.1"
+   ],
+   "rsa": [
+    "==4.9"
+   ],
+   "sacremoses": [
+    "==0.0.53"
+   ],
+   "safetensors": [
+    "==0.4.0"
+   ],
+   "sas7bdat": [
+    "==2.2.3"
+   ],
+   "scikit-learn": [
+    "==1.2.2"
+   ],
+   "scikit-multilearn": [
+    "==0.2.0"
+   ],
+   "scipy": [
+    "==1.10.1"
+   ],
+   "seaborn": [
+    "==0.12.2"
+   ],
+   "selenium": [
+    "==4.17.2"
+   ],
+   "send2trash": [
+    "==1.8.2"
+   ],
+   "sentry-sdk": [
+    "==1.21.1"
+   ],
+   "setproctitle": [
+    "==1.3.2"
+   ],
+   "simplejson": [
+    "==3.19.1"
+   ],
+   "six": [
+    "==1.16.0"
+   ],
+   "smart-open": [
+    "==6.3.0"
+   ],
+   "smmap": [
+    "==5.0.0"
+   ],
+   "sniffio": [
+    "==1.3.0"
+   ],
+   "sortedcontainers": [
+    "==2.4.0"
+   ],
+   "soupsieve": [
+    "==2.4.1"
+   ],
+   "spacy": [
+    "==3.5.4"
+   ],
+   "spacy-legacy": [
+    "==3.0.12"
+   ],
+   "spacy-loggers": [
+    "==1.0.5"
+   ],
+   "sqlalchemy": [
+    "==2.0.26"
+   ],
+   "srsly": [
+    "==2.4.8"
+   ],
+   "stack-data": [
+    "==0.6.2"
+   ],
+   "sympy": [
+    "==1.12"
+   ],
+   "tenacity": [
+    "==8.2.3"
+   ],
+   "termcolor": [
+    "==2.4.0"
+   ],
+   "terminado": [
+    "==0.17.1"
+   ],
+   "thinc": [
+    "==8.1.12"
+   ],
+   "threadpoolctl": [
+    "==3.1.0"
+   ],
+   "tinycss2": [
+    "==1.2.1"
+   ],
+   "tokenizers": [
+    "==0.14.1"
+   ],
+   "tomli": [
+    "==2.0.1"
+   ],
+   "torch": [
+    "==2.2.0+cu118"
+   ],
+   "torch-geometric": [
+    "==2.3.1"
+   ],
+   "torch-scatter": [
+    "==2.1.1"
+   ],
+   "torch-sparse": [
+    "==0.6.17"
+   ],
+   "torch-summary": [
+    "==1.4.5"
+   ],
+   "torchaudio": [
+    "==2.2.0+cu118"
+   ],
+   "torchvision": [
+    "==0.17.0+cu118"
+   ],
+   "tornado": [
+    "==6.3.1"
+   ],
+   "tqdm": [
+    "==4.65.0"
+   ],
+   "traitlets": [
+    "==5.9.0"
+   ],
+   "transformers": [
+    "==4.35.0"
+   ],
+   "trio": [
+    "==0.24.0"
+   ],
+   "trio-websocket": [
+    "==0.11.1"
+   ],
+   "triton": [
+    "==2.2.0"
+   ],
+   "typer": [
+    "==0.9.0"
+   ],
+   "typing-extensions": [
+    "==4.9.0"
+   ],
+   "typing-inspect": [
+    "==0.9.0"
+   ],
+   "tzdata": [
+    "==2023.3"
+   ],
+   "unidecode": [
+    "==1.3.8"
+   ],
+   "unqlite": [
+    "==0.9.6"
+   ],
+   "uri-template": [
+    "==1.2.0"
+   ],
+   "urllib3": [
+    "==1.26.15"
+   ],
+   "wandb": [
+    "==0.15.1"
+   ],
+   "wasabi": [
+    "==1.1.2"
+   ],
+   "wcwidth": [
+    "==0.2.6"
+   ],
+   "weasel": [
+    "==0.3.2"
+   ],
+   "webcolors": [
+    "==1.13"
+   ],
+   "webencodings": [
+    "==0.5.1"
+   ],
+   "websocket-client": [
+    "==1.5.1"
+   ],
+   "wikipedia": [
+    "==1.4.0"
+   ],
+   "wikipedia-api": [
+    "==0.6.0"
+   ],
+   "wsproto": [
+    "==1.2.0"
+   ],
+   "yarl": [
+    "==1.9.2"
+   ]
+  },
+  "https://github.com/zhenye234/CoMoSpeech": {
+   "cython": [
+    "==0.29.23"
+   ],
+   "einops": [
+    "==0.3.0"
+   ],
+   "inflect": [
+    "==5.0.2"
+   ],
+   "librosa": [
+    "==0.8.0"
+   ],
+   "matplotlib": [
+    "==3.3.3"
+   ],
+   "numpy": [
+    "==1.19.5"
+   ],
+   "scipy": [
+    "==1.5.4"
+   ],
+   "torch": [
+    "==1.9.0"
+   ],
+   "tqdm": [],
+   "unidecode": [
+    "==1.1.2"
+   ]
+  }
+ },
+ "packages": {
+  "absl-py": {
+   "summary": "Abseil Python Common Libraries, see https://github.com/abseil/abseil-py.",
+   "url": "https://github.com/abseil/abseil-py/blob/main/CHANGELOG.md",
+   "verdict": "intended"
+  },
+  "accelerate": {
+   "summary": "Accelerate",
+   "url": "https://github.com/huggingface/accelerate",
+   "verdict": "intended"
+  },
+  "aiohttp": {
+   "summary": "Async http client/server framework (asyncio)",
+   "url": "https://github.com/aio-libs/aiohttp/actions?query=workflow%3ACI",
+   "verdict": "intended"
+  },
+  "aiosignal": {
+   "summary": "aiosignal: a list of registered asynchronous callbacks",
+   "url": "https://github.com/aio-libs/aiosignal",
+   "verdict": "intended"
+  },
+  "albumentations": {
+   "summary": "Fast, flexible, and advanced augmentation library for deep learning, computer vision, and medical imaging. Albumentations offers a wide range of transformations for both 2D (images, masks, bboxes, keypoints) and 3D (volumes, volumetric masks, keypoints) data, with optimized performance and seamless integration into ML workflows.",
+   "url": "https://albumentations.ai",
+   "verdict": "intended"
+  },
+  "allennlp": {
+   "summary": "An open-source NLP research library, built on PyTorch.",
+   "url": "https://github.com/allenai/allennlp",
+   "verdict": "intended"
+  },
+  "antlr4-python3-runtime": {
+   "summary": "ANTLR 4.13.2 runtime for Python 3",
+   "url": "http://www.antlr.org",
+   "verdict": "intended"
+  },
+  "appdirs": {
+   "summary": "A small Python module for determining appropriate platform-specific dirs, e.g. a \"user data dir\".",
+   "url": "http://github.com/ActiveState/appdirs",
+   "verdict": "intended"
+  },
+  "astropy": {
+   "summary": "Astronomy and astrophysics core library",
+   "url": "https://github.com/astropy/astropy",
+   "verdict": "intended"
+  },
+  "asttokens": {
+   "summary": "Annotate AST trees with source code positions",
+   "url": "https://github.com/gristlabs/asttokens",
+   "verdict": "intended"
+  },
+  "async-timeout": {
+   "summary": "Timeout context manager for asyncio programs",
+   "url": "https://github.com/aio-libs/async-timeout",
+   "verdict": "intended"
+  },
+  "attrs": {
+   "summary": "Classes Without Boilerplate",
+   "url": "https://github.com/sponsors/hynek",
+   "verdict": "intended"
+  },
+  "autograd": {
+   "summary": "Efficiently computes derivatives of NumPy code.",
+   "url": "https://github.com/HIPS/autograd",
+   "verdict": "intended"
+  },
+  "av": {
+   "summary": "Pythonic bindings for FFmpeg's libraries.",
+   "url": "https://github.com/PyAV-Org/PyAV/issues",
+   "verdict": "intended"
+  },
+  "backcall": {
+   "summary": "Specifications for callback functions passed in to an API",
+   "url": "https://github.com/takluyver/backcall",
+   "verdict": "intended"
+  },
+  "backoff": {
+   "summary": "Function decoration for backoff and retry",
+   "url": "https://github.com/litl/backoff",
+   "verdict": "intended"
+  },
+  "beautifulsoup4": {
+   "summary": "Screen-scraping library",
+   "url": "https://www.crummy.com/software/BeautifulSoup/bs4/download/",
+   "verdict": "intended"
+  },
+  "bidict": {
+   "summary": "The bidirectional mapping library for Python.",
+   "url": "https://github.com/jab/bidict",
+   "verdict": "intended"
+  },
+  "biopython": {
+   "summary": "Freely available tools for computational molecular biology.",
+   "url": "https://github.com/biopython/biopython/",
+   "verdict": "intended"
+  },
+  "bitarray": {
+   "summary": "efficient arrays of booleans -- C extension",
+   "url": "https://github.com/ilanschnell/bitarray",
+   "verdict": "intended"
+  },
+  "blake3": {
+   "summary": "Python bindings for the Rust blake3 crate",
+   "url": "https://github.com/oconnor663/blake3-py",
+   "verdict": "intended"
+  },
+  "blobfile": {
+   "summary": "Read S3, GCS, ABS and local paths with the same interface, clone of tensorflow.io.gfile",
+   "url": "https://github.com/blobfile/blobfile",
+   "verdict": "intended"
+  },
+  "boto3": {
+   "summary": "The AWS SDK for Python (Boto3)",
+   "url": "https://github.com/boto/boto3",
+   "verdict": "intended"
+  },
+  "bs4": {
+   "summary": "Dummy package for Beautiful Soup (beautifulsoup4)",
+   "url": null,
+   "verdict": "intended"
+  },
+  "cachetools": {
+   "summary": "Extensible memoizing collections and decorators",
+   "url": "https://github.com/tkem/cachetools/blob/master/CHANGELOG.rst",
+   "verdict": "intended"
+  },
+  "cchardet": {
+   "summary": "cChardet is high speed universal character encoding detector.",
+   "url": "https://github.com/PyYoshi/cChardet",
+   "verdict": "intended"
+  },
+  "certifi": {
+   "summary": "Python package for providing Mozilla's CA Bundle.",
+   "url": "https://github.com/certifi/python-certifi",
+   "verdict": "intended"
+  },
+  "cffi": {
+   "summary": "Foreign Function Interface for Python calling C code.",
+   "url": "https://github.com/python-cffi/cffi/releases",
+   "verdict": "intended"
+  },
+  "chardet": {
+   "summary": "Universal character encoding detector",
+   "url": "https://github.com/chardet/chardet/issues",
+   "verdict": "intended"
+  },
+  "charset-normalizer": {
+   "summary": "The Real First Universal Charset Detector. Open, modern and actively maintained alternative to Chardet.",
+   "url": "https://github.com/jawah/charset_normalizer/blob/master/CHANGELOG.md",
+   "verdict": "intended"
+  },
+  "chex": {
+   "summary": "Chex: Testing made fun, in JAX!",
+   "url": "https://github.com/google-deepmind/chex",
+   "verdict": "intended"
+  },
+  "chromadb": {
+   "summary": "Chroma.",
+   "url": "https://github.com/chroma-core/chroma/issues",
+   "verdict": "intended"
+  },
+  "chumpy": {
+   "summary": "chumpy",
+   "url": "https://github.com/mattloper/chumpy",
+   "verdict": "intended"
+  },
+  "click": {
+   "summary": "Composable command line interface toolkit",
+   "url": "https://github.com/pallets/click/",
+   "verdict": "intended"
+  },
+  "cloudpickle": {
+   "summary": "Pickler class to extend the standard pickle.Pickler functionality",
+   "url": "https://github.com/cloudpipe/cloudpickle",
+   "verdict": "intended"
+  },
+  "colorama": {
+   "summary": "Cross-platform colored terminal text.",
+   "url": "https://github.com/tartley/colorama",
+   "verdict": "intended"
+  },
+  "colorlog": {
+   "summary": "Add colours to the output of Python's logging module.",
+   "url": "https://github.com/borntyping/python-colorlog",
+   "verdict": "intended"
+  },
+  "comm": {
+   "summary": "Jupyter Python Comm implementation, for usage in ipykernel, xeus-python etc.",
+   "url": "https://github.com/ipython/comm",
+   "verdict": "intended"
+  },
+  "contourpy": {
+   "summary": "Python library for calculating contours of 2D quadrilateral grids",
+   "url": "https://github.com/contourpy/contourpy",
+   "verdict": "intended"
+  },
+  "cuml-cu11": {
+   "summary": "cuML - RAPIDS ML Algorithms",
+   "url": "https://github.com/rapidsai/cuml",
+   "verdict": "intended"
+  },
+  "cycler": {
+   "summary": "Composable style cycles",
+   "url": "https://github.com/matplotlib/cycler",
+   "verdict": "intended"
+  },
+  "cython": {
+   "summary": "The Cython compiler for writing C extensions in the Python language.",
+   "url": "https://github.com/cython/cython/issues/",
+   "verdict": "intended"
+  },
+  "dataclasses": {
+   "summary": "A backport of the dataclasses module for Python 3.6",
+   "url": "https://github.com/ericvsmith/dataclasses",
+   "verdict": "intended"
+  },
+  "datasets": {
+   "summary": "HuggingFace community-driven open-source library of datasets",
+   "url": "https://github.com/huggingface/datasets",
+   "verdict": "intended"
+  },
+  "dearpygui": {
+   "summary": "DearPyGui: A simple Python GUI Toolkit",
+   "url": "https://github.com/hoffstadt/DearPyGui",
+   "verdict": "intended"
+  },
+  "debugpy": {
+   "summary": "An implementation of the Debug Adapter Protocol for Python",
+   "url": "https://github.com/microsoft/debugpy",
+   "verdict": "intended"
+  },
+  "decorator": {
+   "summary": "Decorators for Humans",
+   "url": "https://github.com/micheles/decorator",
+   "verdict": "intended"
+  },
+  "decord": {
+   "summary": "Decord Video Loader",
+   "url": "https://github.com/dmlc/decord",
+   "verdict": "intended"
+  },
+  "deepspeed": {
+   "summary": "DeepSpeed library",
+   "url": "https://github.com/deepspeedai/DeepSpeed",
+   "verdict": "intended"
+  },
+  "demucs": {
+   "summary": "Music source separation in the waveform domain.",
+   "url": "https://github.com/adefossez/demucs",
+   "verdict": "intended"
+  },
+  "detectron2": {
+   "note": "Declared by a git URL and installed from it, not from an index.",
+   "summary": null,
+   "url": null,
+   "verdict": "intended"
+  },
+  "diffrax": {
+   "summary": "GPU+autodiff-capable ODE/SDE/CDE solvers written in JAX.",
+   "url": "https://github.com/patrick-kidger/diffrax",
+   "verdict": "intended"
+  },
+  "diffusers": {
+   "summary": "State-of-the-art diffusion in PyTorch.",
+   "url": "https://github.com/huggingface/diffusers",
+   "verdict": "intended"
+  },
+  "dinov2": {
+   "summary": "PyTorch code and models for the DINOv2 self-supervised learning method.",
+   "url": "https://github.com/Jack-Moo/DinoV2",
+   "verdict": "intended"
+  },
+  "distrax": {
+   "summary": "Distrax: Probability distributions in JAX.",
+   "url": "https://github.com/google-deepmind/distrax",
+   "verdict": "intended"
+  },
+  "dm-haiku": {
+   "summary": "Haiku is a library for building neural networks in JAX.",
+   "url": "https://github.com/deepmind/dm-haiku",
+   "verdict": "intended"
+  },
+  "dm-tree": {
+   "summary": "Tree is a library for working with nested data structures.",
+   "url": "https://github.com/deepmind/tree",
+   "verdict": "intended"
+  },
+  "docker-pycreds": {
+   "summary": "Python bindings for the docker credentials store API",
+   "url": "https://github.com/shin-/dockerpy-creds",
+   "verdict": "intended"
+  },
+  "easydict": {
+   "summary": "Access dict values as attributes (works recursively).",
+   "url": "https://github.com/makinacorpus/easydict/releases/",
+   "verdict": "intended"
+  },
+  "einops": {
+   "summary": "A new flavour of deep learning operations",
+   "url": "https://github.com/arogozhnikov/einops",
+   "verdict": "intended"
+  },
+  "encodec": {
+   "summary": "High fidelity neural audio codec",
+   "url": "https://github.com/facebookresearch/encodec",
+   "verdict": "intended"
+  },
+  "entrypoints": {
+   "summary": "Discover and load entry points from installed packages.",
+   "url": "https://github.com/takluyver/entrypoints",
+   "verdict": "intended"
+  },
+  "equinox": {
+   "summary": "Elegant easy-to-use neural networks in JAX.",
+   "url": "https://github.com/patrick-kidger/equinox",
+   "verdict": "intended"
+  },
+  "etils": {
+   "summary": "Collection of common python utils",
+   "url": "https://github.com/google/etils/blob/main/CHANGELOG.md",
+   "verdict": "intended"
+  },
+  "executing": {
+   "summary": "Get the currently executing AST node of a frame, and other information",
+   "url": "https://github.com/alexmojaki/executing",
+   "verdict": "intended"
+  },
+  "flashy": {
+   "summary": "Minimal solver for deep learning",
+   "url": "https://github.com/fairinternal/flashy",
+   "verdict": "intended"
+  },
+  "flow-vis": {
+   "summary": "Easy optical flow visualisation in Python.",
+   "url": "https://github.com/tomrunia/OpticalFlow_Visualization",
+   "verdict": "intended"
+  },
+  "fonttools": {
+   "summary": "Tools to manipulate font files",
+   "url": "http://github.com/fonttools/fonttools",
+   "verdict": "intended"
+  },
+  "frozenlist": {
+   "summary": "A list-like structure which implements collections.abc.MutableSequence",
+   "url": "https://github.com/aio-libs/frozenlist",
+   "verdict": "intended"
+  },
+  "fsspec": {
+   "summary": "File-system specification",
+   "url": "https://github.com/fsspec/filesystem_spec",
+   "verdict": "intended"
+  },
+  "ftfy": {
+   "summary": "Fixes mojibake and other problems with Unicode, after the fact",
+   "url": "https://github.com/rspeer/python-ftfy/blob/main/CHANGELOG.md",
+   "verdict": "intended"
+  },
+  "future": {
+   "summary": "Clean single-source support for Python 3 and 2",
+   "url": "https://github.com/PythonCharmers/python-future",
+   "verdict": "intended"
+  },
+  "fvcore": {
+   "summary": "Collection of common code shared among different research projects in FAIR computer vision team",
+   "url": "https://github.com/facebookresearch/fvcore",
+   "verdict": "intended"
+  },
+  "gast": {
+   "summary": "Python AST that abstracts the underlying Python version",
+   "url": "https://github.com/serge-sans-paille/gast/",
+   "verdict": "intended"
+  },
+  "geomstats": {
+   "summary": "Geometric statistics on manifolds",
+   "url": "http://github.com/geomstats/geomstats",
+   "verdict": "intended"
+  },
+  "gitdb": {
+   "summary": "Git Object Database",
+   "url": "https://github.com/gitpython-developers/gitdb",
+   "verdict": "intended"
+  },
+  "gitpython": {
+   "summary": "GitPython is a Python library used to interact with Git repositories",
+   "url": "https://github.com/gitpython-developers/GitPython/blob/main/doc/source/changes.rst",
+   "verdict": "intended"
+  },
+  "google-api-core": {
+   "summary": "Google API client core library",
+   "url": "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-api-core",
+   "verdict": "intended"
+  },
+  "google-api-python-client": {
+   "summary": "Google API Client Library for Python",
+   "url": "https://github.com/googleapis/google-api-python-client/",
+   "verdict": "intended"
+  },
+  "google-auth": {
+   "summary": "Google Authentication Library",
+   "url": "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-auth",
+   "verdict": "intended"
+  },
+  "google-auth-httplib2": {
+   "summary": "Google Authentication Library: httplib2 transport",
+   "url": "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-auth-httplib2",
+   "verdict": "intended"
+  },
+  "google-auth-oauthlib": {
+   "summary": "Google Authentication Library",
+   "url": "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-auth-oauthlib",
+   "verdict": "intended"
+  },
+  "google-search-results": {
+   "summary": "Scrape and search localized results from Google, Bing, Baidu, Yahoo, Yandex, Ebay, Homedepot, youtube at scale using SerpApi.com",
+   "url": "https://github.com/serpapi/google-search-results-python",
+   "verdict": "intended"
+  },
+  "googleapis-common-protos": {
+   "summary": "Common protobufs used in Google APIs",
+   "url": "https://github.com/googleapis/google-cloud-python/tree/main/packages/googleapis-common-protos",
+   "verdict": "intended"
+  },
+  "gradio": {
+   "summary": "Python library for easily interacting with trained machine learning models",
+   "url": "https://github.com/gradio-app/gradio",
+   "verdict": "intended"
+  },
+  "grpcio": {
+   "summary": "HTTP/2-based RPC framework",
+   "url": "https://github.com/grpc/grpc/issues",
+   "verdict": "intended"
+  },
+  "gym": {
+   "summary": "Gym: A universal API for reinforcement learning environments",
+   "url": "https://www.gymlibrary.dev/",
+   "verdict": "intended"
+  },
+  "gymnasium": {
+   "summary": "A standard API for reinforcement learning and a diverse set of reference environments (formerly Gym).",
+   "url": "https://github.com/Farama-Foundation/Gymnasium/issues",
+   "verdict": "intended"
+  },
+  "h5py": {
+   "summary": "Read and write HDF5 files from Python",
+   "url": "https://github.com/h5py/h5py",
+   "verdict": "intended"
+  },
+  "httpx": {
+   "summary": "The next generation HTTP client.",
+   "url": "https://github.com/encode/httpx/blob/master/CHANGELOG.md",
+   "verdict": "intended"
+  },
+  "huggingface-hub": {
+   "summary": "Client library to download and publish models, datasets and other repos on the huggingface.co hub",
+   "url": "https://github.com/huggingface/huggingface_hub",
+   "verdict": "intended"
+  },
+  "hydra-colorlog": {
+   "summary": "Enables colorlog for Hydra apps",
+   "url": "https://github.com/facebookresearch/hydra/",
+   "verdict": "intended"
+  },
+  "hydra-core": {
+   "summary": "A framework for elegantly configuring complex applications",
+   "url": "https://github.com/hydra-ecosystem/hydra",
+   "verdict": "intended"
+  },
+  "hydra-joblib-launcher": {
+   "summary": "Joblib Launcher for Hydra apps",
+   "url": "https://github.com/facebookresearch/hydra/",
+   "verdict": "intended"
+  },
+  "hydra-submitit-launcher": {
+   "summary": "Submitit Launcher for Hydra apps",
+   "url": "https://github.com/facebookincubator/submitit",
+   "verdict": "intended"
+  },
+  "hypothesis": {
+   "summary": "The property-based testing library for Python",
+   "url": "https://github.com/HypothesisWorks/hypothesis/issues",
+   "verdict": "intended"
+  },
+  "idna": {
+   "summary": "Internationalized Domain Names in Applications (IDNA)",
+   "url": "https://github.com/kjd/idna/blob/master/HISTORY.md",
+   "verdict": "intended"
+  },
+  "imageio": {
+   "summary": "Read and write images and video across all major formats. Supports scientific and volumetric data.",
+   "url": "https://github.com/imageio/imageio",
+   "verdict": "intended"
+  },
+  "imageio-ffmpeg": {
+   "summary": "FFMPEG wrapper for Python",
+   "url": "https://github.com/imageio/imageio-ffmpeg",
+   "verdict": "intended"
+  },
+  "importlib-metadata": {
+   "summary": "Read metadata from Python packages",
+   "url": "https://github.com/python/importlib_metadata",
+   "verdict": "intended"
+  },
+  "importlib-resources": {
+   "summary": "Read resources from Python packages",
+   "url": "https://github.com/python/importlib_resources",
+   "verdict": "intended"
+  },
+  "inflect": {
+   "summary": "Correctly generate plurals, singular nouns, ordinals, indefinite articles",
+   "url": "https://github.com/jaraco/inflect",
+   "verdict": "intended"
+  },
+  "iopath": {
+   "summary": "A library for providing I/O abstraction.",
+   "url": "https://github.com/facebookresearch/iopath",
+   "verdict": "intended"
+  },
+  "ipdb": {
+   "summary": "IPython-enabled pdb",
+   "url": "https://github.com/gotcha/ipdb",
+   "verdict": "intended"
+  },
+  "ipykernel": {
+   "summary": "IPython Kernel for Jupyter",
+   "url": "https://github.com/ipython/ipykernel",
+   "verdict": "intended"
+  },
+  "ipython": {
+   "summary": "IPython: Productive Interactive Computing",
+   "url": "https://github.com/ipython/ipython",
+   "verdict": "intended"
+  },
+  "javascript": {
+   "summary": "Call and interop Node.js APIs with Python",
+   "url": "https://github.com/extremeheat/JSPyBridge",
+   "verdict": "intended"
+  },
+  "jax": {
+   "summary": "Differentiate, compile, and transform Numpy code.",
+   "url": "https://github.com/jax-ml/jax",
+   "verdict": "intended"
+  },
+  "jaxlib": {
+   "summary": "XLA library for JAX",
+   "url": "https://github.com/jax-ml/jax",
+   "verdict": "intended"
+  },
+  "jaxtyping": {
+   "summary": "Type annotations and runtime checking for shape and dtype of JAX/NumPy/PyTorch/etc. arrays.",
+   "url": "https://github.com/patrick-kidger/jaxtyping",
+   "verdict": "intended"
+  },
+  "jedi": {
+   "summary": "An autocompletion tool for Python that can be used for text editors.",
+   "url": "https://github.com/davidhalter/jedi",
+   "verdict": "intended"
+  },
+  "jmp": {
+   "summary": "JMP is a Mixed Precision library for JAX.",
+   "url": "https://github.com/deepmind/jmp",
+   "verdict": "intended"
+  },
+  "joblib": {
+   "summary": "Lightweight pipelining with Python functions",
+   "url": "https://github.com/joblib/joblib",
+   "verdict": "intended"
+  },
+  "jsonlines": {
+   "summary": "Library with helpers for the jsonlines file format",
+   "url": "https://github.com/wbolster/jsonlines",
+   "verdict": "intended"
+  },
+  "julius": {
+   "summary": "Nice DSP sweets: resampling, FFT Convolutions. All with PyTorch, differentiable and with CUDA support.",
+   "url": "https://github.com/adefossez/julius",
+   "verdict": "intended"
+  },
+  "jupyter-client": {
+   "summary": "Jupyter protocol implementation and client libraries",
+   "url": "https://github.com/jupyter/jupyter_client",
+   "verdict": "intended"
+  },
+  "jupyter-core": {
+   "summary": "Jupyter core package. A base package on which Jupyter projects rely.",
+   "url": "https://github.com/jupyter/jupyter_core",
+   "verdict": "intended"
+  },
+  "kiwisolver": {
+   "summary": "A fast implementation of the Cassowary constraint solver",
+   "url": "https://github.com/nucleic/kiwi/blob/main/releasenotes.rst",
+   "verdict": "intended"
+  },
+  "kornia": {
+   "summary": "Open Source Differentiable Computer Vision Library for PyTorch",
+   "url": "https://github.com/kornia/kornia/issues",
+   "verdict": "intended"
+  },
+  "langchain": {
+   "summary": "Building applications with LLMs through composability",
+   "url": "https://github.com/langchain-ai/langchain/releases?q=tag%3A%22langchain%3D%3D1%22",
+   "verdict": "intended"
+  },
+  "langchain-community": {
+   "summary": "Community contributed LangChain integrations.",
+   "url": "https://github.com/langchain-ai/langchain-community/tree/main/libs/community",
+   "verdict": "intended"
+  },
+  "langchain-core": {
+   "summary": "Building applications with LLMs through composability",
+   "url": "https://github.com/langchain-ai/langchain/releases?q=%22langchain-core%3D%3D1%22",
+   "verdict": "intended"
+  },
+  "librosa": {
+   "summary": "Python module for audio and music processing",
+   "url": "https://github.com/librosa/librosa/releases",
+   "verdict": "intended"
+  },
+  "lightning": {
+   "summary": "The Deep Learning framework to train, deploy, and ship AI products Lightning fast.",
+   "url": "https://github.com/Lightning-AI/lightning",
+   "verdict": "intended"
+  },
+  "litellm": {
+   "summary": "Library to easily interface with LLM API providers",
+   "url": "https://github.com/BerriAI/litellm",
+   "verdict": "intended"
+  },
+  "lmdb": {
+   "summary": "Universal Python binding for the LMDB 'Lightning' Database",
+   "url": "http://github.com/jnwatson/py-lmdb/",
+   "verdict": "intended"
+  },
+  "lpips": {
+   "summary": "LPIPS Similarity metric",
+   "url": "https://github.com/richzhang/PerceptualSimilarity",
+   "verdict": "intended"
+  },
+  "lxml": {
+   "summary": "Powerful and Pythonic XML processing library combining libxml2/libxslt with the ElementTree API.",
+   "url": "https://github.com/lxml/lxml",
+   "verdict": "intended"
+  },
+  "markdown": {
+   "summary": "Python implementation of John Gruber's Markdown.",
+   "url": "https://github.com/Python-Markdown/markdown/issues",
+   "verdict": "intended"
+  },
+  "markupsafe": {
+   "summary": "Safely add untrusted strings to HTML/XML markup.",
+   "url": "https://github.com/pallets/markupsafe/",
+   "verdict": "intended"
+  },
+  "matplotlib": {
+   "summary": "Python plotting package",
+   "url": "https://github.com/matplotlib/matplotlib/issues",
+   "verdict": "intended"
+  },
+  "matplotlib-inline": {
+   "summary": "Inline Matplotlib backend for Jupyter",
+   "url": "https://github.com/ipython/matplotlib-inline",
+   "verdict": "intended"
+  },
+  "mcp": {
+   "summary": "Model Context Protocol SDK",
+   "url": "https://github.com/modelcontextprotocol/python-sdk/issues",
+   "verdict": "intended"
+  },
+  "mediapipe": {
+   "summary": "MediaPipe is the simplest way for researchers and developers to build world-class ML solutions and applications for mobile, edge, cloud and the web. See the privacy notice at https://goo.gle/mediapipe-privacy.",
+   "url": "https://github.com/google/mediapipe",
+   "verdict": "intended"
+  },
+  "mediapy": {
+   "summary": "Read/write/show images and videos in an IPython notebook",
+   "url": "https://github.com/google/mediapy",
+   "verdict": "intended"
+  },
+  "memray": {
+   "summary": "A memory profiler for Python applications",
+   "url": "https://github.com/bloomberg/memray",
+   "verdict": "intended"
+  },
+  "mesh-to-sdf": {
+   "summary": "Calculate signed distance fields for arbitrary meshes",
+   "url": "https://github.com/marian42/mesh_to_sdf",
+   "verdict": "intended"
+  },
+  "minecraft-launcher-lib": {
+   "summary": "A library for creating a custom Minecraft launcher",
+   "url": "https://minecraft-launcher-lib.readthedocs.io/en/stable/changelog.html",
+   "verdict": "intended"
+  },
+  "mmcv": {
+   "summary": "OpenMMLab Computer Vision Foundation",
+   "url": "https://github.com/open-mmlab/mmcv",
+   "verdict": "intended"
+  },
+  "modelscope": {
+   "summary": "ModelScope: bring the notion of Model-as-a-Service to life.",
+   "url": "https://github.com/modelscope/modelscope",
+   "verdict": "intended"
+  },
+  "moviepy": {
+   "summary": "Video editing with Python",
+   "url": null,
+   "verdict": "intended"
+  },
+  "multidict": {
+   "summary": "multidict implementation",
+   "url": "https://github.com/aio-libs/multidict/actions",
+   "verdict": "intended"
+  },
+  "neo4j": {
+   "summary": "Neo4j Bolt driver for Python",
+   "url": "https://github.com/neo4j/neo4j-python-driver/wiki",
+   "verdict": "intended"
+  },
+  "nest-asyncio": {
+   "summary": "Patch asyncio to allow nested event loops",
+   "url": "https://github.com/erdewit/nest_asyncio",
+   "verdict": "intended"
+  },
+  "ninja": {
+   "summary": "Ninja is a small build system with a focus on speed",
+   "url": "https://github.com/scikit-build/ninja-python-distributions/issues",
+   "verdict": "intended"
+  },
+  "nltk": {
+   "summary": "Natural Language Toolkit",
+   "url": "https://github.com/nltk/nltk/issues",
+   "verdict": "intended"
+  },
+  "num2words": {
+   "summary": "Modules to convert numbers to words. Easily extensible.",
+   "url": "https://github.com/savoirfairelinux/num2words",
+   "verdict": "intended"
+  },
+  "numpy": {
+   "summary": "Fundamental package for array computing in Python",
+   "url": "https://github.com/numpy/numpy",
+   "verdict": "intended"
+  },
+  "nvidia-cublas-cu11": {
+   "summary": "CUBLAS native runtime libraries",
+   "url": "https://developer.nvidia.com/cuda-zone",
+   "verdict": "intended"
+  },
+  "nvidia-cuda-nvrtc-cu11": {
+   "summary": "NVRTC native runtime libraries",
+   "url": "https://developer.nvidia.com/cuda-zone",
+   "verdict": "intended"
+  },
+  "nvidia-cuda-runtime-cu11": {
+   "summary": "CUDA Runtime native Libraries",
+   "url": "https://developer.nvidia.com/cuda-zone",
+   "verdict": "intended"
+  },
+  "nvidia-cudnn-cu11": {
+   "summary": "cuDNN runtime libraries",
+   "url": "https://developer.nvidia.com/cuda-zone",
+   "verdict": "intended"
+  },
+  "nvidia-resiliency-ext": {
+   "summary": "NVIDIA Resiliency Package",
+   "url": "https://github.com/NVIDIA/nvidia-resiliency-ext",
+   "verdict": "intended"
+  },
+  "oauthlib": {
+   "summary": "A generic, spec-compliant, thorough implementation of the OAuth request-signing logic",
+   "url": "https://github.com/oauthlib/oauthlib",
+   "verdict": "intended"
+  },
+  "ogb": {
+   "summary": "Open Graph Benchmark",
+   "url": "https://github.com/snap-stanford/ogb",
+   "verdict": "intended"
+  },
+  "omegaconf": {
+   "summary": "A flexible configuration library",
+   "url": "https://github.com/hydra-ecosystem/omegaconf",
+   "verdict": "intended"
+  },
+  "open-clip-torch": {
+   "summary": "Open reproduction of contrastive language-image pretraining (CLIP) and related.",
+   "url": "https://github.com/mlfoundations/open_clip",
+   "verdict": "intended"
+  },
+  "open-interpreter": {
+   "summary": "Let language models run code",
+   "url": null,
+   "verdict": "intended"
+  },
+  "open3d": {
+   "summary": "Open3D: A Modern Library for 3D Data Processing.",
+   "url": "https://github.com/isl-org/Open3D/issues",
+   "verdict": "intended"
+  },
+  "openai": {
+   "summary": "The official Python library for the openai API",
+   "url": "https://github.com/openai/openai-python",
+   "verdict": "intended"
+  },
+  "opencv-contrib-python": {
+   "summary": "Wrapper package for OpenCV python bindings.",
+   "url": "https://github.com/opencv/opencv-python",
+   "verdict": "intended"
+  },
+  "opencv-python": {
+   "summary": "Wrapper package for OpenCV python bindings.",
+   "url": "https://github.com/opencv/opencv-python",
+   "verdict": "intended"
+  },
+  "opencv-python-headless": {
+   "summary": "Wrapper package for OpenCV python bindings.",
+   "url": "https://github.com/opencv/opencv-python",
+   "verdict": "intended"
+  },
+  "openmm": {
+   "summary": "Python wrapper for OpenMM (a C++ MD package)",
+   "url": "https://openmm.org",
+   "verdict": "intended"
+  },
+  "openmmtools": {
+   "summary": "['', 'Various Python tools for OpenMM.', '']",
+   "url": "https://github.com/choderalab/openmmtools",
+   "verdict": "intended"
+  },
+  "opt-einsum": {
+   "summary": "Path optimization of einsum functions.",
+   "url": null,
+   "verdict": "intended"
+  },
+  "optax": {
+   "summary": "A gradient processing and optimization library in JAX.",
+   "url": "https://github.com/google-deepmind/optax",
+   "verdict": "intended"
+  },
+  "optimum": {
+   "summary": "Optimum Library is an extension of the Hugging Face Transformers library, providing a framework to integrate third-party libraries from Hardware Partners and interface with their specific functionality.",
+   "url": "https://github.com/huggingface/optimum",
+   "verdict": "intended"
+  },
+  "optree": {
+   "summary": "Optimized PyTree Utilities.",
+   "url": "https://github.com/metaopt/optree/issues",
+   "verdict": "intended"
+  },
+  "packaging": {
+   "summary": "Core utilities for Python packages",
+   "url": "https://github.com/pypa/packaging",
+   "verdict": "intended"
+  },
+  "pandas": {
+   "summary": "Powerful data structures for data analysis, time series, and statistics",
+   "url": "https://github.com/pandas-dev/pandas/issues",
+   "verdict": "intended"
+  },
+  "parso": {
+   "summary": "A Python Parser",
+   "url": "https://github.com/davidhalter/parso",
+   "verdict": "intended"
+  },
+  "pathtools": {
+   "summary": "File system general utilities",
+   "url": "http://github.com/gorakhargosh/pathtools",
+   "verdict": "intended"
+  },
+  "pebble": {
+   "summary": "Threading and multiprocessing eye-candy.",
+   "url": "https://github.com/noxdafox/pebble",
+   "verdict": "intended"
+  },
+  "peft": {
+   "summary": "Parameter-Efficient Fine-Tuning (PEFT)",
+   "url": "https://github.com/huggingface/peft",
+   "verdict": "intended"
+  },
+  "pesq": {
+   "summary": "Python Wrapper for PESQ Score (narrow band and wide band)",
+   "url": "https://github.com/ludlows/python-pesq",
+   "verdict": "intended"
+  },
+  "pexpect": {
+   "summary": "Pexpect allows easy control of interactive console applications.",
+   "url": "https://github.com/pexpect/pexpect/issues",
+   "verdict": "intended"
+  },
+  "pickleshare": {
+   "summary": "Tiny 'shelve'-like database with concurrency support",
+   "url": "https://github.com/pickleshare/pickleshare",
+   "verdict": "intended"
+  },
+  "pillow": {
+   "summary": "Python Imaging Library (fork)",
+   "url": "https://github.com/python-pillow/Pillow/releases",
+   "verdict": "intended"
+  },
+  "pip": {
+   "summary": "The PyPA recommended tool for installing Python packages.",
+   "url": "https://github.com/pypa/pip",
+   "verdict": "intended"
+  },
+  "platformdirs": {
+   "summary": "A small Python package for determining appropriate platform-specific dirs, e.g. a `user data dir`.",
+   "url": "https://github.com/tox-dev/platformdirs",
+   "verdict": "intended"
+  },
+  "plotly": {
+   "summary": "An open-source interactive data visualization library for Python",
+   "url": "https://github.com/plotly/plotly.py/blob/main/CHANGELOG.md",
+   "verdict": "intended"
+  },
+  "polars": {
+   "summary": "Blazingly fast DataFrame library",
+   "url": "https://github.com/pola-rs/polars/releases",
+   "verdict": "intended"
+  },
+  "prompt-toolkit": {
+   "summary": "Library for building powerful interactive command lines in Python",
+   "url": "https://github.com/prompt-toolkit/python-prompt-toolkit",
+   "verdict": "intended"
+  },
+  "protobuf": {
+   "summary": null,
+   "url": "https://developers.google.com/protocol-buffers/",
+   "verdict": "intended"
+  },
+  "provabgs": {
+   "summary": null,
+   "url": null,
+   "verdict": "intended"
+  },
+  "psutil": {
+   "summary": "Cross-platform lib for process and system monitoring.",
+   "url": "https://github.com/giampaolo/psutil",
+   "verdict": "intended"
+  },
+  "ptyprocess": {
+   "summary": "Run a subprocess in a pseudo terminal",
+   "url": "https://github.com/pexpect/ptyprocess",
+   "verdict": "intended"
+  },
+  "pudb": {
+   "summary": "A full-screen, console-based Python debugger",
+   "url": null,
+   "verdict": "intended"
+  },
+  "pure-eval": {
+   "summary": "Safely evaluate AST nodes without side effects",
+   "url": "http://github.com/alexmojaki/pure_eval",
+   "verdict": "intended"
+  },
+  "py2neo": {
+   "summary": "Python client library and toolkit for Neo4j",
+   "url": "https://github.com/technige/py2neo/issues",
+   "verdict": "intended"
+  },
+  "pyarrow": {
+   "summary": "Python library for Apache Arrow",
+   "url": "https://github.com/apache/arrow/issues",
+   "verdict": "intended"
+  },
+  "pyasn1": {
+   "summary": "Pure-Python implementation of ASN.1 types and DER/BER/CER codecs (X.208)",
+   "url": "https://github.com/pyasn1/pyasn1",
+   "verdict": "intended"
+  },
+  "pyasn1-modules": {
+   "summary": "A collection of ASN.1-based protocols modules",
+   "url": "https://github.com/pyasn1/pyasn1-modules",
+   "verdict": "intended"
+  },
+  "pybase64": {
+   "summary": "Fast Base64 encoding/decoding",
+   "url": "https://github.com/mayeut/pybase64",
+   "verdict": "intended"
+  },
+  "pybind11": {
+   "summary": "Seamless operability between C++11 and Python",
+   "url": "https://github.com/pybind/pybind11/discussions",
+   "verdict": "intended"
+  },
+  "pycairo": {
+   "summary": "Python interface for cairo",
+   "url": "https://github.com/pygobject/pycairo",
+   "verdict": "intended"
+  },
+  "pycocotools": {
+   "summary": "Official APIs for the MS-COCO dataset",
+   "url": "https://github.com/ppwwyyxx/cocoapi",
+   "verdict": "intended"
+  },
+  "pyemma": {
+   "summary": "PyEMMA: Emma's Markov Model Algorithms",
+   "url": "http://github.com/markovmodel/PyEMMA",
+   "verdict": "intended"
+  },
+  "pyext": {
+   "summary": "Simple Python extensions.",
+   "url": null,
+   "verdict": "intended"
+  },
+  "pyfqmr": {
+   "summary": "cython wrapper around C++ library for fast triangular mesh reduction",
+   "url": "https://github.com/Kramer84/pyfqmr-Fast-quadric-Mesh-Reduction",
+   "verdict": "intended"
+  },
+  "pygments": {
+   "summary": "Pygments is a syntax highlighting package written in Python.",
+   "url": "https://github.com/pygments/pygments/issues",
+   "verdict": "intended"
+  },
+  "pylatexenc": {
+   "summary": "Simple LaTeX parser providing latex-to-unicode and unicode-to-latex conversion",
+   "url": "https://github.com/phfaist/pylatexenc",
+   "verdict": "intended"
+  },
+  "pymcubes": {
+   "summary": "Marching cubes for Python",
+   "url": "https://github.com/pmneila/PyMCubes",
+   "verdict": "intended"
+  },
+  "pymeshfix": {
+   "summary": "Repair triangular meshes using MeshFix",
+   "url": "https://github.com/pyvista/pymeshfix/issues",
+   "verdict": "intended"
+  },
+  "pymeshlab": {
+   "summary": "A Python interface to MeshLab",
+   "url": "https://github.com/cnr-isti-vclab/PyMeshLab",
+   "verdict": "intended"
+  },
+  "pymilvus": {
+   "summary": "Python SDK for Milvus",
+   "url": "https://github.com/milvus-io/pymilvus/issues",
+   "verdict": "intended"
+  },
+  "pyopengl": {
+   "summary": "Standard OpenGL bindings for Python",
+   "url": "https://github.com/mcfletch/pyopengl",
+   "verdict": "intended"
+  },
+  "pyparsing": {
+   "summary": "pyparsing - Classes and methods to define and execute parsing grammars",
+   "url": "https://github.com/pyparsing/pyparsing/",
+   "verdict": "intended"
+  },
+  "pyrender": {
+   "summary": "Easy-to-use Python renderer for 3D visualization",
+   "url": "https://github.com/mmatl/pyrender",
+   "verdict": "intended"
+  },
+  "pyro-ppl": {
+   "summary": "A Python library for probabilistic modeling and inference",
+   "url": "https://github.com/pyro-ppl/pyro",
+   "verdict": "intended"
+  },
+  "pyrr": {
+   "summary": "3D mathematical functions using NumPy",
+   "url": "https://github.com/adamlwgriffiths/Pyrr",
+   "verdict": "intended"
+  },
+  "pystoi": {
+   "summary": "Computes Short Term Objective Intelligibility measure",
+   "url": "https://github.com/mpariente/pystoi",
+   "verdict": "intended"
+  },
+  "pytest": {
+   "summary": "pytest: simple powerful testing with Python",
+   "url": "https://github.com/pytest-dev/pytest",
+   "verdict": "intended"
+  },
+  "pytest-asyncio": {
+   "summary": "Pytest support for asyncio",
+   "url": "https://github.com/pytest-dev/pytest-asyncio/issues",
+   "verdict": "intended"
+  },
+  "python-dateutil": {
+   "summary": "Extensions to the standard Python datetime module",
+   "url": "https://github.com/dateutil/dateutil",
+   "verdict": "intended"
+  },
+  "python-dotenv": {
+   "summary": "Read key-value pairs from a .env file and set them as environment variables",
+   "url": "https://github.com/theskumar/python-dotenv",
+   "verdict": "intended"
+  },
+  "pytorch-lightning": {
+   "summary": "PyTorch Lightning is the lightweight PyTorch wrapper for ML researchers. Scale your models. Write less boilerplate.",
+   "url": "https://github.com/Lightning-AI/lightning",
+   "verdict": "intended"
+  },
+  "pytorchvideo": {
+   "summary": "A video understanding deep learning library.",
+   "url": "https://github.com/facebookresearch/pytorchvideo",
+   "verdict": "intended"
+  },
+  "pytz": {
+   "summary": "World timezone definitions, modern and historical",
+   "url": "https://github.com/stub42/pytz/issues",
+   "verdict": "intended"
+  },
+  "pyvista": {
+   "summary": "3D visualization and mesh analysis for science and engineering.",
+   "url": "https://github.com/pyvista/pyvista/issues",
+   "verdict": "intended"
+  },
+  "pyyaml": {
+   "summary": "YAML parser and emitter for Python",
+   "url": "https://github.com/yaml/pyyaml/issues",
+   "verdict": "intended"
+  },
+  "pyzmq": {
+   "summary": "Python bindings for 0MQ",
+   "url": "https://github.com/zeromq/pyzmq",
+   "verdict": "intended"
+  },
+  "qdrant-client": {
+   "summary": "Client library for the Qdrant vector search engine",
+   "url": "https://github.com/qdrant/qdrant-client",
+   "verdict": "intended"
+  },
+  "qwen-vl-utils": {
+   "summary": "Qwen Vision Language Model Utils - PyTorch",
+   "url": "https://github.com/QwenLM/Qwen2-VL/tree/main/qwen-vl-utils",
+   "verdict": "intended"
+  },
+  "ray": {
+   "summary": "Ray provides a simple, universal API for building distributed applications.",
+   "url": "https://github.com/ray-project/ray",
+   "verdict": "intended"
+  },
+  "regex": {
+   "summary": "Alternative regular expression module, to replace re.",
+   "url": "https://github.com/mrabarnett/mrab-regex",
+   "verdict": "intended"
+  },
+  "replicate": {
+   "summary": "Python client for Replicate",
+   "url": "https://github.com/replicate/replicate-python",
+   "verdict": "intended"
+  },
+  "requests": {
+   "summary": "Python HTTP for Humans.",
+   "url": "https://github.com/psf/requests",
+   "verdict": "intended"
+  },
+  "requests-oauthlib": {
+   "summary": "OAuthlib authentication support for Requests.",
+   "url": "https://github.com/requests/requests-oauthlib",
+   "verdict": "intended"
+  },
+  "responses": {
+   "summary": "A utility library for mocking out the `requests` Python library.",
+   "url": "https://github.com/getsentry/responses",
+   "verdict": "intended"
+  },
+  "reunion": {
+   "summary": "Library to capture meetings in chat.",
+   "url": "https://github.com/saviles/reunion",
+   "verdict": "not intended"
+  },
+  "rich": {
+   "summary": "Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal",
+   "url": "https://github.com/Textualize/rich",
+   "verdict": "intended"
+  },
+  "rsa": {
+   "summary": "Pure-Python RSA implementation",
+   "url": "https://github.com/sybrenstuvel/python-rsa",
+   "verdict": "intended"
+  },
+  "rtree": {
+   "summary": "R-Tree spatial index for Python GIS",
+   "url": "https://github.com/Toblerity/rtree",
+   "verdict": "intended"
+  },
+  "sacrebleu": {
+   "summary": "Hassle-free computation of shareable, comparable, and reproducible BLEU, chrF, and TER scores",
+   "url": "https://github.com/mjpost/sacrebleu",
+   "verdict": "intended"
+  },
+  "safetensors": {
+   "summary": null,
+   "url": "https://github.com/huggingface/safetensors",
+   "verdict": "intended"
+  },
+  "scikit-image": {
+   "summary": "Image processing in Python",
+   "url": "https://github.com/scikit-image/scikit-image",
+   "verdict": "intended"
+  },
+  "scikit-learn": {
+   "summary": "A set of python modules for machine learning and data mining",
+   "url": "https://github.com/scikit-learn/scikit-learn",
+   "verdict": "intended"
+  },
+  "scikit-learn-extra": {
+   "summary": "A set of tools for scikit-learn.",
+   "url": "https://github.com/scikit-learn-contrib/scikit-learn-extra",
+   "verdict": "intended"
+  },
+  "scipy": {
+   "summary": "Fundamental algorithms for scientific computing in Python",
+   "url": "https://github.com/scipy/scipy/releases",
+   "verdict": "intended"
+  },
+  "seaborn": {
+   "summary": "Statistical data visualization",
+   "url": "https://github.com/mwaskom/seaborn",
+   "verdict": "intended"
+  },
+  "selenium": {
+   "summary": "Official Python bindings for Selenium WebDriver",
+   "url": "https://www.selenium.dev",
+   "verdict": "intended"
+  },
+  "sentence-transformers": {
+   "summary": "Embeddings, Retrieval, and Reranking",
+   "url": "https://github.com/huggingface/sentence-transformers/",
+   "verdict": "intended"
+  },
+  "sentencepiece": {
+   "summary": "Unsupervised text tokenizer and detokenizer.",
+   "url": "https://github.com/google/sentencepiece",
+   "verdict": "intended"
+  },
+  "sentry-sdk": {
+   "summary": "Python client for Sentry (https://sentry.io)",
+   "url": "https://github.com/getsentry/sentry-python",
+   "verdict": "intended"
+  },
+  "seqeval": {
+   "summary": "Testing framework for sequence labeling",
+   "url": "https://github.com/chakki-works/seqeval",
+   "verdict": "intended"
+  },
+  "setproctitle": {
+   "summary": "A Python module to customize the process title",
+   "url": "https://github.com/dvarrazzo/py-setproctitle",
+   "verdict": "intended"
+  },
+  "setuptools": {
+   "summary": "Most extensible Python build backend with support for C/C++ extension modules",
+   "url": "https://github.com/pypa/setuptools",
+   "verdict": "intended"
+  },
+  "sglang-router": {
+   "summary": "High-performance Rust-based load balancer for SGLang with multiple routing algorithms and prefill-decode disaggregation support",
+   "url": null,
+   "verdict": "intended"
+  },
+  "six": {
+   "summary": "Python 2 and 3 compatibility utilities",
+   "url": "https://github.com/benjaminp/six",
+   "verdict": "intended"
+  },
+  "sklearn": {
+   "summary": "deprecated sklearn package, use scikit-learn instead",
+   "url": null,
+   "verdict": "intended"
+  },
+  "smmap": {
+   "summary": "A pure Python implementation of a sliding window memory map manager",
+   "url": "https://github.com/gitpython-developers/smmap",
+   "verdict": "intended"
+  },
+  "soundfile": {
+   "summary": "An audio library based on libsndfile, CFFI and NumPy",
+   "url": "https://github.com/bastibe/python-soundfile",
+   "verdict": "intended"
+  },
+  "spacy": {
+   "summary": "Industrial-strength Natural Language Processing (NLP) in Python",
+   "url": "https://github.com/explosion/spaCy/releases",
+   "verdict": "intended"
+  },
+  "stack-data": {
+   "summary": "Extract data from python stack frames and tracebacks for informative displays",
+   "url": "http://github.com/alexmojaki/stack_data",
+   "verdict": "intended"
+  },
+  "streamlit": {
+   "summary": "The agent-native framework for data apps and dashboards",
+   "url": "https://github.com/streamlit/streamlit/issues",
+   "verdict": "intended"
+  },
+  "submitit": {
+   "summary": "\"Python 3.8+ toolbox for submitting jobs to Slurm",
+   "url": "https://github.com/facebookincubator/submitit",
+   "verdict": "intended"
+  },
+  "tabulate": {
+   "summary": "Pretty-print tabular data",
+   "url": "https://github.com/astanin/python-tabulate",
+   "verdict": "intended"
+  },
+  "tenacity": {
+   "summary": "Retry code until it succeeds",
+   "url": "https://github.com/jd/tenacity",
+   "verdict": "intended"
+  },
+  "tensorboard": {
+   "summary": "TensorBoard lets you watch Tensors Flow",
+   "url": "https://github.com/tensorflow/tensorboard",
+   "verdict": "intended"
+  },
+  "tensorboard-data-server": {
+   "summary": "Fast data loading for TensorBoard",
+   "url": "https://github.com/tensorflow/tensorboard/tree/master/tensorboard/data/server",
+   "verdict": "intended"
+  },
+  "tensorboard-plugin-wit": {
+   "summary": "What-If Tool TensorBoard plugin.",
+   "url": "https://whatif-tool.dev",
+   "verdict": "intended"
+  },
+  "tensorboardx": {
+   "summary": "TensorBoardX lets you watch Tensors Flow without Tensorflow",
+   "url": "https://github.com/lanpa/tensorboardX",
+   "verdict": "intended"
+  },
+  "tensorflow": {
+   "summary": "TensorFlow is an open source machine learning framework for everyone.",
+   "url": "https://github.com/tensorflow/tensorflow/tags",
+   "verdict": "intended"
+  },
+  "tensorflow-probability": {
+   "summary": "Probabilistic modeling and statistical inference in TensorFlow",
+   "url": "http://github.com/tensorflow/probability",
+   "verdict": "intended"
+  },
+  "termcolor": {
+   "summary": "ANSI color formatting for output in terminal",
+   "url": "https://github.com/termcolor/termcolor/releases",
+   "verdict": "intended"
+  },
+  "test-tube": {
+   "summary": "Experiment logger and visualizer",
+   "url": "https://github.com/williamFalcon/test_tube",
+   "verdict": "intended"
+  },
+  "tetgen": {
+   "summary": "Python interface to tetgen",
+   "url": "https://github.com/pyvista/tetgen/issues",
+   "verdict": "intended"
+  },
+  "text2vec": {
+   "summary": "Text to vector Tool, encode text",
+   "url": "https://github.com/shibing624/text2vec",
+   "verdict": "intended"
+  },
+  "thop": {
+   "summary": "A tool to count the FLOPs of PyTorch model.",
+   "url": "https://github.com/Lyken17/pytorch-OpCounter/",
+   "verdict": "intended"
+  },
+  "threadpoolctl": {
+   "summary": "threadpoolctl",
+   "url": "https://github.com/joblib/threadpoolctl",
+   "verdict": "intended"
+  },
+  "tiktoken": {
+   "summary": "tiktoken is a fast BPE tokeniser for use with OpenAI's models",
+   "url": "https://github.com/openai/tiktoken/blob/main/CHANGELOG.md",
+   "verdict": "intended"
+  },
+  "timm": {
+   "summary": "PyTorch Image Models",
+   "url": "https://github.com/huggingface/pytorch-image-models",
+   "verdict": "intended"
+  },
+  "tinyimagenet": {
+   "summary": "Dataset class for PyTorch and the TinyImageNet dataset, with automated download and extraction.",
+   "url": "https://github.com/facundoq/tinyimagenet",
+   "verdict": "intended"
+  },
+  "tokenizers": {
+   "summary": "Fast State-of-the-Art Tokenizers optimized for Research and Production",
+   "url": "https://github.com/huggingface/tokenizers",
+   "verdict": "intended"
+  },
+  "toolz": {
+   "summary": "List processing tools and functional utilities",
+   "url": "https://github.com/pytoolz/toolz/releases",
+   "verdict": "intended"
+  },
+  "torch": {
+   "summary": "Tensors and Dynamic neural networks in Python with strong GPU acceleration",
+   "url": "https://github.com/pytorch/pytorch/issues",
+   "verdict": "intended"
+  },
+  "torch-ema": {
+   "summary": "PyTorch library for computing moving averages of model parameters.",
+   "url": "https://github.com/fadel/pytorch_ema",
+   "verdict": "intended"
+  },
+  "torch-fidelity": {
+   "summary": "High-fidelity performance metrics for generative models in PyTorch",
+   "url": "https://www.github.com/toshas/torch-fidelity",
+   "verdict": "intended"
+  },
+  "torch-geometric": {
+   "summary": "Graph Neural Network Library for PyTorch",
+   "url": "https://github.com/pyg-team/pytorch_geometric/blob/master/CHANGELOG.md",
+   "verdict": "intended"
+  },
+  "torch-scatter": {
+   "summary": "PyTorch Extension Library of Optimized Scatter Operations",
+   "url": "https://github.com/rusty1s/pytorch_scatter",
+   "verdict": "intended"
+  },
+  "torch-sparse": {
+   "summary": "PyTorch Extension Library of Optimized Autograd Sparse Matrix Operations",
+   "url": "https://github.com/rusty1s/pytorch_sparse",
+   "verdict": "intended"
+  },
+  "torch-tb-profiler": {
+   "summary": "PyTorch Profiler TensorBoard Plugin",
+   "url": "https://github.com/pytorch/kineto/tree/main/tb_plugin",
+   "verdict": "intended"
+  },
+  "torchaudio": {
+   "summary": "An audio package for PyTorch",
+   "url": "https://github.com/pytorch/audio",
+   "verdict": "intended"
+  },
+  "torchcodec": {
+   "summary": "A video decoder for PyTorch",
+   "url": "https://github.com/pytorch/torchcodec",
+   "verdict": "intended"
+  },
+  "torchdata": {
+   "summary": "Composable data loading modules for PyTorch",
+   "url": "https://github.com/pytorch/data",
+   "verdict": "intended"
+  },
+  "torchdiffeq": {
+   "summary": "ODE solvers and adjoint sensitivity analysis in PyTorch.",
+   "url": "https://github.com/rtqichen/torchdiffeq",
+   "verdict": "intended"
+  },
+  "torchmetrics": {
+   "summary": "PyTorch native Metrics",
+   "url": "https://github.com/Lightning-AI/torchmetrics",
+   "verdict": "intended"
+  },
+  "torchtext": {
+   "summary": "Text utilities, models, transforms, and datasets for PyTorch.",
+   "url": "https://github.com/pytorch/text",
+   "verdict": "intended"
+  },
+  "torchvision": {
+   "summary": "image and video datasets and models for torch deep learning",
+   "url": "https://github.com/pytorch/vision",
+   "verdict": "intended"
+  },
+  "tornado": {
+   "summary": "Tornado is a Python web framework and asynchronous networking library, originally developed at FriendFeed.",
+   "url": "https://github.com/tornadoweb/tornado",
+   "verdict": "intended"
+  },
+  "tqdm": {
+   "summary": "Fast, Extensible Progress Meter",
+   "url": "https://github.com/tqdm/tqdm",
+   "verdict": "intended"
+  },
+  "traitlets": {
+   "summary": "Traitlets Python configuration system",
+   "url": "https://github.com/ipython/traitlets",
+   "verdict": "intended"
+  },
+  "transformers": {
+   "summary": "Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
+   "url": "https://github.com/huggingface/transformers",
+   "verdict": "intended"
+  },
+  "trimesh": {
+   "summary": "Import, export, process, analyze and view triangular meshes.",
+   "url": "https://github.com/mikedh/trimesh",
+   "verdict": "intended"
+  },
+  "trl": {
+   "summary": "Train transformer language models with reinforcement learning.",
+   "url": "https://github.com/huggingface/trl",
+   "verdict": "intended"
+  },
+  "typeguard": {
+   "summary": "Run-time type checker for Python",
+   "url": "https://github.com/agronholm/typeguard/issues",
+   "verdict": "intended"
+  },
+  "typing-extensions": {
+   "summary": "Backported and Experimental Type Hints for Python 3.9+",
+   "url": "https://github.com/python/typing_extensions/issues",
+   "verdict": "intended"
+  },
+  "unidecode": {
+   "summary": "ASCII transliterations of Unicode text",
+   "url": null,
+   "verdict": "intended"
+  },
+  "unstructured": {
+   "summary": "A library that prepares raw documents for downstream ML tasks.",
+   "url": "https://github.com/Unstructured-IO/unstructured",
+   "verdict": "intended"
+  },
+  "unstructured-client": {
+   "summary": "Python Client SDK for Unstructured API",
+   "url": "https://github.com/Unstructured-IO/unstructured-python-client.git",
+   "verdict": "intended"
+  },
+  "unstructured-inference": {
+   "summary": "A library for performing inference using trained models.",
+   "url": "https://github.com/Unstructured-IO/unstructured-inference",
+   "verdict": "intended"
+  },
+  "unstructured-pytesseract": {
+   "summary": "Python-tesseract is a python wrapper for Google's Tesseract-OCR",
+   "url": "https://github.com/madmaze/pytesseract",
+   "verdict": "intended"
+  },
+  "urllib3": {
+   "summary": "HTTP library with thread-safe connection pooling, file post, and more.",
+   "url": "https://github.com/urllib3/urllib3/blob/main/CHANGES.rst",
+   "verdict": "intended"
+  },
+  "vllm": {
+   "summary": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+   "url": "https://github.com/vllm-project/vllm",
+   "verdict": "intended"
+  },
+  "wandb": {
+   "summary": "A CLI and library for interacting with the Weights & Biases API.",
+   "url": "https://github.com/wandb/wandb/issues",
+   "verdict": "intended"
+  },
+  "wcwidth": {
+   "summary": "Measures the displayed width of unicode strings in a terminal",
+   "url": "https://github.com/jquast/wcwidth",
+   "verdict": "intended"
+  },
+  "werkzeug": {
+   "summary": "The comprehensive WSGI web application library.",
+   "url": "https://github.com/pallets/werkzeug/",
+   "verdict": "intended"
+  },
+  "wheel": {
+   "summary": "Command line tool for manipulating wheel files",
+   "url": "https://github.com/pypa/wheel/issues",
+   "verdict": "intended"
+  },
+  "xatlas": {
+   "summary": "Python bindings for xatlas",
+   "url": "https://github.com/mworchel/xatlas-python",
+   "verdict": "intended"
+  },
+  "xformers": {
+   "summary": "XFormers: A collection of composable Transformer building blocks.",
+   "url": "https://facebookresearch.github.io/xformers/",
+   "verdict": "intended"
+  },
+  "xxhash": {
+   "summary": "Python binding for xxHash",
+   "url": "https://github.com/ifduyue/python-xxhash",
+   "verdict": "intended"
+  },
+  "yacs": {
+   "summary": "Yet Another Configuration System",
+   "url": "https://github.com/rbgirshick/yacs",
+   "verdict": "intended"
+  },
+  "yaml-include": {
+   "summary": "Tool to generate yaml file with include",
+   "url": null,
+   "verdict": "intended"
+  },
+  "yapf": {
+   "summary": "A formatter for Python code",
+   "url": "https://github.com/google/yapf/blob/main/CHANGELOG.md",
+   "verdict": "intended"
+  },
+  "yarl": {
+   "summary": "Yet another URL library",
+   "url": "https://github.com/aio-libs/yarl",
+   "verdict": "intended"
+  },
+  "zipp": {
+   "summary": "Backport of pathlib-compatible object wrapper for zip files",
+   "url": "https://github.com/jaraco/zipp",
+   "verdict": "intended"
+  },
+  "zstandard": {
+   "summary": "Zstandard bindings for Python",
+   "url": "https://github.com/indygreg/python-zstandard",
+   "verdict": "intended"
+  }
+ },
+ "unreleased": [
+  "clip==1.0",
+  "en-core-web-sm==3.5.0",
+  "fitz==0.0.1.dev2",
+  "install==1.3.5",
+  "lammps==2023.11.21",
+  "litellm==1.35.38",
+  "pymetamap==0.2",
+  "pymo==0.0.1",
+  "pytorch-triton==2.1.0+2c32f43999",
+  "quippy-ase==0.9+gitnone",
+  "scipy==1.14.2",
+  "transformers==4.48.0dev0",
+  "trl==0.13.0.dev0"
+ ]
+}

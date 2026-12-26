@@ -1,0 +1,1 @@
+{"model": "Qwen/Qwen3-Coder-Next:parasail", "run": 2, "repo_url": "https://github.com/HarryShomer/LPFormer", "reason": "no scored attempt: the sandbox stopped responding after a long build, also after the harness fix"}

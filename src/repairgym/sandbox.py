@@ -3,6 +3,8 @@
 import json
 import shlex
 import threading
+import time
+import uuid
 from collections.abc import Callable
 from contextlib import contextmanager
 from pathlib import Path
@@ -20,6 +22,10 @@ UV_VERSION = "0.14.0"
 # A backstop in case this process dies; sandboxes are killed explicitly otherwise.
 LIFETIME_SECONDS = 3300
 CHECK_TIMEOUT = 2700
+# How long past its timeout a command may take to report back.
+STALL_SECONDS = 120
+# An account runs a limited number of sandboxes at once; wait this long for one to come free.
+CREATION_ATTEMPTS, CREATION_PAUSE_SECONDS = 80, 15
 # The E2B free plan creates at most one sandbox per second.
 CREATION_LIMITER = RateLimiter(per_second=1)
 SCRIPT_PATH = "/tmp/check.py"
@@ -37,22 +43,37 @@ class Sandbox(Protocol):
 
 class E2BSandbox:
     def __init__(self, template: str = TEMPLATE):
+        from e2b import RateLimitException
         from e2b import Sandbox as Client
 
-        CREATION_LIMITER.wait()
-        self._sandbox = Client.create(
-            template, timeout=LIFETIME_SECONDS, metadata={"app": "repairgym"}
-        )
+        for attempt in range(CREATION_ATTEMPTS):
+            CREATION_LIMITER.wait()
+            try:
+                self._sandbox = Client.create(
+                    template, timeout=LIFETIME_SECONDS, metadata={"app": "repairgym"}
+                )
+                return
+            except RateLimitException:
+                if attempt == CREATION_ATTEMPTS - 1:
+                    raise
+                time.sleep(CREATION_PAUSE_SECONDS)
 
     def run(self, command: str, timeout: int) -> tuple[int, str]:
         from e2b import CommandExitException, TimeoutException
 
+        # The timeout is enforced by E2B, so a dropped connection would otherwise be waited on
+        # until the sandbox expires. Killing it fails the call, and the episode is run again.
+        watchdog = threading.Timer(timeout + STALL_SECONDS, self.kill)
+        watchdog.daemon = True
+        watchdog.start()
         try:
             result = self._sandbox.commands.run(command, timeout=timeout)
         except CommandExitException as error:
             return error.exit_code, error.stdout + error.stderr
         except TimeoutException:
             return 124, f"command exceeded {timeout} seconds"
+        finally:
+            watchdog.cancel()
         return result.exit_code, result.stdout + result.stderr
 
     def write(self, path: str, text: str) -> None:
@@ -114,10 +135,27 @@ def build_template(name: str = TEMPLATE) -> None:
 
 def run_check(sandbox: Sandbox, spec: dict, timeout: int = CHECK_TIMEOUT) -> dict:
     """Run check.py in the sandbox. Raises RuntimeError if it did not report a result."""
-    sandbox.write(SCRIPT_PATH, Path(check.__file__).read_text())
-    sandbox.write(SPEC_PATH, json.dumps(spec))
-    code, output = sandbox.run(f"python3 {SCRIPT_PATH} {SPEC_PATH}", timeout)
+    script = _place(sandbox, SCRIPT_PATH, Path(check.__file__).read_text())
+    spec_path = _place(sandbox, SPEC_PATH, json.dumps(spec))
+    code, output = sandbox.run(f"python3 {script} {spec_path}", timeout)
     lines = [line for line in output.splitlines() if line.startswith(check.RESULT_MARKER)]
     if code != 0 or not lines:
         raise RuntimeError(f"check did not finish (exit {code}): {output[-1000:]}")
     return json.loads(lines[-1].removeprefix(check.RESULT_MARKER))
+
+
+def _place(sandbox: Sandbox, path: str, text: str) -> str:
+    """Write a file for the check and return where it ended up.
+
+    E2B cannot overwrite a file in /tmp that the sandbox user owns, so write() removes it first.
+    That removal fails silently on a sandbox that is too busy, as can happen while an abandoned
+    build is still running, and the write is then refused. A path never used before avoids that,
+    though a sandbox can be too busy to take any file.
+    """
+    try:
+        sandbox.write(path, text)
+    except Exception:
+        stem, dot, suffix = path.rpartition(".")
+        path = f"{stem}-{uuid.uuid4().hex[:8]}{dot}{suffix}"
+        sandbox.write(path, text)
+    return path

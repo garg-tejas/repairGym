@@ -129,7 +129,11 @@ def repair_chart(results: Path) -> str:
 
 def repeats_chart(results: Path) -> str:
     base, run_dir = results / "repair", results / "repeats"
-    rows = repeats.summary(records.read(base / "tasks.jsonl"), *repeats.graded(base, run_dir))
+    rows = repeats.summary(
+        records.read(base / "tasks.jsonl"),
+        *repeats.graded(base, run_dir),
+        repeats.unscored(run_dir),
+    )
     levels = (grading.LEVELS.index("check"), grading.LEVELS.index("constraints"))
     groups = [
         (

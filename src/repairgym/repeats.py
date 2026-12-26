@@ -3,6 +3,10 @@
 The first run of a model that was already measured once is read from the base directory, the
 other episodes from the repeat directory, where each carries its run number. Only runs that
 finished every task are counted.
+
+The repeat directory keeps the scored episodes in episodes.jsonl and the attempts that the
+infrastructure failed in errors.jsonl. A task that never got a scored episode is listed with its
+reason in unscored.jsonl; its run is still counted, with that task not repaired.
 """
 
 import json
@@ -23,8 +27,33 @@ def episodes(base: Path, run_dir: Path) -> list[dict]:
     return first + later
 
 
+def split(run_dir: Path) -> None:
+    """Move failed attempts from episodes.jsonl to errors.jsonl, each line as it was written."""
+    path = run_dir / "episodes.jsonl"
+    scored, failed, seen = [], [], set()
+    for line in path.read_text().splitlines(keepends=True):
+        episode = json.loads(line)
+        if episode["error"] is not None:
+            failed.append(line)
+            continue
+        key = episode["model"], episode.get("run"), episode["repo_url"]
+        if key in seen:
+            raise ValueError(f"two scored episodes for {key}")
+        seen.add(key)
+        scored.append(line)
+    with (run_dir / "errors.jsonl").open("a") as errors:
+        errors.writelines(failed)
+    path.write_text("".join(scored))
+
+
+def unscored(run_dir: Path) -> list[dict]:
+    path = run_dir / "unscored.jsonl"
+    return records.read(path) if path.exists() else []
+
+
 def collect(base: Path, run_dir: Path) -> None:
-    """Write evidence.json. Verdicts of the base directory and earlier collections are kept."""
+    """Split off failed attempts and write evidence.json, keeping the verdicts already given."""
+    split(run_dir)
     old = {"packages": {}}
     for directory in (base, run_dir):
         path = directory / "evidence.json"
@@ -35,24 +64,29 @@ def collect(base: Path, run_dir: Path) -> None:
     (run_dir / "evidence.json").write_text(text)
 
 
-def summary(tasks: list[dict], finished: list[dict], grades: list[dict]) -> list[dict]:
+def summary(
+    tasks: list[dict], finished: list[dict], grades: list[dict], missing: list[dict] = ()
+) -> list[dict]:
     """Per model: the complete runs and, for each grading level, the tasks repaired in each."""
     urls = {t["repo_url"] for t in tasks}
     done: dict[tuple, dict] = {}
     for episode in finished:
         done.setdefault((episode["model"], episode["run"]), {})[episode["repo_url"]] = episode
+    covered = {key: set(episodes) for key, episodes in done.items()}
+    for task in missing:
+        covered.setdefault((task["model"], task["run"]), set()).add(task["repo_url"])
     level = {
         (g["model"], g["run"], g["repo_url"]): grading.LEVELS.index(g["level"]) for g in grades
     }
     rows = []
     for model in sorted({model for model, _ in done}):
-        runs = sorted(run for m, run in done if m == model and urls <= done[m, run].keys())
+        runs = sorted(run for m, run in done if m == model and urls <= covered[m, run])
         counts = [
             [sum(level.get((model, run, url), -1) >= i for url in urls) for run in runs]
             for i in range(len(grading.LEVELS))
         ]
         costs = [
-            sum(done[model, run][url]["usage"].get("usd_model", 0) for url in urls) for run in runs
+            sum(e["usage"].get("usd_model", 0) for e in done[model, run].values()) for run in runs
         ]
         rows.append(
             {"model": model, "runs": runs, "counts": counts, "costs": costs, "tasks": len(urls)}
@@ -84,14 +118,16 @@ def write_report(base: Path, run_dir: Path) -> str:
     (run_dir / "strict.jsonl").write_text(
         "".join(json.dumps(g, sort_keys=True) + "\n" for g in grades)
     )
-    rows = summary(tasks, finished, grades)
+    missing = unscored(run_dir)
+    rows = summary(tasks, finished, grades, missing)
     headers = [
         "Check passes",
         "+ package identity",
         "+ declared limits hold",
         "+ own package imports",
     ]
-    everything = records.read(run_dir / "episodes.jsonl")
+    failed = records.read(run_dir / "errors.jsonl")
+    everything = records.read(run_dir / "episodes.jsonl") + failed
     cost = sum(e["usage"].get("usd_model", 0) for e in everything)
     text = (
         "\n\n".join(
@@ -124,8 +160,19 @@ def write_report(base: Path, run_dir: Path) -> str:
                 "## Spending",
                 f"Model ${cost:.2f} for the episodes in this directory, "
                 f"{sum(e['seconds'] for e in everything) / 3600:.1f} hours of episodes, "
-                f"{sum(e['error'] is not None for e in everything)} failed attempts that were "
-                "run again.",
+                f"{len(failed)} failed attempts, kept in [`errors.jsonl`](errors.jsonl).",
+                *(
+                    [
+                        "## Never scored",
+                        "Counted as not repaired.",
+                        report.table(
+                            ["Model", "Run", "Task", "Reason"],
+                            [[m["model"], m["run"], m["repo_url"], m["reason"]] for m in missing],
+                        ),
+                    ]
+                    if missing
+                    else []
+                ),
             ]
         )
         + "\n"
