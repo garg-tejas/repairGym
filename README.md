@@ -202,7 +202,7 @@ them without a network. Nothing was run again for these grades.
 
 ### Repeated runs
 
-The tables above are one run per arm. Five models were then run three times each without search, on
+The tables above are one run per arm. Six models were then run three times each without search, on
 the same 50 tasks with the same instructions, 15 steps and grading, on 25 and 26 December 2026.
 Each cell is the mean number of tasks repaired out of 50, with the lowest and highest run.
 
@@ -211,16 +211,19 @@ Each cell is the mean number of tasks repaired out of 50, with the lowest and hi
 | Model (provider, weights) | Check passes | + identity | + declared limits | + imports |
 | --- | --- | --- | --- | --- |
 | GPT-6 Luna (OpenAI) | 27.7 (27 to 29) | 27.7 (27 to 29) | 17.0 (17 to 17) | 10.7 (10 to 11) |
+| Claude Haiku 5.5 (Anthropic) | 27.0 (26 to 28) | 27.0 (26 to 28) | 18.7 (18 to 19) | 12.3 (12 to 13) |
 | DeepSeek-V4.1-Flash (wafer, mxfp4) | 22.0 (18 to 24) | 22.0 (18 to 24) | 15.3 (14 to 16) | 10.0 (9 to 11) |
 | gpt-oss-120b (crusoe, bf16) | 13.3 (11 to 15) | 13.3 (11 to 15) | 6.3 (5 to 7) | 3.7 (3 to 4) |
 | MiniMax-M3.1-Flash (modelrun, fp4) | 10.7 (10 to 11) | 10.7 (10 to 11) | 7.3 (6 to 9) | 6.3 (5 to 8) |
 | Qwen3-Coder-Next (parasail) | 9.3 (8 to 10) | 9.0 (8 to 10) | 4.7 (4 to 6) | 3.0 (2 to 4) |
 
-- **GPT-6 Luna passed the check most often**: all three of its runs are above all three of
-  DeepSeek's. The lead shrinks to under 2 tasks at "declared limits" and to within a run at
-  "imports": most of Luna's extra passes moved a declared version or had no package to import.
-- The other three models are well behind these two. Among themselves the gaps are small, and at
-  most levels their ranges overlap.
+- **GPT-6 Luna and Claude Haiku 5.5 passed the check most often, and about equally** (27.7 and
+  27.0, ranges overlapping). All their runs are above all three of DeepSeek's.
+- At "declared limits" and "imports" Haiku is ahead of Luna by under 2 tasks on average. That is a
+  small gap on 50 tasks and three runs. All these figures fall well below "check passes": many
+  passes moved a declared version or had no package to import.
+- The other three models are well behind. Among themselves the gaps are small, and at most levels
+  their ranges overlap.
 - A single run can be several tasks off: DeepSeek passed the check on 24, 24 and 18. Do not read a
   ranking into differences of that size in the one-run tables above.
 - These are not the models of the first run, except DeepSeek, whose first run above is its run 1
@@ -228,18 +231,23 @@ Each cell is the mean number of tasks repaired out of 50, with the lowest and hi
 
 Settings: open models through the Hugging Face router with the provider pinned, at its default
 sampling. GPT-6 Luna through OpenAI's Responses API at default reasoning effort (`medium`; its Chat
-Completions API allows tools only with reasoning off), at most 4,000 output tokens per call.
+Completions API allows tools only with reasoning off). Claude Haiku 5.5 through Anthropic's Messages
+API at default thinking and effort with prompt caching, run from a separate session. Both at most
+4,000 output tokens per call.
 
 Attempts stopped by the infrastructure (rate limits, exhausted credit, dropped connections,
 sandbox faults) were run again and are kept in
 [`errors.jsonl`](results/repeats/errors.jsonl); scored episodes are in
-[`episodes.jsonl`](results/repeats/episodes.jsonl). One task (Qwen3-Coder-Next, run 2,
-HarryShomer/LPFormer) never got a scored episode and is counted as not repaired, so that cell could
-be one higher. `errors.jsonl` also holds two episodes whose submitted recipe did not finish within
-the grader's 45 minutes: that one, and one by Luna which failed when run again. Faults found on the way were fixed in the
+[`episodes.jsonl`](results/repeats/episodes.jsonl). Five tasks never got a scored episode and are
+counted as not repaired: one in Qwen3-Coder-Next's run 2, where the sandbox kept failing, and four
+in Haiku's run 3, which its session skipped at its $2 sandbox cap. Those two runs could be up to
+one and four tasks higher. `errors.jsonl` also holds three attempts whose submitted recipe did not
+finish within the grader's 45 minutes, which is arguably the model's own failure: the Qwen task
+above; one by Luna, which failed again when rerun; and one by Haiku (run 2), which passed when
+rerun, so that run may be one too high. Faults found on the way were fixed in the
 harness without changing what the check accepts: a numeric `python` in a recipe crashed it, a
 dropped command stream could hang an episode, and a sandbox still busy with a timed-out build could
-refuse the next copy of the checker (not fully cured: that is what left the one task unscored). The agent can read the checker in its own sandbox, and some did; the
+refuse the next copy of the checker (not fully cured: that is what left the Qwen task unscored). The agent can read the checker in its own sandbox, and some did; the
 reward still comes from a fresh sandbox. Per run figures and costs:
 [`report.md`](results/repeats/report.md).
 

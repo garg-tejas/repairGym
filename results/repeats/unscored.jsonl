@@ -1,1 +1,5 @@
 {"model": "Qwen/Qwen3-Coder-Next:parasail", "run": 2, "repo_url": "https://github.com/HarryShomer/LPFormer", "reason": "no scored attempt: the sandbox stopped responding after a long build, also after the harness fix"}
+{"model": "claude-haiku-5-5:anthropic", "run": 3, "repo_url": "https://github.com/microsoft/MOFDiff", "reason": "not scored: that session reached its $2 sandbox cap"}
+{"model": "claude-haiku-5-5:anthropic", "run": 3, "repo_url": "https://github.com/huangyangyi/TeCH", "reason": "not scored: that session reached its $2 sandbox cap"}
+{"model": "claude-haiku-5-5:anthropic", "run": 3, "repo_url": "https://github.com/HarryShomer/LPFormer", "reason": "not scored: that session reached its $2 sandbox cap"}
+{"model": "claude-haiku-5-5:anthropic", "run": 3, "repo_url": "https://github.com/facebookresearch/audiocraft", "reason": "not scored: that session reached its $2 sandbox cap"}

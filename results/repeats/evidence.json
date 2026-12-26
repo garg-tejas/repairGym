@@ -6950,6 +6950,11 @@
    "url": "https://github.com/huggingface/huggingface_hub",
    "verdict": "intended"
   },
+  "human-eval": {
+   "summary": "",
+   "url": null,
+   "verdict": "intended"
+  },
   "hydra-colorlog": {
    "summary": "Enables colorlog for Hydra apps",
    "url": "https://github.com/facebookresearch/hydra/",
