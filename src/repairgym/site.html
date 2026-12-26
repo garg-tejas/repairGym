@@ -54,7 +54,7 @@ function table(header, rows) {
 function overview() {
   const total = data.tasks.length;
   const score = (arm) => data.levels.map((_, level) => data.tasks.filter((task) =>
-    task.attempts.some((a) => a.model === arm[0] && a.search === arm[1] && rank(a.level) >= level)
+    task.attempts.some((a) => !a.run && a.model === arm[0] && a.search === arm[1] && rank(a.level) >= level)
   ).length + "/" + total);
   const list = el("div", {});
   const filter = el("select", { "aria-label": "Filter tasks" },
