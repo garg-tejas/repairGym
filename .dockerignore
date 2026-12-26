@@ -1,0 +1,8 @@
+**
+!pyproject.toml
+!README.md
+!src
+!server
+!results/repair/tasks.jsonl
+!results/repair/evidence.json
+**/__pycache__

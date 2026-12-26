@@ -167,8 +167,94 @@ Full table: [`report.md`](results/repair/report.md). Every episode with its reci
 versions and a shortened transcript: [`episodes.jsonl`](results/repair/episodes.jsonl). The run cost
 about $1.7 in model calls (as reported by the router) and 69 searches.
 
-The OpenEnv adapter ([`openenv_env.py`](src/repairgym/openenv_env.py)) is tested with a fake
-sandbox only, and has not been served over HTTP.
+### Stricter grades
+
+"Repaired" above means that the standard check passed. A pass can still move a version the authors
+pinned, or import nothing at all. The 109 recorded passing episodes were therefore graded again,
+offline, at three further levels. Each level includes the ones before it:
+
+- **identity**: every declared or added dependency taken from an index was reviewed as the project
+  the repository means, not only as a name that matches. PyPI's description of each is in
+  [`evidence.json`](results/repair/evidence.json).
+- **declared limits**: every version limit in the installed files still holds, exact pins and ranges
+  alike. CUDA labels such as `+cu121` are ignored, since the check installs CPU builds. A pin to a
+  release that does not exist may move within its minor version.
+- **imports**: the repository has a package of its own and it imports.
+
+Tasks repaired out of 50. The first column is the number published above, unchanged.
+
+| Model | Search | Check passes | + identity | + declared limits | + imports |
+| --- | --- | --- | --- | --- | --- |
+| DeepSeek-V4.1-Flash | no | 24 | 24 | 16 | 11 |
+| | yes | 23 | 23 | 19 | 12 |
+| GLM-5.3-Flash | no | 21 | 21 | 16 | 9 |
+| | yes | 22 | 22 | 17 | 11 |
+| Qwen3.5-9B | no | 8 | 8 | 3 | 3 |
+| | yes | 11 | 11 | 6 | 6 |
+| any of the six | | 25 | 25 | 21 | 13 |
+
+The identity review removed nothing: the two name-only matches found earlier were already failed by
+the check. The drop comes from moved versions and from repositories with no package to import. A
+repair that stops early is not shown to be wrong: moving a version may have been the only way to
+install, and that is not tested here. Intervals and the reason for every episode that moved a
+version: [`strict.md`](results/repair/strict.md). `repairgym grade --dir results/repair` rebuilds
+them without a network. Nothing was run again for these grades.
+
+## Use it as an environment
+
+The environment is packaged for [OpenEnv](https://github.com/huggingface/OpenEnv) 1.2
+([`openenv.yaml`](openenv.yaml), [`server/`](server)), with the 50 tasks inside. An episode runs in
+E2B sandboxes, so it needs your own `E2B_API_KEY` and the sandbox template, built once.
+
+```bash
+pip install "repairgym[openenv] @ git+https://github.com/garg-tejas/repairGym"
+E2B_API_KEY=... repairgym template              # once per E2B account
+
+# from a clone of this repository
+pip install -e ".[openenv]"
+E2B_API_KEY=... uvicorn server.app:app --port 8000
+# or
+docker build -f server/Dockerfile -t repairgym .
+docker run -p 8000:8000 -e E2B_API_KEY repairgym
+```
+
+```python
+from repairgym.client import RepairGymEnv
+from repairgym.openenv_env import RepairAction
+
+with RepairGymEnv(base_url="http://localhost:8000", message_timeout_s=3000).sync() as env:
+    env.reset(task_id="mengdi-li/vanilla-RLAIF-pipeline")  # or seed=0 to 49
+    env.step(RepairAction(tool="shell", command="cat /tmp/task/requirements.txt"))
+    result = env.step(
+        RepairAction(tool="submit", recipe={"overrides": ["transformers==4.48.0", "trl==0.13.0"]})
+    )
+    print(result.reward, result.observation.metadata)
+```
+
+| Server variable | Meaning |
+| --- | --- |
+| `REPAIRGYM_STRICT=1` | reward only repairs that reach "declared limits" (default: the check) |
+| `REPAIRGYM_MAX_SESSIONS` | concurrent episodes, each with its own paid sandbox (default 1) |
+| `REPAIRGYM_MAX_STEPS`, `REPAIRGYM_TEMPLATE` | step budget, sandbox template name |
+| `EXA_API_KEY` | enables the search tool |
+
+In strict mode a dependency that is not in the reviewed list earns no reward, even if it is the
+right one. The server, client and image are tested with a fake sandbox; no episode has been run
+through OpenEnv against real E2B sandboxes.
+
+## Results site
+
+[`docs/`](docs) is a static page that lists the tasks and every attempt: failing log, tool calls,
+recipe and grades. Tool output and the models' prose are left out, because they quote third-party
+READMEs and search results.
+
+```bash
+python -m http.server -d docs 8080      # preview at http://localhost:8080
+repairgym site --dir results/repair     # rebuild after the results change
+```
+
+To publish it with GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder
+`/docs`.
 
 ## Usage
 
@@ -176,7 +262,7 @@ Python 3.11 or later.
 
 ```bash
 uv venv && source .venv/bin/activate
-uv pip install -e .         # add [openenv] for the OpenEnv adapter, [dev] for tests
+uv pip install -e .         # add [openenv] for the server and client, [dev] for tests
 export E2B_API_KEY=... EXA_API_KEY=...
 
 repairgym template          # once: builds the 4 GiB sandbox template
@@ -193,6 +279,7 @@ repairgym tasks   --dir runs/repair runs/oct runs/popular --count 50
 repairgym repair  --dir runs/repair --models <model id>[:provider] ... \
     --max-model-usd 5 --max-search-usd 3 --max-sandbox-usd 5   # with and without search
 repairgym regrade --dir runs/repair   # grade passing recipes again after changing the check
+repairgym grade   --dir runs/repair --collect  # stricter grades; review new packages
 repairgym charts  --results results   # redraw the charts in this file
 ```
 

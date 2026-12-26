@@ -551,6 +551,7 @@ def check(spec: dict) -> dict:
         "modules": [],
         "log": "",
         "versions": {},
+        "installed": {},
         "pins": {},
     }
 
@@ -580,6 +581,8 @@ def check(spec: dict) -> dict:
     installed = {normalize_name(name): v for name, v in environment["installed"].items()}
     # What was installed for each declared dependency, so a passing recipe can be inspected.
     result["versions"] = {name: installed[name] for name in sorted(declared & set(installed))}
+    # The whole environment, for grading that asks more than this check does.
+    result["installed"] = dict(sorted(installed.items()))
     requested = {
         normalize_name(re.match(r"[A-Za-z0-9._-]+", requirement)[0])
         for field in ("pre_install", "extra", "overrides")

@@ -9,7 +9,19 @@ from pathlib import Path
 
 import httpx
 
-from repairgym import agent, audit, charts, papers, records, report, repos, sandbox, tasks
+from repairgym import (
+    agent,
+    audit,
+    charts,
+    grading,
+    papers,
+    records,
+    report,
+    repos,
+    sandbox,
+    site,
+    tasks,
+)
 from repairgym.env import MAX_SEARCHES, MAX_STEPS, SUCCESS, RepairEnv
 from repairgym.exa import Exa
 
@@ -198,6 +210,16 @@ def regrade(args: argparse.Namespace) -> None:
     write_repair_report(args.dir)
 
 
+def strict_grades(args: argparse.Namespace) -> None:
+    if args.collect:
+        grading.collect(args.dir)
+    print(grading.grade_run(args.dir))
+
+
+def build_site(args: argparse.Namespace) -> None:
+    site.build(args.dir, args.out)
+
+
 def draw(args: argparse.Namespace) -> None:
     charts.write(args.results, args.out)
 
@@ -279,6 +301,14 @@ def build_parser() -> argparse.ArgumentParser:
     sub = command("regrade", regrade, "grade the passing recipes again")
     sub.add_argument("--concurrency", type=int, default=audit.DEFAULT_CONCURRENCY)
     sub.add_argument("--template", default=sandbox.TEMPLATE)
+
+    sub = command("grade", strict_grades, "grade the passing episodes more strictly, offline")
+    sub.add_argument(
+        "--collect", action="store_true", help="fetch the evidence again (needs the network)"
+    )
+
+    sub = command("site", build_site, "write the static results site")
+    sub.add_argument("--out", type=Path, default=Path("docs"))
 
     sub = command("repair", repair, "let models repair the tasks, with and without search")
     sub.add_argument(

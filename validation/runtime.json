@@ -1,0 +1,8 @@
+{
+  "plan_schema_version": "1",
+  "reset": {"episode_id": "repairgym-smoke", "seed": 0},
+  "actions": [
+    {"tool": "shell", "command": "ls /tmp/task"},
+    {"tool": "submit", "recipe": {}}
+  ]
+}

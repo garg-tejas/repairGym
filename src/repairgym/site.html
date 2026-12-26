@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>RepairGym results</title>
+<style>
+:root { color-scheme: light dark; --line: #8884; --muted: #777; }
+body { font: 15px/1.5 system-ui, sans-serif; max-width: 62rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.2rem; margin-top: 2rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid var(--line); padding: .35rem .5rem; text-align: left; vertical-align: top; }
+.scroll { overflow-x: auto; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #8881; padding: .6rem; max-height: 22rem; overflow: auto; font-size: 12px; }
+a { overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+details { border: 1px solid var(--line); border-radius: 6px; padding: .4rem .7rem; margin: .5rem 0; }
+summary { cursor: pointer; }
+select, input { font: inherit; padding: .2rem; max-width: 100%; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript>This page needs JavaScript.</noscript>
+<script src="data.js"></script>
+<script>
+"use strict";
+const data = window.REPAIRGYM;
+const app = document.getElementById("app");
+// Every string from the traces goes in as text, never as markup.
+function el(tag, attributes, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes || {})) node.setAttribute(name, value);
+  node.append(...children.flat().filter((child) => child !== null && child !== undefined));
+  return node;
+}
+const labels = {
+  check: "passes the check", identity: "+ package identity",
+  constraints: "+ declared limits hold", imports: "+ own package imports",
+};
+const slug = (url) => url.replace("https://github.com/", "");
+const model = (name) => name.split("/").pop().split(":")[0];
+const rank = (level) => data.levels.indexOf(level);
+const best = (task) => Math.max(-1, ...task.attempts.map((a) => rank(a.level)));
+const safeLink = (url, text) =>
+  url.startsWith("https://") ? el("a", { href: url }, text) : el("span", {}, text);
+function table(header, rows) {
+  return el("div", { class: "scroll" }, el("table", {},
+    el("thead", {}, el("tr", {}, header.map((h) => el("th", {}, h)))),
+    el("tbody", {}, rows.map((row) => el("tr", {}, row.map((cell) => el("td", {}, cell)))))));
+}
+
+function overview() {
+  const total = data.tasks.length;
+  const score = (arm) => data.levels.map((_, level) => data.tasks.filter((task) =>
+    task.attempts.some((a) => a.model === arm[0] && a.search === arm[1] && rank(a.level) >= level)
+  ).length + "/" + total);
+  const list = el("div", {});
+  const filter = el("select", { "aria-label": "Filter tasks" },
+    el("option", { value: "all" }, "all tasks"),
+    el("option", { value: "-1" }, "never passed the check"),
+    data.levels.map((level, i) => el("option", { value: String(i) }, "best attempt: " + labels[level])));
+  const search = el("input", { type: "search", placeholder: "repository", "aria-label": "Search repositories" });
+  const draw = () => {
+    const shown = data.tasks.filter((task) =>
+      (filter.value === "all" || best(task) === Number(filter.value)) &&
+      slug(task.repo_url).toLowerCase().includes(search.value.toLowerCase()));
+    list.replaceChildren(table(["Task", "Failure", "Arms passing", "Best grade"], shown.map((task) => [
+      el("a", { href: "#" + slug(task.repo_url) }, slug(task.repo_url)),
+      task.outcome + " (" + task.reason + ")",
+      task.attempts.filter((a) => a.level).length + "/" + task.attempts.length,
+      best(task) < 0 ? el("span", { class: "muted" }, "none") : labels[data.levels[best(task)]],
+    ])));
+  };
+  filter.addEventListener("change", draw);
+  search.addEventListener("input", draw);
+  draw();
+  return [
+    el("h1", {}, "RepairGym: repairing installs of research code"),
+    el("p", {}, "LLM agents propose an install recipe for a repository that fails to install or import. " +
+      "The check runs in a fresh sandbox. Passing it does not show that any experiment runs. "),
+    el("p", {}, safeLink("https://github.com/garg-tejas/repairGym", "Code, method and full traces")),
+    el("h2", {}, "Tasks repaired, by grade"),
+    el("p", { class: "muted" }, "Each column includes the ones to its left. The first is the published reward. " +
+      "Declared limits holding means no version the authors declared was moved."),
+    table(["Model", "Search", ...data.levels.map((l) => labels[l])],
+      data.arms.map((arm) => [model(arm[0]), arm[1] ? "yes" : "no", ...score(arm)])),
+    el("h2", {}, "Tasks"),
+    el("p", {}, filter, " ", search),
+    list,
+  ];
+}
+
+function attempt(a) {
+  const grade = a.level ? labels[a.level] : a.outcome ? "failed: " + a.outcome : "nothing submitted";
+  return el("details", {},
+    el("summary", {}, model(a.model) + ", " + (a.search ? "with" : "without") + " search: " + grade),
+    a.why ? el("p", {}, "Stops here: " + a.why) : null,
+    a.recipe ? [el("h4", {}, "Submitted recipe"), el("pre", {}, JSON.stringify(a.recipe, null, 2))] : null,
+    Object.keys(a.versions).length ? [el("h4", {}, "Declared dependencies as installed"),
+      el("pre", {}, Object.entries(a.versions).map(([n, v]) => n + "==" + v).join("\n"))] : null,
+    a.log ? [el("h4", {}, "Grader log (end)"), el("pre", {}, a.log)] : null,
+    el("h4", {}, "Tool calls"),
+    el("p", { class: "muted" }, "Output is not shown; long calls are cut. The full trace is in the repository."),
+    el("ol", {}, a.steps.map((s) => el("li", {}, el("strong", {}, s.tool),
+      s.result ? ", " + s.result : "", el("pre", {}, s.arguments)))));
+}
+
+function taskPage(task) {
+  return [
+    el("p", {}, el("a", { href: "#" }, "All tasks")),
+    el("h1", {}, slug(task.repo_url)),
+    el("p", {}, safeLink(task.repo_url + "/tree/" + task.commit, "Repository at " + task.commit.slice(0, 7)), ", ",
+      safeLink("https://arxiv.org/abs/" + task.arxiv_id, "arXiv:" + task.arxiv_id)),
+    el("p", {}, "Fails with " + task.outcome + " (" + task.reason + "). Install files: " + task.files.join(", ")),
+    el("details", {}, el("summary", {}, "Failing log (end)"), el("pre", {}, task.log)),
+    el("h2", {}, "Attempts"),
+    task.attempts.map(attempt),
+  ];
+}
+
+function route() {
+  const name = decodeURIComponent(location.hash.slice(1));
+  const task = data.tasks.find((t) => slug(t.repo_url) === name);
+  app.replaceChildren(...(task ? taskPage(task) : overview()).flat());
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
