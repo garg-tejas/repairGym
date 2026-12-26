@@ -3,7 +3,7 @@
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from repairgym import records, report
+from repairgym import grading, records, repeats, report
 
 # A static image on its own white surface, so it reads the same in light and dark themes.
 SURFACE, INK, MUTED, GRID = "#ffffff", "#191919", "#666666", "#e4e4e4"
@@ -24,10 +24,15 @@ def text(x: float, y: float, content: str, color: str = INK, size: int = 12, **e
 def bar_chart(
     title: str,
     note: str,
-    groups: list[tuple[str, list[tuple[int, int]]]],
+    groups: list[tuple[str, list[tuple]]],
     series: list[str] | None = None,
+    footnote: str = "Lines are 95% Wilson intervals.",
 ) -> str:
-    """Horizontal bars of (successes, total) on a 0 to 100% axis, with 95% Wilson intervals."""
+    """Horizontal bars on a 0 to 100% axis.
+
+    A value is (successes, total), drawn with its 95% Wilson interval, or a list of counts from
+    repeated runs followed by the total, drawn as their mean with a line from lowest to highest.
+    """
     span = WIDTH - LABELS - VALUES
     top = 76 if series else 56
     size = len(groups[0][1])
@@ -59,10 +64,17 @@ def bar_chart(
     for label, values in groups:
         parts.append(text(LABELS - 10, y + size * (BAR + GAP) / 2 + 3, label, text_anchor="end"))
         for color, (successes, total) in zip(SERIES, values, strict=False):
-            share = successes / total if total else 0
-            low, high = report.wilson(successes, total)
+            if isinstance(successes, list):
+                share = repeats.mean(successes) / total
+                low, high = min(successes) / total, max(successes) / total
+                tip = f"{label}: {repeats.spread(successes)} of {total}"
+                value = f"{repeats.mean(successes):.1f}/{total}"
+            else:
+                share = successes / total if total else 0
+                low, high = report.wilson(successes, total)
+                tip = f"{label}: {report.proportion(successes, total)}"
+                value = f"{successes}/{total}"
             middle = y + BAR / 2
-            tip = f"{label}: {report.proportion(successes, total)}"
             parts.append(
                 f'<rect x="{LABELS}" y="{y:g}" width="{share * span:.1f}" height="{BAR}" '
                 f'fill="{color}"><title>{escape(tip)}</title></rect>'
@@ -71,10 +83,10 @@ def bar_chart(
                 f'<path d="M{x(low):.1f} {middle - 4:g}v8M{x(low):.1f} {middle:g}H{x(high):.1f}'
                 f'M{x(high):.1f} {middle - 4:g}v8" stroke="{INK}" stroke-width="1" fill="none"/>'
             )
-            parts.append(text(WIDTH - VALUES + 10, middle + 4, f"{successes}/{total}"))
+            parts.append(text(WIDTH - VALUES + 10, middle + 4, value))
             y += BAR + GAP
         y += GROUP
-    parts.append(text(LABELS, height - 8, "Lines are 95% Wilson intervals.", MUTED, 11))
+    parts.append(text(LABELS, height - 8, footnote, MUTED, 11))
     return "\n".join([*parts, "</svg>"]) + "\n"
 
 
@@ -115,7 +127,30 @@ def repair_chart(results: Path) -> str:
     )
 
 
+def repeats_chart(results: Path) -> str:
+    base, run_dir = results / "repair", results / "repeats"
+    rows = repeats.summary(records.read(base / "tasks.jsonl"), *repeats.graded(base, run_dir))
+    levels = (grading.LEVELS.index("check"), grading.LEVELS.index("constraints"))
+    groups = [
+        (
+            row["model"].split("/")[-1].split(":")[0],
+            [(row["counts"][i], row["tasks"]) for i in levels],
+        )
+        for row in rows
+        if row["runs"]
+    ]
+    return bar_chart(
+        "Repeated runs without search: mean of complete runs",
+        "Same 50 tasks, 15 steps. Passing the check does not mean experiments run.",
+        groups,
+        ["passes the check", "+ declared limits hold"],
+        "Lines go from the lowest to the highest run. They are not confidence intervals.",
+    )
+
+
 def write(results: Path, out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / "install.svg").write_text(install_chart(results))
     (out / "repair.svg").write_text(repair_chart(results))
+    if (results / "repeats" / "evidence.json").exists():
+        (out / "repeats.svg").write_text(repeats_chart(results))

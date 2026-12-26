@@ -179,7 +179,8 @@ def assess(episode: dict, evidence: dict) -> dict:
         level, why = "constraints", "no package of its own to import"
     else:
         level = "imports"
-    return {
+    repeat = {"run": episode["run"]} if "run" in episode else {}
+    return repeat | {
         "repo_url": episode["repo_url"],
         "model": episode["model"],
         "search": episode["search"],
@@ -315,7 +316,14 @@ def collect(run_dir: Path) -> None:
     path = run_dir / "evidence.json"
     old = json.loads(path.read_text()) if path.exists() else {"packages": {}}
     tasks = records.read(run_dir / "tasks.jsonl")
-    episodes = passing(records.read(run_dir / "episodes.jsonl"))
+    episodes = records.read(run_dir / "episodes.jsonl")
+    evidence = gather(tasks, episodes, old)
+    path.write_text(json.dumps(evidence, indent=1, sort_keys=True) + "\n")
+
+
+def gather(tasks: list[dict], episodes: list[dict], old: dict) -> dict:
+    """Evidence for the passing episodes, keeping the package verdicts already in old."""
+    episodes = passing(episodes)
     declared, unreleased, names = {}, set(), set()
     with httpx.Client(timeout=60, follow_redirects=True) as client:
         for task in tasks:
@@ -343,9 +351,8 @@ def collect(run_dir: Path) -> None:
             name: old["packages"].get(name, {"verdict": None}) | project(name, client)
             for name in sorted(names)
         }
-    evidence = {
+    return {
         "constraints": declared,
         "unreleased": sorted(unreleased),
         "packages": packages,
     }
-    path.write_text(json.dumps(evidence, indent=1, sort_keys=True) + "\n")

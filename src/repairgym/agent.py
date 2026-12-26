@@ -18,6 +18,15 @@ from repairgym.web import request
 
 ENDPOINT = "https://router.huggingface.co/v1/chat/completions"
 MAX_REPLY_TOKENS = 4000
+OPENAI_ENDPOINT = "https://api.openai.com/v1/responses"
+ANTHROPIC_ENDPOINT = "https://api.anthropic.com/v1/messages"
+ANTHROPIC_VERSION = "2023-06-01"
+# USD per million tokens: uncached input, cached input, cache writes, output. From the providers'
+# pricing pages on 26 December 2026.
+OPENAI_PRICES = {"gpt-6-luna": (0.10, 0.01, 0.125, 0.50)}
+# Haiku 5.5 costs five times as much for a prompt over 100,000 tokens.
+ANTHROPIC_PRICES = {"claude-haiku-5-5": (0.10, 0.01, 0.125, 0.50)}
+LONG_PROMPT_TOKENS, LONG_PROMPT_FACTOR = 100_000, 5
 # What a transcript keeps of each message; full tool output is rarely needed afterwards.
 KEPT_CHARS = 1200
 # List prices, used to stop a run before it exceeds its budget.
@@ -49,6 +58,10 @@ TRY = _tool("try_recipe", "Run the check on a recipe in your sandbox.", "recipe"
 SUBMIT = _tool("submit", "Submit your final install recipe for grading.", "recipe", "object")
 
 
+class OutOfCredit(RuntimeError):
+    """The model account cannot pay for more requests, so trying further episodes is pointless."""
+
+
 class HuggingFaceModel:
     """Hugging Face Inference Providers through the OpenAI-compatible router.
 
@@ -73,6 +86,8 @@ class HuggingFaceModel:
                 "max_tokens": MAX_REPLY_TOKENS,
             },
         )
+        if response.status_code == 402:
+            raise OutOfCredit(response.text[:300])
         if response.is_error:
             raise RuntimeError(
                 f"model request failed: {response.status_code} {response.text[:300]}"
@@ -81,23 +96,199 @@ class HuggingFaceModel:
         return body["choices"][0]["message"] | {"usage": body.get("usage") or {}}
 
 
+class OpenAIModel:
+    """OpenAI's Responses API, with the model's default reasoning effort.
+
+    Chat Completions takes tools from this family only with reasoning switched off. Reasoning
+    items are sent back encrypted, so nothing is stored on OpenAI's side between steps.
+    """
+
+    def __init__(self, name: str, client: httpx.Client | None = None, key: str | None = None):
+        self.name = name
+        self.prices = OPENAI_PRICES[name]
+        self.key = key or os.environ["OPENAI_API_KEY"]
+        self.client = client or httpx.Client(timeout=300)
+
+    def __call__(self, messages: list[dict], tools: list[dict]) -> dict:
+        items = []
+        for message in messages:
+            if "output_items" in message:
+                items += message["output_items"]
+            elif message["role"] == "tool":
+                output = {"call_id": message["tool_call_id"], "output": message["content"]}
+                items.append({"type": "function_call_output"} | output)
+            else:
+                items.append({"role": message["role"], "content": message["content"]})
+        response = request(
+            self.client,
+            "POST",
+            OPENAI_ENDPOINT,
+            headers={"Authorization": f"Bearer {self.key}"},
+            json={
+                "model": self.name,
+                "input": items,
+                "tools": [
+                    {"type": "function", "strict": False} | tool["function"] for tool in tools
+                ],
+                "max_output_tokens": MAX_REPLY_TOKENS,
+                "store": False,
+                "include": ["reasoning.encrypted_content"],
+            },
+        )
+        if response.status_code == 402 or "insufficient_quota" in response.text[:1000]:
+            raise OutOfCredit(response.text[:300])
+        if response.is_error:
+            raise RuntimeError(
+                f"model request failed: {response.status_code} {response.text[:300]}"
+            )
+        body = response.json()
+        output, text, calls = body["output"], "", []
+        for item in output:
+            if item["type"] == "message":
+                text += "".join(part.get("text", "") for part in item["content"])
+            elif item["type"] == "function_call":
+                function = {"name": item["name"], "arguments": item["arguments"]}
+                calls.append({"id": item["call_id"], "function": function})
+        # A reply cut off by the token limit can hold reasoning with nothing after it, which
+        # the API refuses to take back.
+        if output and output[-1]["type"] == "reasoning":
+            output = [item for item in output if item["type"] != "reasoning"]
+        usage = body.get("usage") or {}
+        details = usage.get("input_tokens_details") or {}
+        cached = details.get("cached_tokens") or 0
+        written = details.get("cache_write_tokens") or 0
+        uncached = (usage.get("input_tokens") or 0) - cached - written
+        tokens = (uncached, cached, written, usage.get("output_tokens") or 0)
+        spent = {
+            "cost": token_cost(tokens, self.prices),
+            "prompt_tokens": usage.get("input_tokens"),
+            "completion_tokens": usage.get("output_tokens"),
+        }
+        return {"content": text, "tool_calls": calls, "output_items": output, "usage": spent}
+
+
 def replayable(reply: dict) -> dict:
     """The parts of a reply that go back to the model. Unparseable arguments would be refused."""
     message = {"role": "assistant", "content": reply.get("content") or ""}
+    if reply.get("output_items"):
+        message["output_items"] = [_sendable(item) for item in reply["output_items"]]
     if reply.get("reasoning_details"):
         message["reasoning_details"] = reply["reasoning_details"]
     calls = []
     for call in reply.get("tool_calls") or []:
-        arguments = call["function"]["arguments"]
-        try:
-            json.loads(arguments)
-        except (TypeError, json.JSONDecodeError):
-            arguments = "{}"
+        arguments = _parseable(call["function"]["arguments"])
         function = {"name": call["function"]["name"], "arguments": arguments}
         calls.append({"id": call["id"], "type": "function", "function": function})
     if calls:
         message["tool_calls"] = calls
     return message
+
+
+def token_cost(tokens: tuple, prices: tuple) -> float:
+    return sum(n * price for n, price in zip(tokens, prices, strict=True)) / 1e6
+
+
+class AnthropicModel:
+    """Anthropic's Messages API, with the model's default thinking and effort.
+
+    The reply's content blocks are sent back unchanged, as thinking with tools requires. Prompt
+    caching is switched on, which changes the price of a request and not the answer.
+    """
+
+    def __init__(self, name: str, client: httpx.Client | None = None, key: str | None = None):
+        self.name = name
+        self.prices = ANTHROPIC_PRICES[name]
+        self.key = key or os.environ["ANTHROPIC_API_KEY"]
+        self.client = client or httpx.Client(timeout=600)
+
+    def __call__(self, messages: list[dict], tools: list[dict]) -> dict:
+        turns = []
+        for message in messages:
+            if message["role"] == "tool":
+                result = {
+                    "type": "tool_result",
+                    "tool_use_id": message["tool_call_id"],
+                    "content": message["content"],
+                }
+                # All the results of one reply go in a single user turn.
+                if turns[-1]["role"] == "user" and isinstance(turns[-1]["content"], list):
+                    turns[-1]["content"].append(result)
+                else:
+                    turns.append({"role": "user", "content": [result]})
+            elif message["role"] == "user":
+                turns.append({"role": "user", "content": message["content"]})
+            elif message.get("output_items"):
+                turns.append({"role": "assistant", "content": message["output_items"]})
+        response = request(
+            self.client,
+            "POST",
+            ANTHROPIC_ENDPOINT,
+            headers={"x-api-key": self.key, "anthropic-version": ANTHROPIC_VERSION},
+            json={
+                "model": self.name,
+                "messages": turns,
+                "tools": [
+                    {
+                        "name": tool["function"]["name"],
+                        "description": tool["function"]["description"],
+                        "input_schema": tool["function"]["parameters"],
+                    }
+                    for tool in tools
+                ],
+                "max_tokens": MAX_REPLY_TOKENS,
+                "cache_control": {"type": "ephemeral"},
+            },
+        )
+        if response.status_code == 402 or "credit balance is too low" in response.text[:1000]:
+            raise OutOfCredit(response.text[:300])
+        if response.is_error:
+            raise RuntimeError(
+                f"model request failed: {response.status_code} {response.text[:300]}"
+            )
+        body = response.json()
+        content, text, calls = body["content"], "", []
+        for block in content:
+            if block["type"] == "text":
+                text += block["text"]
+            elif block["type"] == "tool_use":
+                function = {"name": block["name"], "arguments": json.dumps(block["input"])}
+                calls.append({"id": block["id"], "function": function})
+        # A reply cut off before any text or tool call is not sent back.
+        if all("thinking" in block["type"] for block in content):
+            content = []
+        usage = body.get("usage") or {}
+        tokens = tuple(
+            usage.get(key) or 0
+            for key in (
+                "input_tokens",
+                "cache_read_input_tokens",
+                "cache_creation_input_tokens",
+                "output_tokens",
+            )
+        )
+        prompt = sum(tokens[:3])
+        factor = LONG_PROMPT_FACTOR if prompt > LONG_PROMPT_TOKENS else 1
+        spent = {
+            "cost": token_cost(tokens, self.prices) * factor,
+            "prompt_tokens": prompt,
+            "completion_tokens": tokens[3],
+        }
+        return {"content": text, "tool_calls": calls, "output_items": content, "usage": spent}
+
+
+def _parseable(arguments: str) -> str:
+    try:
+        json.loads(arguments)
+    except (TypeError, json.JSONDecodeError):
+        return "{}"
+    return arguments
+
+
+def _sendable(item: dict) -> dict:
+    """An item of a reply as it goes back to the API that sent it."""
+    if item["type"] != "function_call":
+        return item
+    return item | {"arguments": _parseable(item["arguments"])}
 
 
 # Repositories under repair carry their authors' addresses; records that get published should not.
@@ -213,16 +404,17 @@ def run_repairs(
     budget: Budget,
     concurrency: int = 1,
     log: Callable[[str], None] = print,
+    run: int | None = None,
 ) -> None:
     """Run every (model, name, with search) arm on every task, skipping finished episodes.
 
     Tasks are taken one after another across all arms, so a run that stops at a budget still
-    compares the arms on the same tasks.
+    compares the arms on the same tasks. A run number tells repeats of the same arm apart.
     """
     done = {
         (e["repo_url"], e["model"], e["search"])
         for e in records.read(episodes_path)
-        if e["error"] is None
+        if e["error"] is None and e.get("run") == run
     }
     queue = [
         (task, *arm)
@@ -231,18 +423,24 @@ def run_repairs(
         if (task["repo_url"], arm[1], arm[2]) not in done
     ]
 
+    no_credit = []
+
     def one(item: tuple) -> None:
         task, model, name, search = item
-        stop = budget.exhausted(records.read(episodes_path))
+        stop = no_credit[0] if no_credit else budget.exhausted(records.read(episodes_path))
         if stop:
             log(f"skipped {task['repo_url']}: {stop}")
             return
         record = {"repo_url": task["repo_url"], "model": name, "search": search}
+        if run is not None:
+            record["run"] = run
         usage, started = Counter(), time.monotonic()
         try:
             record |= run_episode(make_env(search), model, task, usage) | {"error": None}
         except Exception as error:
             record |= {"reward": 0.0, "error": f"{type(error).__name__}: {error}"}
+            if isinstance(error, OutOfCredit):
+                no_credit.append("the model account is out of credit")
         record |= {"usage": dict(usage), "seconds": round(time.monotonic() - started, 1)}
         records.append(episodes_path, record)
         log(

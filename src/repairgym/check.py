@@ -102,8 +102,10 @@ def validate_recipe(recipe: dict) -> dict:
     unknown = set(recipe) - {*RECIPE_LISTS, "python", "no_build_isolation"}
     if unknown:
         raise ValueError(f"unknown recipe fields: {sorted(unknown)}")
-    if "python" in recipe and not PYTHON_VERSION.match(str(recipe["python"])):
-        raise ValueError("python must look like 3.10")
+    python = recipe.get("python", "3.10")
+    # A number would not reach the installer intact: 3.10 reads as 3.1.
+    if not isinstance(python, str) or not PYTHON_VERSION.match(python):
+        raise ValueError('python must be a string that looks like "3.10"')
     if not isinstance(recipe.get("no_build_isolation", False), bool):
         raise ValueError("no_build_isolation must be true or false")
     for field in RECIPE_LISTS:

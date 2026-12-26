@@ -180,3 +180,77 @@ def test_the_model_client_sends_an_openai_style_request():
     client = httpx.Client(transport=httpx.MockTransport(handler))
     model = agent.HuggingFaceModel("org/model", client, token="token")
     assert model([], [agent.SHELL]) == {"content": "hi", "usage": {}}
+
+
+def test_runs_are_kept_apart_and_stop_without_credit(tmp_path, task):
+    path = tmp_path / "episodes.jsonl"
+
+    def go(model, number, tasks):
+        agent.run_repairs(
+            tasks,
+            [(model, "m", False)],
+            path,
+            lambda search: RepairEnv(Sandboxes(GRADE)),
+            agent.Budget(1, 1, 1),
+            log=lambda line: None,
+            run=number,
+        )
+        return records.read(path)
+
+    def broke(messages, tools):
+        raise agent.OutOfCredit("pay")
+
+    submit = ("submit", {"recipe": {}})
+    go(scripted(submit), 1, [task])
+    assert [e["run"] for e in go(scripted(submit), 2, [task])] == [1, 2]
+    tasks = [task | {"repo_url": str(n)} for n in range(3)]
+    assert len(go(broke, 3, tasks)) == 3
+
+
+def test_the_anthropic_client_speaks_the_messages_api(task):
+    replies = [
+        [
+            {"type": "thinking", "thinking": "", "signature": "s"},
+            {"type": "tool_use", "id": "a", "name": "shell", "input": {"command": "ls"}},
+            {"type": "tool_use", "id": "b", "name": "shell", "input": {"command": "pwd"}},
+        ],
+        [{"type": "tool_use", "id": "c", "name": "submit", "input": {"recipe": {}}}],
+    ]
+    seen = []
+
+    def handler(request):
+        assert request.headers["x-api-key"] == "key"
+        seen.append(json.loads(request.content))
+        usage = {"input_tokens": 1_000_000, "output_tokens": 1_000_000}
+        return httpx.Response(200, json={"content": replies[len(seen) - 1], "usage": usage})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    model = agent.AnthropicModel("claude-haiku-5-5", client, key="key")
+    usage = Counter()
+    episode = agent.run_episode(RepairEnv(Sandboxes(GRADE)), model, task, usage)
+    assert episode["reward"] == 1.0 and episode["recipe"] == {}
+    assert seen[0]["tools"][0]["input_schema"]["required"] == ["command"]
+    _, assistant, results = seen[1]["messages"]
+    assert assistant["content"] == replies[0]
+    assert [r["tool_use_id"] for r in results["content"]] == ["a", "b"]
+    # Both requests are over the long prompt threshold.
+    assert usage["usd_model"] == pytest.approx(2 * 5 * (0.10 + 0.50))
+
+
+def test_the_openai_client_returns_reasoning_with_the_next_request(task):
+    call = {"type": "function_call", "call_id": "a", "name": "shell", "arguments": "{oops"}
+    reasoning = {"type": "reasoning", "encrypted_content": "x"}
+    submit = call | {"call_id": "b", "name": "submit", "arguments": '{"recipe": {}}'}
+    replies = [[reasoning, call], [submit]]
+    seen = []
+
+    def handler(request):
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json={"output": replies[len(seen) - 1], "usage": {}})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    model = agent.OpenAIModel("gpt-6-luna", client, key="key")
+    episode = agent.run_episode(RepairEnv(Sandboxes(GRADE)), model, task, Counter())
+    assert episode["reward"] == 1.0
+    assert seen[1]["input"][1:3] == [reasoning, call | {"arguments": "{}"}]
+    assert seen[1]["input"][3]["type"] == "function_call_output"

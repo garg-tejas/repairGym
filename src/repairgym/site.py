@@ -9,7 +9,7 @@ import json
 import re
 from pathlib import Path
 
-from repairgym import records, report
+from repairgym import records, repeats, report
 from repairgym.agent import redacted
 from repairgym.grading import LEVELS
 
@@ -40,7 +40,24 @@ def steps(transcript: list[dict]) -> list[dict]:
     ]
 
 
-def payload(run_dir: Path) -> dict:
+def attempt(episode: dict, strict: dict) -> dict:
+    grade = episode.get("grade")
+    repeat = {"run": episode["run"]} if "run" in episode else {}
+    return repeat | {
+        "model": episode["model"],
+        "search": episode["search"],
+        "level": strict.get("level"),
+        "why": strict.get("why"),
+        "outcome": grade["outcome"] if grade else None,
+        "reason": grade["reason"] if grade else None,
+        "versions": grade["versions"] if grade else {},
+        "log": public(grade["log"][-2000:]) if grade else "",
+        "recipe": episode.get("recipe"),
+        "steps": steps(episode.get("transcript", [])),
+    }
+
+
+def payload(run_dir: Path, repeat_dir: Path | None = None) -> dict:
     tasks = records.read(run_dir / "tasks.jsonl")
     episodes = records.read(run_dir / "episodes.jsonl")
     grades = {
@@ -49,24 +66,31 @@ def payload(run_dir: Path) -> dict:
     finished, arms, common = report.finished_episodes(tasks, episodes)
     attempts = {}
     for key, episode in sorted(finished.items()):
-        grade, strict = episode.get("grade"), grades.get(key, {})
-        attempts.setdefault(key[0], []).append(
-            {
-                "model": key[1],
-                "search": key[2],
-                "level": strict.get("level"),
-                "why": strict.get("why"),
-                "outcome": grade["outcome"] if grade else None,
-                "reason": grade["reason"] if grade else None,
-                "versions": grade["versions"] if grade else {},
-                "log": public(grade["log"][-2000:]) if grade else "",
-                "recipe": episode.get("recipe"),
-                "steps": steps(episode.get("transcript", [])),
-            }
-        )
+        attempts.setdefault(key[0], []).append(attempt(episode, grades.get(key, {})))
+    repeated = []
+    if repeat_dir and (repeat_dir / "evidence.json").exists():
+        again, strict = repeats.graded(run_dir, repeat_dir)
+        repeated = repeats.summary(tasks, again, strict)
+        later = {(g["repo_url"], g["model"], g["run"]): g for g in strict}
+        for episode in sorted(again, key=lambda e: (e["repo_url"], e["model"], e["run"])):
+            # The first run of an already measured model is listed among the arms above.
+            if (episode["repo_url"], episode["model"], episode["search"]) in finished and (
+                episode["run"] == 1 and (episode["model"], False) in arms
+            ):
+                continue
+            key = (episode["repo_url"], episode["model"], episode["run"])
+            attempts.setdefault(key[0], []).append(attempt(episode, later.get(key, {})))
     return {
         "levels": LEVELS,
         "arms": arms,
+        "repeats": [
+            {
+                "model": row["model"],
+                "runs": len(row["runs"]),
+                "scores": [repeats.spread(counts) for counts in row["counts"]],
+            }
+            for row in repeated
+        ],
         "tasks": [
             {
                 "repo_url": task["repo_url"],
@@ -84,9 +108,9 @@ def payload(run_dir: Path) -> dict:
     }
 
 
-def build(run_dir: Path, out: Path) -> None:
+def build(run_dir: Path, out: Path, repeat_dir: Path | None = None) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    data = json.dumps(payload(run_dir), sort_keys=True, separators=(",", ":"))
+    data = json.dumps(payload(run_dir, repeat_dir), sort_keys=True, separators=(",", ":"))
     (out / "data.js").write_text(f"window.REPAIRGYM = {data};\n")
     (out / "index.html").write_text(TEMPLATE.read_text())
     (out / ".nojekyll").write_text("")

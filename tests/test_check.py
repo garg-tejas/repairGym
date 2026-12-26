@@ -61,6 +61,7 @@ def test_declared_dependencies_follow_includes_and_skip_marked_lines(tmp_path):
         {"run": "rm -rf tests"},
         {"extra": "numpy"},
         {"no_build_isolation": "yes"},
+        {"python": 3.1},
     ],
 )
 def test_recipes_cannot_bring_code_paths_or_removals(recipe):

@@ -16,6 +16,7 @@ from repairgym import (
     grading,
     papers,
     records,
+    repeats,
     report,
     repos,
     sandbox,
@@ -25,7 +26,10 @@ from repairgym import (
 from repairgym.env import MAX_SEARCHES, MAX_STEPS, SUCCESS, RepairEnv
 from repairgym.exa import Exa
 
-KEYS_HINT = "Keys are read from E2B_API_KEY, EXA_API_KEY and, for repair, HF_TOKEN."
+KEYS_HINT = (
+    "Keys are read from E2B_API_KEY and EXA_API_KEY; repair also reads HF_TOKEN, OPENAI_API_KEY or "
+    "ANTHROPIC_API_KEY, according to the models."
+)
 
 
 def new_file(path: Path) -> Path:
@@ -217,15 +221,23 @@ def strict_grades(args: argparse.Namespace) -> None:
 
 
 def build_site(args: argparse.Namespace) -> None:
-    site.build(args.dir, args.out)
+    site.build(args.dir, args.out, args.repeats)
 
 
 def draw(args: argparse.Namespace) -> None:
     charts.write(args.results, args.out)
 
 
+def chat_model(name: str) -> agent.Model:
+    """The suffix says which API serves the model; anything else goes to Hugging Face."""
+    direct = {"openai": agent.OpenAIModel, "anthropic": agent.AnthropicModel}
+    model, _, api = name.rpartition(":")
+    return direct[api](model) if api in direct else agent.HuggingFaceModel(name)
+
+
 def repair(args: argparse.Namespace) -> None:
-    exa = Exa()
+    searches = [False] if args.no_search else [True, False]
+    exa = Exa() if True in searches else None
 
     def make_env(search: bool) -> RepairEnv:
         return RepairEnv(
@@ -235,17 +247,26 @@ def repair(args: argparse.Namespace) -> None:
             args.max_searches,
         )
 
-    models = {name: agent.HuggingFaceModel(name) for name in args.models}
-    todo = records.read(args.dir / "tasks.jsonl")
+    models = {name: chat_model(name) for name in args.models}
+    todo = records.read(args.tasks or args.dir / "tasks.jsonl")
     agent.run_repairs(
         todo[: args.limit],
-        [(models[name], name, search) for name in args.models for search in (True, False)],
+        [(models[name], name, search) for name in args.models for search in searches],
         args.dir / "episodes.jsonl",
         make_env,
         agent.Budget(args.max_model_usd, args.max_search_usd, args.max_sandbox_usd),
         concurrency=args.concurrency,
+        run=args.run,
     )
-    write_repair_report(args.dir)
+    # A directory of repeated runs has several episodes per task, so it has its own report.
+    if args.run is None:
+        write_repair_report(args.dir)
+
+
+def summarise_repeats(args: argparse.Namespace) -> None:
+    if args.collect:
+        repeats.collect(args.base, args.dir)
+    print(repeats.write_report(args.base, args.dir))
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -307,19 +328,32 @@ def build_parser() -> argparse.ArgumentParser:
         "--collect", action="store_true", help="fetch the evidence again (needs the network)"
     )
 
+    sub = command("repeats", summarise_repeats, "mean and range over repeated runs, offline")
+    sub.add_argument("--base", type=Path, default=Path("results/repair"), help="the first run")
+    sub.add_argument(
+        "--collect", action="store_true", help="fetch the evidence again (needs the network)"
+    )
+
     sub = command("site", build_site, "write the static results site")
     sub.add_argument("--out", type=Path, default=Path("docs"))
+    sub.add_argument("--repeats", type=Path, default=Path("results/repeats"))
 
     sub = command("repair", repair, "let models repair the tasks, with and without search")
     sub.add_argument(
-        "--models", nargs="+", required=True, help="Hugging Face model ids, optionally :provider"
+        "--models",
+        nargs="+",
+        required=True,
+        help="Hugging Face ids, optionally :provider; or a model id with :openai or :anthropic",
     )
     sub.add_argument("--limit", type=int, help="only the first tasks")
+    sub.add_argument("--no-search", action="store_true", help="skip the arm with search")
+    sub.add_argument("--run", type=int, help="number of this repeat, for `repeats`")
+    sub.add_argument("--tasks", type=Path, help="tasks file, if not in the run directory")
     sub.add_argument("--max-steps", type=int, default=MAX_STEPS)
     sub.add_argument("--max-searches", type=int, default=MAX_SEARCHES)
     sub.add_argument("--concurrency", type=int, default=audit.DEFAULT_CONCURRENCY)
     sub.add_argument("--max-model-usd", type=float, required=True)
-    sub.add_argument("--max-search-usd", type=float, required=True)
+    sub.add_argument("--max-search-usd", type=float, default=3)
     sub.add_argument("--max-sandbox-usd", type=float, required=True)
     sub.add_argument("--template", default=sandbox.TEMPLATE)
     return parser

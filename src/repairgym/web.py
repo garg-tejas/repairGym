@@ -6,7 +6,8 @@ from collections.abc import Callable
 
 import httpx
 
-RETRY_STATUS = {429, 500, 502, 503, 504}
+# 529 is Anthropic's "overloaded".
+RETRY_STATUS = {429, 500, 502, 503, 504, 529}
 
 
 class RateLimiter:

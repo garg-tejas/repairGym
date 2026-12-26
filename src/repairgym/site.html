@@ -66,7 +66,7 @@ function overview() {
     const shown = data.tasks.filter((task) =>
       (filter.value === "all" || best(task) === Number(filter.value)) &&
       slug(task.repo_url).toLowerCase().includes(search.value.toLowerCase()));
-    list.replaceChildren(table(["Task", "Failure", "Arms passing", "Best grade"], shown.map((task) => [
+    list.replaceChildren(table(["Task", "Failure", "Attempts passing", "Best grade"], shown.map((task) => [
       el("a", { href: "#" + slug(task.repo_url) }, slug(task.repo_url)),
       task.outcome + " (" + task.reason + ")",
       task.attempts.filter((a) => a.level).length + "/" + task.attempts.length,
@@ -86,16 +86,24 @@ function overview() {
       "Declared limits holding means no version the authors declared was moved."),
     table(["Model", "Search", ...data.levels.map((l) => labels[l])],
       data.arms.map((arm) => [model(arm[0]), arm[1] ? "yes" : "no", ...score(arm)])),
+    data.repeats.length ? [
+      el("h2", {}, "Repeated runs without search"),
+      el("p", { class: "muted" }, "Tasks repaired out of " + total + ": mean over complete runs, with the " +
+        "lowest and highest run. The table above is one run per row. Small gaps are within run-to-run variation."),
+      table(["Model", "Runs", ...data.levels.map((l) => labels[l])],
+        data.repeats.map((row) => [model(row.model), String(row.runs), ...row.scores])),
+    ] : null,
     el("h2", {}, "Tasks"),
     el("p", {}, filter, " ", search),
     list,
-  ];
+  ].flat().filter((node) => node !== null);
 }
 
 function attempt(a) {
   const grade = a.level ? labels[a.level] : a.outcome ? "failed: " + a.outcome : "nothing submitted";
   return el("details", {},
-    el("summary", {}, model(a.model) + ", " + (a.search ? "with" : "without") + " search: " + grade),
+    el("summary", {}, model(a.model) + ", " + (a.search ? "with" : "without") + " search" +
+      (a.run ? ", repeat run " + a.run : "") + ": " + grade),
     a.why ? el("p", {}, "Stops here: " + a.why) : null,
     a.recipe ? [el("h4", {}, "Submitted recipe"), el("pre", {}, JSON.stringify(a.recipe, null, 2))] : null,
     Object.keys(a.versions).length ? [el("h4", {}, "Declared dependencies as installed"),
