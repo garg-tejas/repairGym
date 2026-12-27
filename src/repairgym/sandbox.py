@@ -6,6 +6,7 @@ import threading
 import time
 import uuid
 from collections.abc import Callable
+from concurrent.futures import Future, wait
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Protocol
@@ -61,26 +62,42 @@ class E2BSandbox:
     def run(self, command: str, timeout: int) -> tuple[int, str]:
         from e2b import CommandExitException, TimeoutException
 
-        # The timeout is enforced by E2B, so a dropped connection would otherwise be waited on
-        # until the sandbox expires. Killing it fails the call, and the episode is run again.
-        watchdog = threading.Timer(timeout + STALL_SECONDS, self.kill)
-        watchdog.daemon = True
-        watchdog.start()
         started = time.monotonic()
         try:
-            result = self._sandbox.commands.run(command, timeout=timeout)
+            result = self._answered(command, timeout)
         except CommandExitException as error:
             return error.exit_code, error.stdout + error.stderr
         except TimeoutException:
             # E2B raises this for a lost or slow connection too. Only a command that had its
-            # time ran out of it; anything sooner, or a stream the watchdog had to cut, is a
+            # time ran out of it; anything sooner, or a stream that was given up on, is a
             # fault of the sandbox, not a result.
             if not timeout <= time.monotonic() - started < timeout + STALL_SECONDS:
                 raise
             return 124, f"command exceeded {timeout} seconds"
-        finally:
-            watchdog.cancel()
         return result.exit_code, result.stdout + result.stderr
+
+    def _answered(self, command: str, timeout: int):
+        """commands.run, given up on here if it has not ended some time after its timeout.
+
+        The timeout is enforced by E2B, so a stream that stops carrying anything would otherwise
+        be waited on forever. Killing the sandbox does not reliably end it either.
+        """
+        from e2b import TimeoutException
+
+        answer = Future()
+
+        def call() -> None:
+            try:
+                answer.set_result(self._sandbox.commands.run(command, timeout=timeout))
+            except BaseException as error:
+                answer.set_exception(error)
+
+        # A daemon thread, so that a call that never returns does not keep the process alive.
+        threading.Thread(target=call, daemon=True).start()
+        if not wait([answer], timeout + STALL_SECONDS).done:
+            threading.Thread(target=self.kill, daemon=True).start()
+            raise TimeoutException(f"no answer {STALL_SECONDS} seconds after the command's timeout")
+        return answer.result()
 
     def write(self, path: str, text: str) -> None:
         # The files API cannot overwrite a file in /tmp that a command user owns.

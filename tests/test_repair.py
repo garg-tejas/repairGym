@@ -1,4 +1,5 @@
 import json
+import threading
 from collections import Counter
 
 import httpx
@@ -309,6 +310,24 @@ def test_a_lost_connection_is_not_reported_as_a_time_limit():
         box.run("true", 60)
     # Once the command has had its time, it is a time limit.
     assert box.run("true", 0)[0] == 124
+
+
+def test_a_stream_that_never_ends_is_given_up_on(monkeypatch):
+    from e2b import TimeoutException
+
+    ended, killed = threading.Event(), threading.Event()
+
+    class Commands:
+        def run(self, command, timeout):
+            ended.wait()
+
+    monkeypatch.setattr(sandbox, "STALL_SECONDS", 0.1)
+    box = sandbox.E2BSandbox.__new__(sandbox.E2BSandbox)
+    box._sandbox = type("Client", (), {"commands": Commands(), "kill": lambda self: killed.set()})()
+    with pytest.raises(TimeoutException):
+        box.run("true", 0)
+    assert killed.wait(1)
+    ended.set()
 
 
 def test_a_recipe_in_plain_text_is_found():
