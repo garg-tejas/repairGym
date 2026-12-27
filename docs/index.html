@@ -90,7 +90,7 @@ function overview() {
       el("h2", {}, "Repeated runs without search"),
       el("p", { class: "muted" }, "Tasks repaired out of " + total + ": mean over complete runs, with the " +
         "lowest and highest run. The table above is one run per row. Small gaps are within run-to-run variation." +
-        " Caveats on these runs, including re-runs and replies lost to the output cap, are in the README." +
+        " These runs use a repaired harness, so they are not comparable with the one-run table; see the README." +
         (data.unscored ? " Tasks never scored in a run, counted as not repaired: " + data.unscored + "." : "")),
       table(["Model", "Runs", ...data.levels.map((l) => labels[l])],
         data.repeats.map((row) => [model(row.model), String(row.runs), ...row.scores])),

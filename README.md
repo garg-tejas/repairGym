@@ -202,88 +202,71 @@ them without a network. Nothing was run again for these grades.
 
 ### Repeated runs
 
-The tables above are one run per arm. Six models were then run three times each without search, on
-the same 50 tasks with the same instructions, 15 steps and grading, on 25 to 27 December 2026.
-Each cell is the mean number of tasks repaired out of 50, with the lowest and highest run.
+The tables above are one run per arm. Seven models were then run three times each without search,
+on the same 50 tasks with 15 steps and the same grading, on 27 December 2026, with a repaired
+harness. Each cell is the mean number of tasks repaired out of 50, with the lowest and highest run.
 
 ![Mean and range of repaired tasks over three runs](results/charts/repeats.svg)
 
 | Model (provider, weights) | Check passes | + identity | + declared limits | + imports |
 | --- | --- | --- | --- | --- |
-| GPT-6 Luna (OpenAI) | 28.3 (27 to 30) | 28.3 (27 to 30) | 16.0 (16 to 16) | 9.7 (9 to 10) |
-| Claude Haiku 5.5 (Anthropic) | 26.7 (26 to 27) | 26.7 (26 to 27) | 17.7 (17 to 18) | 11.3 (11 to 12) |
-| DeepSeek-V4.1-Flash (wafer, mxfp4) | 22.3 (19 to 24) | 22.3 (19 to 24) | 14.3 (13 to 15) | 9.0 (8 to 10) |
-| MiniMax-M3.1-Flash (modelrun, fp4) | 19.3 (18 to 21) | 19.3 (18 to 21) | 12.7 (12 to 13) | 8.7 (8 to 9) |
-| gpt-oss-120b (crusoe, bf16) | 16.3 (16 to 17) | 16.0 (16 to 16) | 7.7 (7 to 9) | 3.7 (3 to 4) |
-| Qwen3-Coder-Next (parasail) | 9.3 (8 to 10) | 9.0 (8 to 10) | 4.0 (3 to 5) | 2.3 (2 to 3) |
+| GPT-6 Luna (OpenAI) | 28.3 (28 to 29) | 28.3 (28 to 29) | 17.3 (16 to 18) | 10.7 (10 to 11) |
+| Claude Haiku 5.5 (Anthropic) | 27.3 (27 to 28) | 27.3 (27 to 28) | 18.0 (18 to 18) | 11.0 (11 to 11) |
+| DeepSeek-V4.1-Flash (wafer, mxfp4) | 26.7 (26 to 27) | 26.7 (26 to 27) | 17.0 (17 to 17) | 10.0 (10 to 10) |
+| MiniMax-M3.1-Flash (modelrun, fp4) | 25.0 (24 to 26) | 25.0 (24 to 26) | 16.7 (15 to 19) | 10.3 (9 to 11) |
+| INTELLECT-4 (primeintellect, mxfp8) | 23.3 (22 to 25) | 23.3 (22 to 25) | 16.7 (16 to 18) | 9.7 (9 to 11) |
+| Qwen4-35B-A3B (coreweave, bf16) | 23.3 (22 to 24) | 23.3 (22 to 24) | 15.7 (15 to 16) | 8.3 (7 to 9) |
+| gpt-oss-120b (crusoe, bf16) | 18.0 (17 to 19) | 18.0 (17 to 19) | 6.3 (5 to 8) | 3.3 (3 to 4) |
 
-MiniMax and gpt-oss were run again on 27 December after faults in this harness were fixed. Their
-first three runs are kept in [`results/superseded`](results/superseded) and are not counted:
+- **GPT-6 Luna passed the check most often**, with Claude Haiku 5.5 and DeepSeek within two tasks
+  of it. On "declared limits" and "imports" Haiku is highest, Luna and DeepSeek within one task.
+  Differences this small on 50 tasks and three runs do not establish a ranking.
+- gpt-oss is behind the others at every level, most at "declared limits": many of its passes moved
+  a declared version.
+- Any model in any run passed 29 of the 50 tasks: 21 within declared limits, 12 with the
+  repository's own package importing.
 
-| Check passes, mean (range) | Before | After | Recipes submitted or graded, of 50 |
-| --- | --- | --- | --- |
-| MiniMax-M3.1-Flash | 10.7 (10 to 11) | 19.3 (18 to 21) | 12 to 14, then 23 to 26 |
-| gpt-oss-120b | 13.3 (11 to 15) | 16.3 (16 to 17) | 11 to 17, then 17 to 22 |
+**Do not compare these with earlier scores.** The harness faults fixed before these runs were
+found by reading failures on these same 50 tasks, so part of any gain may come from fitting the
+harness to them. The earlier runs are kept, and not counted, in
+[`results/superseded-old-harness`](results/superseded-old-harness) (six models, with
+Qwen3-Coder-Next) and [`results/superseded`](results/superseded). What changed:
 
-- A numeric `python` such as `3.10` is now accepted. In the first MiniMax runs a `python` was
-  rejected in 5 to 26 episodes a run; in the new ones once, for the string `3.10.0`.
-- A recipe written as the last reply, in text and not as a tool call, is graded when the steps run
-  out. This gave gpt-oss 10 of its 150 new episodes and 4 of its passes. The rule is applied to
-  every model: in the other runs it found one DeepSeek recipe, which passed, and one Haiku recipe,
-  which failed although Haiku had written that it was not submitting. The DeepSeek reply is cut off
-  in the kept transcript, so a different recipe may have followed the one graded. Two other cut-off
-  DeepSeek replies show no recipe and could not be checked further.
-- **MiniMax still loses replies to the output cap.** 239 of its 1,807 replies (13%) came back
-  empty, every one stopped at 4,000 tokens with the reasoning using all of them. The cap was not
-  raised for one model. No other model has an empty reply in its transcripts. What MiniMax would
-  do with more room was not tested.
+- The tool definitions now spell out the fields of a recipe and say that each command runs in a new
+  shell with a time limit.
+- The last step is kept for `submit`, and the instructions say so.
+- Long output keeps its start and its end, with the cut marked, and more of it is kept.
+- `try_recipe` may run for 1,500 seconds instead of 420, and what an unfinished check left running
+  is stopped.
+- A reply cut off at the output limit is reported to the model as such.
+- Every model is asked for the same reasoning effort and output cap.
+- Qwen3-Coder-Next, which does not reason, was replaced by Qwen4-35B-A3B, and INTELLECT-4 added.
 
-The two sets of runs differ in more than these fixes (they are new samples, a day or two later), so
-not all of each change is due to them. The new raw replies and finish reasons are in
-[`raw.jsonl.gz`](results/repeats/raw.jsonl.gz); they were not saved for the other models.
+Settings: every model is asked for `medium` reasoning effort and at most 8,192 output tokens per
+call, reasoning included. Open models go through the Hugging Face router with the provider pinned,
+at temperature 1; GPT-6 Luna through OpenAI's Responses API; Claude Haiku 5.5 through Anthropic's
+Messages API with adaptive thinking and prompt caching. `top_p` is each provider's default, and the
+providers serve different quantisations. Sending an effort does not mean a provider uses it in the
+same way: it visibly changed the amount of reasoning for gpt-oss, Luna and INTELLECT-4, and was not
+shown to for DeepSeek, MiniMax or Haiku; Qwen4 was tried at `low` and `high` once each.
 
-- **GPT-6 Luna and Claude Haiku 5.5 passed the check most often** (28.3 and 26.7, ranges
-  touching). All their runs are above all three of DeepSeek's.
-- At "declared limits" and "imports" Haiku is ahead of Luna by under 2 tasks on average, a small
-  gap on 50 tasks and three runs. All these figures fall well below "check passes": many passes
-  moved a declared version or had no package to import.
-- MiniMax is close to DeepSeek and their ranges overlap at every level. gpt-oss is behind both, and
-  Qwen3-Coder-Next behind gpt-oss.
-- A single run can be several tasks off: DeepSeek passed the check on 24, 24 and 19. Do not read a
-  ranking into differences of that size in the one-run tables above.
-- These are not the models of the first run, except DeepSeek, whose first run above is its run 1
-  here. That run was interleaved with its search arm. GLM and Qwen3.5 were not repeated.
+Every task has a scored episode. Attempts stopped by the infrastructure (exhausted credit, dropped
+connections, sandbox faults) were run again from the start and are kept in
+[`errors.jsonl`](results/repeats/errors.jsonl). Partway through, E2B command streams stopped
+answering without ending; a client-side deadline was added, processes stopped by hand lost their
+unfinished episodes without a record, and those tasks were run again. The deadline changes no time
+limit and no grade. Raw replies and finish reasons are in
+[`raw.jsonl.gz`](results/repeats/raw.jsonl.gz).
 
-Settings: open models through the Hugging Face router with the provider pinned, at its default
-sampling. GPT-6 Luna through OpenAI's Responses API at default reasoning effort (`medium`; its Chat
-Completions API allows tools only with reasoning off). Claude Haiku 5.5 through Anthropic's Messages
-API at default thinking and effort with prompt caching, run from a separate session. Both at most
-4,000 output tokens per call.
+What to keep in mind when reading the numbers:
 
-Attempts stopped by the infrastructure (rate limits, exhausted credit, dropped connections,
-sandbox faults) were run again and are kept in
-[`errors.jsonl`](results/repeats/errors.jsonl); scored episodes are in
-[`episodes.jsonl`](results/repeats/episodes.jsonl). Five tasks never got a scored episode and are
-counted as not repaired: one in Qwen3-Coder-Next's run 2, where the sandbox kept failing, and four
-in Haiku's run 3, which were tried, hit sandbox errors and were not rerun within that session's $2
-sandbox cap. Those two runs could be up to one and four tasks higher. Some errors say a command
-exceeded its time: the harness used to report any E2B timeout or disconnect that way, so they do
-not show that anything ran too long, and agents may have seen the same message wrongly.
+- 90 of MiniMax's 1,807 replies (5%) stopped at the output cap, 89 of them empty.
+- gpt-oss submitted or had graded 124 recipes of 150. Eleven of those were written as text in its
+  last reply and graded when the steps ran out; none passed.
+- MOFDiff's build can run out of memory in the 4 GB sandbox.
+- No recipe submitted more than once on a task was graded both pass and fail (61 such recipes).
 
-A later audit found three faults in grading, now fixed: limits on lines with a marker were not
-read (this lowered the declared-limits figures, in both sets of tables); the rule for a pin outside
-PyPI's releases failed `quippy-ase`, the right project, built from git; and an empty placeholder
-package (`cuml-cu11==0.0.1`) counted as installed. The four affected recipes were run again in
-fresh sandboxes, keeping the first grade as `first_grade`. One, Luna's run 3 on MOFDiff, ran out of
-memory and on a second try out of install time, and is counted as failed although it passed a
-separate trial during the audit: that cell may be one low. MOFDiff's install is close to the
-sandbox's limits. Agents were also told of the false `quippy-ase` failure by `try_recipe`.
-
-Other fixes made while running (the DeepSeek, Qwen, Luna and Haiku runs predate some of them): a
-numeric `python` no longer crashes the check, a dropped command stream no longer hangs an episode,
-and the checker is copied to a new path when a busy sandbox refuses the old one. The agent can read
-the checker in its own sandbox, and some did; the reward still comes from a fresh sandbox. Per run
-figures and costs: [`report.md`](results/repeats/report.md).
+Per run figures and costs: [`report.md`](results/repeats/report.md).
 
 ## Use it as an environment
 

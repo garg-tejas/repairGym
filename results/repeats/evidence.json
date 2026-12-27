@@ -6543,11 +6543,6 @@
    "url": "http://github.com/ActiveState/appdirs",
    "verdict": "intended"
   },
-  "ase": {
-   "summary": "Atomic Simulation Environment",
-   "url": "https://ase-lib.org/",
-   "verdict": "intended"
-  },
   "astropy": {
    "summary": "Astronomy and astrophysics core library",
    "url": "https://github.com/astropy/astropy",
@@ -6588,11 +6583,6 @@
    "url": "https://github.com/litl/backoff",
    "verdict": "intended"
   },
-  "backports-cached-property": {
-   "summary": "cached_property() - computed once per instance, cached as attribute",
-   "url": "https://github.com/penguinolog/backports.cached_property",
-   "verdict": "intended"
-  },
   "beautifulsoup4": {
    "summary": "Screen-scraping library",
    "url": "https://www.crummy.com/software/BeautifulSoup/bs4/download/",
@@ -6613,19 +6603,14 @@
    "url": "https://github.com/ilanschnell/bitarray",
    "verdict": "intended"
   },
-  "black": {
-   "summary": "The uncompromising code formatter.",
-   "url": "https://github.com/psf/black/blob/main/CHANGES.md",
+  "bitsandbytes": {
+   "summary": "k-bit optimizers and matrix multiplication routines.",
+   "url": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/main/CHANGELOG.md",
    "verdict": "intended"
   },
   "blake3": {
    "summary": "Python bindings for the Rust blake3 crate",
    "url": "https://github.com/oconnor663/blake3-py",
-   "verdict": "intended"
-  },
-  "blinker": {
-   "summary": "Fast, simple object-to-object and broadcast signaling",
-   "url": "https://github.com/pallets-eco/blinker/",
    "verdict": "intended"
   },
   "blobfile": {
@@ -6636,11 +6621,6 @@
   "boto3": {
    "summary": "The AWS SDK for Python (Boto3)",
    "url": "https://github.com/boto/boto3",
-   "verdict": "intended"
-  },
-  "brotli": {
-   "summary": "Python bindings for the Brotli compression library",
-   "url": "https://github.com/google/brotli",
    "verdict": "intended"
   },
   "bs4": {
@@ -6723,11 +6703,6 @@
    "url": "https://github.com/contourpy/contourpy",
    "verdict": "intended"
   },
-  "cryptography": {
-   "summary": "cryptography is a package which provides cryptographic recipes and primitives to Python developers.",
-   "url": "https://github.com/pyca/cryptography",
-   "verdict": "intended"
-  },
   "cuml-cu11": {
    "summary": "cuML - RAPIDS ML Algorithms",
    "url": "https://github.com/rapidsai/cuml",
@@ -6799,11 +6774,6 @@
    "url": "https://github.com/huggingface/diffusers",
    "verdict": "intended"
   },
-  "dill": {
-   "summary": "serialize all of Python",
-   "url": "https://github.com/uqfoundation/dill",
-   "verdict": "intended"
-  },
   "dinov2": {
    "summary": "PyTorch code and models for the DINOv2 self-supervised learning method.",
    "url": "https://github.com/Jack-Moo/DinoV2",
@@ -6839,11 +6809,6 @@
    "url": "https://github.com/arogozhnikov/einops",
    "verdict": "intended"
   },
-  "element-coder": {
-   "summary": "Encode chemical elements numerically and decode numerical representations of elements.",
-   "url": "https://github.com/kjappelbaum/element-coder",
-   "verdict": "intended"
-  },
   "encodec": {
    "summary": "High fidelity neural audio codec",
    "url": "https://github.com/facebookresearch/encodec",
@@ -6869,19 +6834,14 @@
    "url": "https://github.com/alexmojaki/executing",
    "verdict": "intended"
   },
-  "f90wrap": {
-   "summary": "Fortran to Python interface generator with derived type support",
-   "url": "https://github.com/jameskermode/f90wrap",
+  "fairscale": {
+   "summary": "FairScale: A PyTorch library for large-scale and high-performance training.",
+   "url": null,
    "verdict": "intended"
   },
   "flashy": {
    "summary": "Minimal solver for deep learning",
    "url": "https://github.com/fairinternal/flashy",
-   "verdict": "intended"
-  },
-  "flask": {
-   "summary": "A simple framework for building complex web applications.",
-   "url": "https://github.com/pallets/flask/",
    "verdict": "intended"
   },
   "flow-vis": {
@@ -6939,11 +6899,6 @@
    "url": "https://github.com/gitpython-developers/GitPython/blob/main/doc/source/changes.rst",
    "verdict": "intended"
   },
-  "gmpy2": {
-   "summary": "gmpy2 interface to GMP, MPFR, and MPC for Python",
-   "url": "https://github.com/gmpy2/gmpy2",
-   "verdict": "intended"
-  },
   "google-api-core": {
    "summary": "Google API client core library",
    "url": "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-api-core",
@@ -6982,11 +6937,6 @@
   "gradio": {
    "summary": "Python library for easily interacting with trained machine learning models",
    "url": "https://github.com/gradio-app/gradio",
-   "verdict": "intended"
-  },
-  "greenlet": {
-   "summary": "Lightweight in-process concurrent programming",
-   "url": "https://github.com/python-greenlet/greenlet/issues",
    "verdict": "intended"
   },
   "grpcio": {
@@ -7099,11 +7049,6 @@
    "url": "https://github.com/ipython/ipython",
    "verdict": "intended"
   },
-  "itsdangerous": {
-   "summary": "Safely pass data to untrusted environments and back.",
-   "url": "https://github.com/pallets/itsdangerous/",
-   "verdict": "intended"
-  },
   "javascript": {
    "summary": "Call and interop Node.js APIs with Python",
    "url": "https://github.com/extremeheat/JSPyBridge",
@@ -7127,11 +7072,6 @@
   "jedi": {
    "summary": "An autocompletion tool for Python that can be used for text editors.",
    "url": "https://github.com/davidhalter/jedi",
-   "verdict": "intended"
-  },
-  "jinja2": {
-   "summary": "A very fast and expressive template engine.",
-   "url": "https://github.com/pallets/jinja/",
    "verdict": "intended"
   },
   "jmp": {
@@ -7174,16 +7114,6 @@
    "url": "https://github.com/kornia/kornia/issues",
    "verdict": "intended"
   },
-  "lammps": {
-   "summary": "unoffical LAMMPS Molecular Dynamics Python package",
-   "url": "https://github.com/lammps/lammps",
-   "verdict": "intended"
-  },
-  "lammps-interface": {
-   "summary": "Automatic generation of LAMMPS input files for molecular dynamics simulations of MOFs",
-   "url": "https://github.com/peteboyd/lammps_interface",
-   "verdict": "intended"
-  },
   "langchain": {
    "summary": "Building applications with LLMs through composability",
    "url": "https://github.com/langchain-ai/langchain/releases?q=tag%3A%22langchain%3D%3D1%22",
@@ -7197,16 +7127,6 @@
   "langchain-core": {
    "summary": "Building applications with LLMs through composability",
    "url": "https://github.com/langchain-ai/langchain/releases?q=%22langchain-core%3D%3D1%22",
-   "verdict": "intended"
-  },
-  "latexcodec": {
-   "summary": "A lexer and codec to work with LaTeX code in Python.",
-   "url": "https://github.com/mcmtroffaes/latexcodec",
-   "verdict": "intended"
-  },
-  "libconeangle": {
-   "summary": "Python library for libconeangle",
-   "url": "https://github.com/kjelljorner/libconeangle",
    "verdict": "intended"
   },
   "librosa": {
@@ -7224,19 +7144,9 @@
    "url": "https://github.com/BerriAI/litellm",
    "verdict": "intended"
   },
-  "llvmlite": {
-   "summary": "lightweight wrapper around basic LLVM functionality",
-   "url": "https://github.com/numba/llvmlite",
-   "verdict": "intended"
-  },
   "lmdb": {
    "summary": "Universal Python binding for the LMDB 'Lightning' Database",
    "url": "http://github.com/jnwatson/py-lmdb/",
-   "verdict": "intended"
-  },
-  "loguru": {
-   "summary": "Python logging made (stupidly) simple",
-   "url": "https://github.com/Delgan/loguru/blob/master/CHANGELOG.rst",
    "verdict": "intended"
   },
   "lpips": {
@@ -7274,6 +7184,16 @@
    "url": "https://github.com/modelcontextprotocol/python-sdk/issues",
    "verdict": "intended"
   },
+  "mdtex2html": {
+   "summary": "library to convert Markdown with included LaTeX-Formulas to HTML with MathML",
+   "url": "https://github.com/polarwinkel/mdtex2html",
+   "verdict": "intended"
+  },
+  "mdtraj": {
+   "summary": "MDTraj: A modern, open library for the analysis of molecular dynamics trajectories",
+   "url": "https://github.com/mdtraj/mdtraj/releases/latest",
+   "verdict": "intended"
+  },
   "mediapipe": {
    "summary": "MediaPipe is the simplest way for researchers and developers to build world-class ML solutions and applications for mobile, edge, cloud and the web. See the privacy notice at https://goo.gle/mediapipe-privacy.",
    "url": "https://github.com/google/mediapipe",
@@ -7287,11 +7207,6 @@
   "memray": {
    "summary": "A memory profiler for Python applications",
    "url": "https://github.com/bloomberg/memray",
-   "verdict": "intended"
-  },
-  "mendeleev": {
-   "summary": "Pythonic periodic table of elements",
-   "url": "https://github.com/lmmentel/mendeleev",
    "verdict": "intended"
   },
   "mesh-to-sdf": {
@@ -7309,6 +7224,11 @@
    "url": "https://minecraft-launcher-lib.readthedocs.io/en/stable/changelog.html",
    "verdict": "intended"
   },
+  "ml-dtypes": {
+   "summary": "ml_dtypes is a stand-alone implementation of several NumPy dtype extensions used in machine learning.",
+   "url": "https://github.com/jax-ml/ml_dtypes",
+   "verdict": "intended"
+  },
   "mmcv": {
    "summary": "OpenMMLab Computer Vision Foundation",
    "url": "https://github.com/open-mmlab/mmcv",
@@ -7319,49 +7239,14 @@
    "url": "https://github.com/modelscope/modelscope",
    "verdict": "intended"
   },
-  "mofchecker": {
-   "summary": "Perform sanity checks for MOFs.",
-   "url": "https://github.com/kjappelbaum/mofchecker",
-   "verdict": "intended"
-  },
-  "monty": {
-   "summary": "Monty is the missing complement to Python.",
-   "url": null,
-   "verdict": "intended"
-  },
   "moviepy": {
    "summary": "Video editing with Python",
    "url": null,
    "verdict": "intended"
   },
-  "mpmath": {
-   "summary": "Python library for arbitrary-precision floating-point arithmetic",
-   "url": "https://github.com/mpmath/mpmath/issues",
-   "verdict": "intended"
-  },
-  "mujoco-py": {
-   "summary": "",
-   "url": "https://github.com/openai/mujoco-py",
-   "verdict": "intended"
-  },
   "multidict": {
    "summary": "multidict implementation",
    "url": "https://github.com/aio-libs/multidict/actions",
-   "verdict": "intended"
-  },
-  "multiprocess": {
-   "summary": "better multiprocessing and multithreading in Python",
-   "url": "https://github.com/uqfoundation/multiprocess",
-   "verdict": "intended"
-  },
-  "munkres": {
-   "summary": "The Munkres (Hungarian) algorithm for the assignment problem: fast, typed, dependency-free.",
-   "url": "https://github.com/iameishit/Paldita-munkres/blob/main/CHANGELOG.md",
-   "verdict": "intended"
-  },
-  "mypy-extensions": {
-   "summary": "Type system extensions for programs checked with the mypy type checker.",
-   "url": "https://github.com/python/mypy_extensions",
    "verdict": "intended"
   },
   "neo4j": {
@@ -7372,11 +7257,6 @@
   "nest-asyncio": {
    "summary": "Patch asyncio to allow nested event loops",
    "url": "https://github.com/erdewit/nest_asyncio",
-   "verdict": "intended"
-  },
-  "networkx": {
-   "summary": "Python package for creating and manipulating graphs and networks",
-   "url": "https://github.com/networkx/networkx/issues",
    "verdict": "intended"
   },
   "ninja": {
@@ -7392,11 +7272,6 @@
   "num2words": {
    "summary": "Modules to convert numbers to words. Easily extensible.",
    "url": "https://github.com/savoirfairelinux/num2words",
-   "verdict": "intended"
-  },
-  "numba": {
-   "summary": "compiling Python code using LLVM",
-   "url": "https://numba.pydata.org",
    "verdict": "intended"
   },
   "numpy": {
@@ -7489,6 +7364,11 @@
    "url": "https://github.com/choderalab/openmmtools",
    "verdict": "intended"
   },
+  "opentelemetry-sdk": {
+   "summary": "OpenTelemetry Python SDK",
+   "url": "https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-sdk",
+   "verdict": "intended"
+  },
   "opt-einsum": {
    "summary": "Path optimization of einsum functions.",
    "url": null,
@@ -7509,19 +7389,9 @@
    "url": "https://github.com/metaopt/optree/issues",
    "verdict": "intended"
   },
-  "p-tqdm": {
-   "summary": "Parallel processing with progress bars",
-   "url": "https://github.com/swansonk14/p_tqdm",
-   "verdict": "intended"
-  },
   "packaging": {
    "summary": "Core utilities for Python packages",
    "url": "https://github.com/pypa/packaging",
-   "verdict": "intended"
-  },
-  "palettable": {
-   "summary": "Color palettes for Python",
-   "url": "https://github.com/jiffyclub/palettable/blob/master/CHANGELOG.rst",
    "verdict": "intended"
   },
   "pandas": {
@@ -7532,16 +7402,6 @@
   "parso": {
    "summary": "A Python Parser",
    "url": "https://github.com/davidhalter/parso",
-   "verdict": "intended"
-  },
-  "pathos": {
-   "summary": "parallel graph management and execution in heterogeneous computing",
-   "url": "https://github.com/uqfoundation/pathos",
-   "verdict": "intended"
-  },
-  "pathspec": {
-   "summary": "Utility library for gitignore style pattern matching of file paths.",
-   "url": "https://github.com/cpburnz/python-pathspec/issues",
    "verdict": "intended"
   },
   "pathtools": {
@@ -7584,6 +7444,11 @@
    "url": "https://github.com/pypa/pip",
    "verdict": "intended"
   },
+  "pip-shims": {
+   "summary": "Compatibility shims for pip versions 8 thru current.",
+   "url": "https://github.com/sarugaku/pip-shims",
+   "verdict": "intended"
+  },
   "platformdirs": {
    "summary": "A small Python package for determining appropriate platform-specific dirs, e.g. a `user data dir`.",
    "url": "https://github.com/tox-dev/platformdirs",
@@ -7594,24 +7459,9 @@
    "url": "https://github.com/plotly/plotly.py/blob/main/CHANGELOG.md",
    "verdict": "intended"
   },
-  "ply": {
-   "summary": "Python Lex & Yacc",
-   "url": "http://www.dabeaz.com/ply/",
-   "verdict": "intended"
-  },
   "polars": {
    "summary": "Blazingly fast DataFrame library",
    "url": "https://github.com/pola-rs/polars/releases",
-   "verdict": "intended"
-  },
-  "pox": {
-   "summary": "utilities for filesystem exploration and automated builds",
-   "url": "https://github.com/uqfoundation/pox",
-   "verdict": "intended"
-  },
-  "ppft": {
-   "summary": "distributed and parallel Python",
-   "url": "https://github.com/uqfoundation/ppft",
    "verdict": "intended"
   },
   "prompt-toolkit": {
@@ -7679,11 +7529,6 @@
    "url": "https://github.com/pybind/pybind11/discussions",
    "verdict": "intended"
   },
-  "pybtex": {
-   "summary": "A BibTeX-compatible bibliography processor in Python",
-   "url": "https://codeberg.org/pybtex/pybtex/issues",
-   "verdict": "intended"
-  },
   "pycairo": {
    "summary": "Python interface for cairo",
    "url": "https://github.com/pygobject/pycairo",
@@ -7694,14 +7539,9 @@
    "url": "https://github.com/ppwwyyxx/cocoapi",
    "verdict": "intended"
   },
-  "pycparser": {
-   "summary": "C parser in Python",
-   "url": "https://github.com/eliben/pycparser",
-   "verdict": "intended"
-  },
-  "pydeprecate": {
-   "summary": "Python deprecation decorator: call forwarding, argument mapping, class proxying, CI audit. Zero deps.",
-   "url": "https://github.com/Borda/pyDeprecate/issues",
+  "pydantic": {
+   "summary": "Data validation using Python type hints",
+   "url": "https://github.com/sponsors/samuelcolvin",
    "verdict": "intended"
   },
   "pyemma": {
@@ -7709,19 +7549,9 @@
    "url": "http://github.com/markovmodel/PyEMMA",
    "verdict": "intended"
   },
-  "pyeqeq": {
-   "summary": "Charge equilibration method for crystal structures",
-   "url": "https://github.com/lsmo-epfl/EQeq",
-   "verdict": "intended"
-  },
   "pyext": {
    "summary": "Simple Python extensions.",
    "url": null,
-   "verdict": "intended"
-  },
-  "pyfiglet": {
-   "summary": "Pure-python FIGlet implementation",
-   "url": "https://github.com/pwaller/pyfiglet",
    "verdict": "intended"
   },
   "pyfqmr": {
@@ -7729,24 +7559,19 @@
    "url": "https://github.com/Kramer84/pyfqmr-Fast-quadric-Mesh-Reduction",
    "verdict": "intended"
   },
+  "pygame": {
+   "summary": "Python Game Development",
+   "url": "https://github.com/pygame/pygame/issues",
+   "verdict": "intended"
+  },
   "pygments": {
    "summary": "Pygments is a syntax highlighting package written in Python.",
    "url": "https://github.com/pygments/pygments/issues",
    "verdict": "intended"
   },
-  "pyjwt": {
-   "summary": "JSON Web Token implementation in Python",
-   "url": "https://github.com/jpadilla/pyjwt",
-   "verdict": "intended"
-  },
   "pylatexenc": {
    "summary": "Simple LaTeX parser providing latex-to-unicode and unicode-to-latex conversion",
    "url": "https://github.com/phfaist/pylatexenc",
-   "verdict": "intended"
-  },
-  "pymatgen": {
-   "summary": "Python Materials Genomics is a robust materials analysis code that defines core object representations for structures and molecules with support for many electronic structure codes. It is currently the core analysis code powering the Materials Project (https://materialsproject.org).",
-   "url": "https://github.com/materialsproject/pymatgen/issues",
    "verdict": "intended"
   },
   "pymcubes": {
@@ -7774,24 +7599,9 @@
    "url": "https://github.com/mcfletch/pyopengl",
    "verdict": "intended"
   },
-  "pyopenssl": {
-   "summary": "Python wrapper module around the OpenSSL library",
-   "url": "https://github.com/pyca/pyopenssl",
-   "verdict": "intended"
-  },
   "pyparsing": {
    "summary": "pyparsing - Classes and methods to define and execute parsing grammars",
    "url": "https://github.com/pyparsing/pyparsing/",
-   "verdict": "intended"
-  },
-  "pyqt5": {
-   "summary": "Python bindings for the Qt cross platform application toolkit",
-   "url": "https://www.riverbankcomputing.com/software/pyqt/",
-   "verdict": "intended"
-  },
-  "pyqt5-sip": {
-   "summary": "The sip module support for PyQt5",
-   "url": "https://github.com/Python-SIP/sip",
    "verdict": "intended"
   },
   "pyrender": {
@@ -7807,11 +7617,6 @@
   "pyrr": {
    "summary": "3D mathematical functions using NumPy",
    "url": "https://github.com/adamlwgriffiths/Pyrr",
-   "verdict": "intended"
-  },
-  "pysocks": {
-   "summary": "A Python SOCKS client module. See https://github.com/Anorov/PySocks for more information.",
-   "url": "https://github.com/Anorov/PySocks",
    "verdict": "intended"
   },
   "pystoi": {
@@ -7854,11 +7659,6 @@
    "url": "https://github.com/stub42/pytz/issues",
    "verdict": "intended"
   },
-  "pyu2f": {
-   "summary": "U2F host library for interacting with a U2F device over USB.",
-   "url": "https://github.com/google/pyu2f/",
-   "verdict": "intended"
-  },
   "pyvista": {
    "summary": "3D visualization and mesh analysis for science and engineering.",
    "url": "https://github.com/pyvista/pyvista/issues",
@@ -7877,11 +7677,6 @@
   "qdrant-client": {
    "summary": "Client library for the Qdrant vector search engine",
    "url": "https://github.com/qdrant/qdrant-client",
-   "verdict": "intended"
-  },
-  "quippy-ase": {
-   "summary": "ASE-compatible Python bindings for the QUIP and GAP codes",
-   "url": null,
    "verdict": "intended"
   },
   "qwen-vl-utils": {
@@ -7919,11 +7714,6 @@
    "url": "https://github.com/getsentry/responses",
    "verdict": "intended"
   },
-  "reunion": {
-   "summary": "Library to capture meetings in chat.",
-   "url": "https://github.com/saviles/reunion",
-   "verdict": "not intended"
-  },
   "rich": {
    "summary": "Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal",
    "url": "https://github.com/Textualize/rich",
@@ -7934,11 +7724,6 @@
    "url": "https://github.com/zhuzilin/ring-flash-attention",
    "verdict": "intended"
   },
-  "rlaif": {
-   "summary": "RLAIF tooling",
-   "url": null,
-   "verdict": "not intended"
-  },
   "rsa": {
    "summary": "Pure-Python RSA implementation",
    "url": "https://github.com/sybrenstuvel/python-rsa",
@@ -7947,16 +7732,6 @@
   "rtree": {
    "summary": "R-Tree spatial index for Python GIS",
    "url": "https://github.com/Toblerity/rtree",
-   "verdict": "intended"
-  },
-  "ruamel-yaml": {
-   "summary": "ruamel.yaml is a YAML parser/emitter that supports roundtrip preservation of comments, seq/map flow style, and map key order",
-   "url": "https://yaml.dev/doc/ruamel.yaml",
-   "verdict": "intended"
-  },
-  "ruamel-yaml-clib": {
-   "summary": "C version of reader, parser and emitter for ruamel.yaml derived from libyaml",
-   "url": "https://yaml.dev/doc/ruamel.yaml.clib/",
    "verdict": "intended"
   },
   "sacrebleu": {
@@ -7992,6 +7767,11 @@
   "seaborn": {
    "summary": "Statistical data visualization",
    "url": "https://github.com/mwaskom/seaborn",
+   "verdict": "intended"
+  },
+  "seals": {
+   "summary": "Suite of Environments for Algorithms that Learn Specifications",
+   "url": "https://github.com/HumanCompatibleAI/benchmark-environments",
    "verdict": "intended"
   },
   "selenium": {
@@ -8034,11 +7814,6 @@
    "url": null,
    "verdict": "intended"
   },
-  "sip": {
-   "summary": "A Python bindings generator for C/C++ libraries",
-   "url": "https://github.com/Python-SIP/sip",
-   "verdict": "intended"
-  },
   "six": {
    "summary": "Python 2 and 3 compatibility utilities",
    "url": "https://github.com/benjaminp/six",
@@ -8059,19 +7834,24 @@
    "url": "https://github.com/bastibe/python-soundfile",
    "verdict": "intended"
   },
+  "soxr": {
+   "summary": "High quality, one-dimensional sample-rate conversion library",
+   "url": "https://github.com/dofuuz/python-soxr/issues",
+   "verdict": "intended"
+  },
   "spacy": {
    "summary": "Industrial-strength Natural Language Processing (NLP) in Python",
    "url": "https://github.com/explosion/spaCy/releases",
    "verdict": "intended"
   },
-  "spglib": {
-   "summary": "This is the spglib module.",
-   "url": "https://github.com/spglib/spglib",
-   "verdict": "intended"
-  },
   "sqlalchemy": {
    "summary": "Database Abstraction Library",
    "url": "https://github.com/sqlalchemy/sqlalchemy/discussions",
+   "verdict": "intended"
+  },
+  "stable-baselines3": {
+   "summary": "Pytorch version of Stable Baselines, implementations of reinforcement learning algorithms.",
+   "url": "https://github.com/DLR-RM/stable-baselines3",
    "verdict": "intended"
   },
   "stack-data": {
@@ -8084,19 +7864,9 @@
    "url": "https://github.com/streamlit/streamlit/issues",
    "verdict": "intended"
   },
-  "structuregraph-helpers": {
-   "summary": "Utilities for working with structure graphs",
-   "url": "https://github.com/kjappelbaum/structuregraph-helpers",
-   "verdict": "intended"
-  },
   "submitit": {
    "summary": "\"Python 3.8+ toolbox for submitting jobs to Slurm",
    "url": "https://github.com/facebookincubator/submitit",
-   "verdict": "intended"
-  },
-  "sympy": {
-   "summary": "Computer algebra system (CAS) in Python",
-   "url": "https://github.com/sympy/sympy",
    "verdict": "intended"
   },
   "tabulate": {
@@ -8189,16 +7959,6 @@
    "url": "https://github.com/huggingface/tokenizers",
    "verdict": "intended"
   },
-  "toml": {
-   "summary": "Python Library for Tom's Obvious, Minimal Language",
-   "url": "https://github.com/uiri/toml",
-   "verdict": "intended"
-  },
-  "tomli": {
-   "summary": "A lil' TOML parser",
-   "url": "https://github.com/hukkin/tomli/blob/master/CHANGELOG.md",
-   "verdict": "intended"
-  },
   "toolz": {
    "summary": "List processing tools and functional utilities",
    "url": "https://github.com/pytoolz/toolz/releases",
@@ -8247,11 +8007,6 @@
   "torchcodec": {
    "summary": "A video decoder for PyTorch",
    "url": "https://github.com/pytorch/torchcodec",
-   "verdict": "intended"
-  },
-  "torchdata": {
-   "summary": "Composable data loading modules for PyTorch",
-   "url": "https://github.com/pytorch/data",
    "verdict": "intended"
   },
   "torchdiffeq": {
@@ -8319,21 +8074,6 @@
    "url": "https://github.com/python/typing_extensions/issues",
    "verdict": "intended"
   },
-  "tzdata": {
-   "summary": "Provider of IANA time zone data",
-   "url": "https://github.com/python/tzdata",
-   "verdict": "intended"
-  },
-  "uncertainties": {
-   "summary": "calculations with values with uncertainties, error propagation",
-   "url": "https://github.com/lmfit/uncertainties/blob/master/CHANGES.rst",
-   "verdict": "intended"
-  },
-  "unicodedata2": {
-   "summary": "Unicodedata backport updated to the latest Unicode version.",
-   "url": "http://github.com/fonttools/unicodedata2",
-   "verdict": "intended"
-  },
   "unidecode": {
    "summary": "ASCII transliterations of Unicode text",
    "url": null,
@@ -8377,6 +8117,11 @@
   "wcwidth": {
    "summary": "Measures the displayed width of unicode strings in a terminal",
    "url": "https://github.com/jquast/wcwidth",
+   "verdict": "intended"
+  },
+  "webdataset": {
+   "summary": "High performance storage and I/O for deep learning and data processing.",
+   "url": "http://github.com/webdataset/webdataset",
    "verdict": "intended"
   },
   "werkzeug": {

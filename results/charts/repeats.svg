@@ -1,63 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="416" viewBox="0 0 760 416" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="466" viewBox="0 0 760 466" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
 <title>Repeated runs without search: mean of complete runs</title>
-<rect width="760" height="416" fill="#ffffff"/>
+<rect width="760" height="466" fill="#ffffff"/>
 <text x="16" y="26" fill="#191919" font-size="15" font-weight="600">Repeated runs without search: mean of complete runs</text>
 <text x="16" y="44" fill="#666666" font-size="12">Same 50 tasks, 15 steps. Passing the check does not mean experiments run.</text>
 <rect x="200" y="56" width="10" height="10" fill="#257de0"/>
 <text x="216" y="65" fill="#191919" font-size="12">passes the check</text>
 <rect x="350" y="56" width="10" height="10" fill="#f47230"/>
 <text x="366" y="65" fill="#191919" font-size="12">+ declared limits hold</text>
-<line x1="200" y1="76" x2="200" y2="376" stroke="#e4e4e4"/>
-<text x="200" y="392" fill="#666666" font-size="12" text-anchor="middle">0%</text>
-<line x1="317.5" y1="76" x2="317.5" y2="376" stroke="#e4e4e4"/>
-<text x="317.5" y="392" fill="#666666" font-size="12" text-anchor="middle">25%</text>
-<line x1="435" y1="76" x2="435" y2="376" stroke="#e4e4e4"/>
-<text x="435" y="392" fill="#666666" font-size="12" text-anchor="middle">50%</text>
-<line x1="552.5" y1="76" x2="552.5" y2="376" stroke="#e4e4e4"/>
-<text x="552.5" y="392" fill="#666666" font-size="12" text-anchor="middle">75%</text>
-<line x1="670" y1="76" x2="670" y2="376" stroke="#e4e4e4"/>
-<text x="670" y="392" fill="#666666" font-size="12" text-anchor="middle">100%</text>
+<line x1="200" y1="76" x2="200" y2="426" stroke="#e4e4e4"/>
+<text x="200" y="442" fill="#666666" font-size="12" text-anchor="middle">0%</text>
+<line x1="317.5" y1="76" x2="317.5" y2="426" stroke="#e4e4e4"/>
+<text x="317.5" y="442" fill="#666666" font-size="12" text-anchor="middle">25%</text>
+<line x1="435" y1="76" x2="435" y2="426" stroke="#e4e4e4"/>
+<text x="435" y="442" fill="#666666" font-size="12" text-anchor="middle">50%</text>
+<line x1="552.5" y1="76" x2="552.5" y2="426" stroke="#e4e4e4"/>
+<text x="552.5" y="442" fill="#666666" font-size="12" text-anchor="middle">75%</text>
+<line x1="670" y1="76" x2="670" y2="426" stroke="#e4e4e4"/>
+<text x="670" y="442" fill="#666666" font-size="12" text-anchor="middle">100%</text>
 <text x="190" y="104" fill="#191919" font-size="12" text-anchor="end">gpt-6-luna</text>
-<rect x="200" y="83" width="266.3" height="16" fill="#257de0"><title>gpt-6-luna: 28.3 (27 to 30) of 50</title></rect>
-<path d="M453.8 87v8M453.8 91H482.0M482.0 87v8" stroke="#191919" stroke-width="1" fill="none"/>
+<rect x="200" y="83" width="266.3" height="16" fill="#257de0"><title>gpt-6-luna: 28.3 (28 to 29) of 50</title></rect>
+<path d="M463.2 87v8M463.2 91H472.6M472.6 87v8" stroke="#191919" stroke-width="1" fill="none"/>
 <text x="680" y="95" fill="#191919" font-size="12">28.3/50</text>
-<rect x="200" y="101" width="150.4" height="16" fill="#f47230"><title>gpt-6-luna: 16.0 (16 to 16) of 50</title></rect>
-<path d="M350.4 105v8M350.4 109H350.4M350.4 105v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="113" fill="#191919" font-size="12">16.0/50</text>
+<rect x="200" y="101" width="162.9" height="16" fill="#f47230"><title>gpt-6-luna: 17.3 (16 to 18) of 50</title></rect>
+<path d="M350.4 105v8M350.4 109H369.2M369.2 105v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="113" fill="#191919" font-size="12">17.3/50</text>
 <text x="190" y="154" fill="#191919" font-size="12" text-anchor="end">claude-haiku-5-5</text>
-<rect x="200" y="133" width="250.7" height="16" fill="#257de0"><title>claude-haiku-5-5: 26.7 (26 to 27) of 50</title></rect>
-<path d="M444.4 137v8M444.4 141H453.8M453.8 137v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="145" fill="#191919" font-size="12">26.7/50</text>
-<rect x="200" y="151" width="166.1" height="16" fill="#f47230"><title>claude-haiku-5-5: 17.7 (17 to 18) of 50</title></rect>
-<path d="M359.8 155v8M359.8 159H369.2M369.2 155v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="163" fill="#191919" font-size="12">17.7/50</text>
+<rect x="200" y="133" width="256.9" height="16" fill="#257de0"><title>claude-haiku-5-5: 27.3 (27 to 28) of 50</title></rect>
+<path d="M453.8 137v8M453.8 141H463.2M463.2 137v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="145" fill="#191919" font-size="12">27.3/50</text>
+<rect x="200" y="151" width="169.2" height="16" fill="#f47230"><title>claude-haiku-5-5: 18.0 (18 to 18) of 50</title></rect>
+<path d="M369.2 155v8M369.2 159H369.2M369.2 155v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="163" fill="#191919" font-size="12">18.0/50</text>
 <text x="190" y="204" fill="#191919" font-size="12" text-anchor="end">DeepSeek-V4.1-Flash</text>
-<rect x="200" y="183" width="209.9" height="16" fill="#257de0"><title>DeepSeek-V4.1-Flash: 22.3 (19 to 24) of 50</title></rect>
-<path d="M378.6 187v8M378.6 191H425.6M425.6 187v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="195" fill="#191919" font-size="12">22.3/50</text>
-<rect x="200" y="201" width="134.7" height="16" fill="#f47230"><title>DeepSeek-V4.1-Flash: 14.3 (13 to 15) of 50</title></rect>
-<path d="M322.2 205v8M322.2 209H341.0M341.0 205v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="213" fill="#191919" font-size="12">14.3/50</text>
+<rect x="200" y="183" width="250.7" height="16" fill="#257de0"><title>DeepSeek-V4.1-Flash: 26.7 (26 to 27) of 50</title></rect>
+<path d="M444.4 187v8M444.4 191H453.8M453.8 187v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="195" fill="#191919" font-size="12">26.7/50</text>
+<rect x="200" y="201" width="159.8" height="16" fill="#f47230"><title>DeepSeek-V4.1-Flash: 17.0 (17 to 17) of 50</title></rect>
+<path d="M359.8 205v8M359.8 209H359.8M359.8 205v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="213" fill="#191919" font-size="12">17.0/50</text>
 <text x="190" y="254" fill="#191919" font-size="12" text-anchor="end">MiniMax-M3.1-Flash</text>
-<rect x="200" y="233" width="181.7" height="16" fill="#257de0"><title>MiniMax-M3.1-Flash: 19.3 (18 to 21) of 50</title></rect>
-<path d="M369.2 237v8M369.2 241H397.4M397.4 237v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="245" fill="#191919" font-size="12">19.3/50</text>
-<rect x="200" y="251" width="119.1" height="16" fill="#f47230"><title>MiniMax-M3.1-Flash: 12.7 (12 to 13) of 50</title></rect>
-<path d="M312.8 255v8M312.8 259H322.2M322.2 255v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="263" fill="#191919" font-size="12">12.7/50</text>
-<text x="190" y="304" fill="#191919" font-size="12" text-anchor="end">gpt-oss-120b</text>
-<rect x="200" y="283" width="153.5" height="16" fill="#257de0"><title>gpt-oss-120b: 16.3 (16 to 17) of 50</title></rect>
-<path d="M350.4 287v8M350.4 291H359.8M359.8 287v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="295" fill="#191919" font-size="12">16.3/50</text>
-<rect x="200" y="301" width="72.1" height="16" fill="#f47230"><title>gpt-oss-120b: 7.7 (7 to 9) of 50</title></rect>
-<path d="M265.8 305v8M265.8 309H284.6M284.6 305v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="313" fill="#191919" font-size="12">7.7/50</text>
-<text x="190" y="354" fill="#191919" font-size="12" text-anchor="end">Qwen3-Coder-Next</text>
-<rect x="200" y="333" width="87.7" height="16" fill="#257de0"><title>Qwen3-Coder-Next: 9.3 (8 to 10) of 50</title></rect>
-<path d="M275.2 337v8M275.2 341H294.0M294.0 337v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="345" fill="#191919" font-size="12">9.3/50</text>
-<rect x="200" y="351" width="37.6" height="16" fill="#f47230"><title>Qwen3-Coder-Next: 4.0 (3 to 5) of 50</title></rect>
-<path d="M228.2 355v8M228.2 359H247.0M247.0 355v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="363" fill="#191919" font-size="12">4.0/50</text>
-<text x="200" y="408" fill="#666666" font-size="11">Lines go from the lowest to the highest run. They are not confidence intervals.</text>
+<rect x="200" y="233" width="235.0" height="16" fill="#257de0"><title>MiniMax-M3.1-Flash: 25.0 (24 to 26) of 50</title></rect>
+<path d="M425.6 237v8M425.6 241H444.4M444.4 237v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="245" fill="#191919" font-size="12">25.0/50</text>
+<rect x="200" y="251" width="156.7" height="16" fill="#f47230"><title>MiniMax-M3.1-Flash: 16.7 (15 to 19) of 50</title></rect>
+<path d="M341.0 255v8M341.0 259H378.6M378.6 255v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="263" fill="#191919" font-size="12">16.7/50</text>
+<text x="190" y="304" fill="#191919" font-size="12" text-anchor="end">INTELLECT-4</text>
+<rect x="200" y="283" width="219.3" height="16" fill="#257de0"><title>INTELLECT-4: 23.3 (22 to 25) of 50</title></rect>
+<path d="M406.8 287v8M406.8 291H435.0M435.0 287v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="295" fill="#191919" font-size="12">23.3/50</text>
+<rect x="200" y="301" width="156.7" height="16" fill="#f47230"><title>INTELLECT-4: 16.7 (16 to 18) of 50</title></rect>
+<path d="M350.4 305v8M350.4 309H369.2M369.2 305v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="313" fill="#191919" font-size="12">16.7/50</text>
+<text x="190" y="354" fill="#191919" font-size="12" text-anchor="end">Qwen4-35B-A3B</text>
+<rect x="200" y="333" width="219.3" height="16" fill="#257de0"><title>Qwen4-35B-A3B: 23.3 (22 to 24) of 50</title></rect>
+<path d="M406.8 337v8M406.8 341H425.6M425.6 337v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="345" fill="#191919" font-size="12">23.3/50</text>
+<rect x="200" y="351" width="147.3" height="16" fill="#f47230"><title>Qwen4-35B-A3B: 15.7 (15 to 16) of 50</title></rect>
+<path d="M341.0 355v8M341.0 359H350.4M350.4 355v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="363" fill="#191919" font-size="12">15.7/50</text>
+<text x="190" y="404" fill="#191919" font-size="12" text-anchor="end">gpt-oss-120b</text>
+<rect x="200" y="383" width="169.2" height="16" fill="#257de0"><title>gpt-oss-120b: 18.0 (17 to 19) of 50</title></rect>
+<path d="M359.8 387v8M359.8 391H378.6M378.6 387v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="395" fill="#191919" font-size="12">18.0/50</text>
+<rect x="200" y="401" width="59.5" height="16" fill="#f47230"><title>gpt-oss-120b: 6.3 (5 to 8) of 50</title></rect>
+<path d="M247.0 405v8M247.0 409H275.2M275.2 405v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="413" fill="#191919" font-size="12">6.3/50</text>
+<text x="200" y="458" fill="#666666" font-size="11">Lines go from the lowest to the highest run. They are not confidence intervals.</text>
 </svg>
