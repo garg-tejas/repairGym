@@ -13,11 +13,14 @@ from pathlib import Path
 import httpx
 
 from repairgym import check, records, sandbox
-from repairgym.env import Observation, RepairEnv
+from repairgym.env import COMMAND_TIMEOUT, TRY_TIMEOUT, Observation, RepairEnv
 from repairgym.web import request
 
 ENDPOINT = "https://router.huggingface.co/v1/chat/completions"
 MAX_REPLY_TOKENS = 8192
+# Asked of every model; one that does not reason ignores it.
+REASONING_EFFORT = "medium"
+REQUEST_TIMEOUT = 600
 OPENAI_ENDPOINT = "https://api.openai.com/v1/responses"
 ANTHROPIC_ENDPOINT = "https://api.anthropic.com/v1/messages"
 ANTHROPIC_VERSION = "2023-06-01"
@@ -37,7 +40,7 @@ USD_PER_SANDBOX_SECOND = 2 * 0.000014 + 4 * 0.0000045
 Model = Callable[[list[dict], list[dict]], dict]
 
 
-def _tool(name: str, description: str, argument: str, kind: str) -> dict:
+def _tool(name: str, description: str, argument: str, schema: dict) -> dict:
     return {
         "type": "function",
         "function": {
@@ -45,17 +48,47 @@ def _tool(name: str, description: str, argument: str, kind: str) -> dict:
             "description": description,
             "parameters": {
                 "type": "object",
-                "properties": {argument: {"type": kind}},
+                "properties": {argument: schema},
                 "required": [argument],
             },
         },
     }
 
 
-SHELL = _tool("shell", "Run a shell command in your sandbox.", "command", "string")
-SEARCH = _tool("search", "Search the web.", "query", "string")
-TRY = _tool("try_recipe", "Run the check on a recipe in your sandbox.", "recipe", "object")
-SUBMIT = _tool("submit", "Submit your final install recipe for grading.", "recipe", "object")
+def _strings(description: str) -> dict:
+    return {"type": "array", "items": {"type": "string"}, "description": description}
+
+
+TEXT = {"type": "string"}
+RECIPE = {
+    "type": "object",
+    "properties": {
+        "python": {"type": "string", "description": 'Python version as a string, such as "3.10"'},
+        "apt": _strings("Debian package names"),
+        "pre_install": _strings('Requirements installed first, each such as "name" or "name<2"'),
+        "extra": _strings("Additional requirements"),
+        "overrides": _strings('Requirements replacing the repository\'s pins, such as "name==1.0"'),
+        "build_constraints": _strings("Version limits for packages used to build other packages"),
+        "no_build_isolation": {"type": "boolean"},
+    },
+    "additionalProperties": False,
+}
+
+SHELL = _tool(
+    "shell",
+    "Run a shell command in your sandbox. Each command runs in a new shell and is stopped after "
+    f"{COMMAND_TIMEOUT} seconds. Of a long output only the start and the end are returned.",
+    "command",
+    TEXT,
+)
+SEARCH = _tool("search", "Search the web.", "query", TEXT)
+TRY = _tool(
+    "try_recipe",
+    f"Run the check on a recipe in your sandbox. It is stopped after {TRY_TIMEOUT} seconds.",
+    "recipe",
+    RECIPE,
+)
+SUBMIT = _tool("submit", "Submit your final install recipe for grading.", "recipe", RECIPE)
 
 
 class OutOfCredit(RuntimeError):
@@ -71,7 +104,7 @@ class HuggingFaceModel:
     def __init__(self, name: str, client: httpx.Client | None = None, token: str | None = None):
         self.name = name
         self.token = token or os.environ["HF_TOKEN"]
-        self.client = client or httpx.Client(timeout=300)
+        self.client = client or httpx.Client(timeout=REQUEST_TIMEOUT)
 
     def __call__(self, messages: list[dict], tools: list[dict]) -> dict:
         response = request(
@@ -84,6 +117,8 @@ class HuggingFaceModel:
                 "messages": messages,
                 "tools": tools,
                 "max_tokens": MAX_REPLY_TOKENS,
+                "reasoning_effort": REASONING_EFFORT,
+                "temperature": 1,
             },
         )
         if response.status_code == 402:
@@ -96,7 +131,8 @@ class HuggingFaceModel:
         choice = body["choices"][0]
         raw = {"message": choice["message"], "finish_reason": choice.get("finish_reason")}
         usage = body.get("usage") or {}
-        return choice["message"] | {"usage": usage, "raw": raw | {"usage": usage}}
+        reply = choice["message"] | {"usage": usage, "raw": raw | {"usage": usage}}
+        return reply | ({"truncated": True} if choice.get("finish_reason") == "length" else {})
 
 
 class OpenAIModel:
@@ -110,7 +146,7 @@ class OpenAIModel:
         self.name = name
         self.prices = OPENAI_PRICES[name]
         self.key = key or os.environ["OPENAI_API_KEY"]
-        self.client = client or httpx.Client(timeout=300)
+        self.client = client or httpx.Client(timeout=REQUEST_TIMEOUT)
 
     def __call__(self, messages: list[dict], tools: list[dict]) -> dict:
         items = []
@@ -134,6 +170,7 @@ class OpenAIModel:
                     {"type": "function", "strict": False} | tool["function"] for tool in tools
                 ],
                 "max_output_tokens": MAX_REPLY_TOKENS,
+                "reasoning": {"effort": REASONING_EFFORT},
                 "store": False,
                 "include": ["reasoning.encrypted_content"],
             },
@@ -171,7 +208,8 @@ class OpenAIModel:
         reason = (body.get("incomplete_details") or {}).get("reason") or status
         raw = {"output": body["output"], "finish_reason": reason, "usage": usage}
         reply = {"content": text, "tool_calls": calls, "output_items": output}
-        return reply | {"usage": spent, "raw": raw}
+        cut = {"truncated": True} if reason == "max_output_tokens" else {}
+        return reply | {"usage": spent, "raw": raw} | cut
 
 
 def replayable(reply: dict) -> dict:
@@ -206,7 +244,7 @@ class AnthropicModel:
         self.name = name
         self.prices = ANTHROPIC_PRICES[name]
         self.key = key or os.environ["ANTHROPIC_API_KEY"]
-        self.client = client or httpx.Client(timeout=600)
+        self.client = client or httpx.Client(timeout=REQUEST_TIMEOUT)
 
     def __call__(self, messages: list[dict], tools: list[dict]) -> dict:
         turns = []
@@ -243,6 +281,8 @@ class AnthropicModel:
                     for tool in tools
                 ],
                 "max_tokens": MAX_REPLY_TOKENS,
+                "thinking": {"type": "adaptive"},
+                "output_config": {"effort": REASONING_EFFORT},
                 "cache_control": {"type": "ephemeral"},
             },
         )
@@ -282,7 +322,8 @@ class AnthropicModel:
         }
         raw = {"content": body["content"], "finish_reason": body.get("stop_reason"), "usage": usage}
         reply = {"content": text, "tool_calls": calls, "output_items": content}
-        return reply | {"usage": spent, "raw": raw}
+        cut = {"truncated": True} if body.get("stop_reason") == "max_tokens" else {}
+        return reply | {"usage": spent, "raw": raw} | cut
 
 
 def _parseable(arguments: str) -> str:
@@ -407,7 +448,10 @@ def run_episode(
             calls = message.get("tool_calls", [])
             written = None if calls else plain_text_recipe(message["content"])
             if not calls:
-                observation = env.invalid("Reply with a tool call.")
+                cut = (
+                    "Your reply was cut off at the output limit. " if reply.get("truncated") else ""
+                )
+                observation = env.invalid(f"{cut}Reply with a tool call.")
                 messages.append({"role": "user", "content": observation.text})
             for call in calls:
                 if not observation.done:

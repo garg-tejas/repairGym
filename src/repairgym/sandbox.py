@@ -20,7 +20,7 @@ MEMORY_MB = 4096
 FREE_DISK_MB = 20480
 UV_VERSION = "0.14.0"
 # A backstop in case this process dies; sandboxes are killed explicitly otherwise.
-LIFETIME_SECONDS = 3300
+LIFETIME_SECONDS = 3600
 CHECK_TIMEOUT = 2700
 # How long past its timeout a command may take to report back.
 STALL_SECONDS = 120

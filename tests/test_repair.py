@@ -75,6 +75,8 @@ def test_bad_calls_cost_steps_until_the_episode_ends(task):
             ("delete", {}),
             ("shell", {"cmd": "ls"}),
             ("search", {"query": "help"}),
+            *[("shell", {"command": "ls"})] * 3,
+            ("shell", {"cmd": "ls"}),
         ),
         task,
         Counter(),
@@ -82,7 +84,7 @@ def test_bad_calls_cost_steps_until_the_episode_ends(task):
     assert episode["reward"] == 0.0 and episode["steps"] == 4
     replies = [m["content"] for m in episode["transcript"] if m["role"] == "tool"]
     assert replies[0].startswith("Rejected") and "Invalid tool call" in replies[1]
-    assert replies[3].startswith("Search is not available in this episode.")
+    assert replies[3].startswith("Refused: the last step is kept for `submit`.")
     assert len(factory.created) == 1 and factory.created[0].killed
     with pytest.raises(RuntimeError):
         env.shell("ls")
@@ -153,7 +155,7 @@ def test_trying_a_recipe_reports_the_failure_and_earns_nothing(task):
     env.reset(task)
     observation = env.try_recipe({"extra": ["numpy"]})
     assert observation.text.startswith("install_failed (r)\nboom")
-    assert "must be `submit`" in observation.text
+    assert "kept for `submit`" in observation.text
     assert observation.reward == 0.0 and len(sandboxes.created) == 1
 
 
@@ -344,3 +346,65 @@ def test_raw_replies_and_finish_reasons_are_saved_without_addresses(tmp_path, ta
     )
     saved = json.loads((tmp_path / "raw.jsonl").read_text())["replies"][0]
     assert saved["finish_reason"] == "length" and saved["message"]["reasoning"] == "<email>"
+
+
+def test_the_last_step_is_kept_for_a_submission(task):
+    env = RepairEnv(Sandboxes(GRADE), max_steps=2)
+    env.reset(task)
+    env.shell("ls")
+    for refused in (env.shell("ls"), env.invalid("Reply with a tool call."), env.submit({"x": 1})):
+        assert "Refused" in refused.text and not refused.done and env.steps == 1
+    assert env.submit({}).reward == 1.0 and env.steps == 2
+
+
+def test_a_model_that_never_submits_still_finishes(task):
+    env = RepairEnv(Sandboxes(GRADE), max_steps=2)
+    env.reset(task)
+    observations = [env.shell("ls") for _ in range(5)]
+    assert [o.done for o in observations] == [False] * 4 + [True]
+
+
+def test_long_output_keeps_both_ends_and_says_what_is_missing():
+    text = "a" * 100 + "b" * 1000 + "c" * 300
+    clipped = check.clip(text, 400)
+    assert clipped.startswith("a" * 100) and clipped.endswith("c" * 300)
+    assert "1000 characters left out" in clipped and check.clip("short", 400) == "short"
+
+
+def test_recipe_tools_say_what_each_field_holds():
+    for tool in (agent.TRY, agent.SUBMIT):
+        fields = tool["function"]["parameters"]["properties"]["recipe"]["properties"]
+        assert set(fields) == {*check.RECIPE_LISTS, "python", "no_build_isolation"}
+        assert all(fields[name]["type"] == "array" for name in check.RECIPE_LISTS)
+
+
+def test_a_cut_off_reply_is_named_as_such(task):
+    replies = iter([{"content": None, "truncated": True}])
+
+    def model(messages, tools):
+        return next(replies, {"content": "done"})
+
+    episode = agent.run_episode(RepairEnv(Sandboxes(GRADE), max_steps=3), model, task, Counter())
+    assert episode["transcript"][1]["content"].startswith("Your reply was cut off")
+
+
+def test_every_client_asks_for_the_same_effort_and_cap():
+    sent = []
+
+    def handler(request):
+        sent.append(json.loads(request.content))
+        if "responses" in request.url.path:
+            return httpx.Response(200, json={"output": [], "usage": {}})
+        if "messages" in request.url.path:
+            return httpx.Response(200, json={"content": [], "usage": {}})
+        return httpx.Response(200, json={"choices": [{"message": {"content": "hi"}}]})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    user = [{"role": "user", "content": "x"}]
+    agent.HuggingFaceModel("org/model", client, token="t")(user, [agent.SHELL])
+    agent.OpenAIModel("gpt-6-luna", client, key="k")(user, [agent.SHELL])
+    agent.AnthropicModel("claude-haiku-5-5", client, key="k")(user, [agent.SHELL])
+    hf, openai, anthropic = sent
+    assert hf["reasoning_effort"] == openai["reasoning"]["effort"] == "medium"
+    assert anthropic["output_config"] == {"effort": "medium"}
+    assert hf["max_tokens"] == openai["max_output_tokens"] == anthropic["max_tokens"] == 8192

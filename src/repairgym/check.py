@@ -32,7 +32,7 @@ UV_ONLY_FAILURES = (
 CLONE_TIMEOUT = 300
 INSTALL_TIMEOUT = 900
 IMPORT_TIMEOUT = 300
-LOG_CHARS = 4000
+LOG_CHARS = 8000
 
 NOT_PACKAGES = {
     "test", "tests", "testing", "doc", "docs", "example", "examples", "script", "scripts",
@@ -95,6 +95,16 @@ REQUIREMENT = re.compile(
 APT_NAME = re.compile(r"^[a-z0-9][a-z0-9+.-]*[a-z0-9+]$")
 PYTHON_VERSION = re.compile(r"^3\.\d{1,2}$")
 RECIPE_LISTS = ("apt", "pre_install", "extra", "overrides", "build_constraints")
+
+
+def clip(text: str, limit: int) -> str:
+    """The start and the end of a long text, saying how much was left out between them."""
+    if len(text) <= limit:
+        return text
+    head = limit // 4
+    return (
+        f"{text[:head]}\n[... {len(text) - limit} characters left out ...]\n{text[head - limit :]}"
+    )
 
 
 def validate_recipe(recipe: dict) -> dict:
@@ -566,7 +576,7 @@ def check(spec: dict) -> dict:
     }
 
     def done(outcome: str, reason: str | None = None, log: str = "") -> dict:
-        return {**result, "outcome": outcome, "reason": reason, "log": log[-LOG_CHARS:]}
+        return {**result, "outcome": outcome, "reason": reason, "log": clip(log, LOG_CHARS)}
 
     result["commit"], log = clone(spec, repo)
     if not result["commit"]:
