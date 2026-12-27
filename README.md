@@ -203,7 +203,7 @@ them without a network. Nothing was run again for these grades.
 ### Repeated runs
 
 The tables above are one run per arm. Six models were then run three times each without search, on
-the same 50 tasks with the same instructions, 15 steps and grading, on 25 and 26 December 2026.
+the same 50 tasks with the same instructions, 15 steps and grading, on 25 to 27 December 2026.
 Each cell is the mean number of tasks repaired out of 50, with the lowest and highest run.
 
 ![Mean and range of repaired tasks over three runs](results/charts/repeats.svg)
@@ -212,27 +212,44 @@ Each cell is the mean number of tasks repaired out of 50, with the lowest and hi
 | --- | --- | --- | --- | --- |
 | GPT-6 Luna (OpenAI) | 28.3 (27 to 30) | 28.3 (27 to 30) | 16.0 (16 to 16) | 9.7 (9 to 10) |
 | Claude Haiku 5.5 (Anthropic) | 26.7 (26 to 27) | 26.7 (26 to 27) | 17.7 (17 to 18) | 11.3 (11 to 12) |
-| DeepSeek-V4.1-Flash (wafer, mxfp4) | 22.0 (18 to 24) | 22.0 (18 to 24) | 14.3 (13 to 15) | 9.0 (8 to 10) |
-| gpt-oss-120b (crusoe, bf16) | 13.3 (11 to 15) | 13.3 (11 to 15) | 6.0 (5 to 7) | 3.3 (3 to 4) |
-| MiniMax-M3.1-Flash (modelrun, fp4) | 10.7 (10 to 11) | 10.7 (10 to 11) | 6.3 (5 to 8) | 5.3 (4 to 7) |
+| DeepSeek-V4.1-Flash (wafer, mxfp4) | 22.3 (19 to 24) | 22.3 (19 to 24) | 14.3 (13 to 15) | 9.0 (8 to 10) |
+| MiniMax-M3.1-Flash (modelrun, fp4) | 19.3 (18 to 21) | 19.3 (18 to 21) | 12.7 (12 to 13) | 8.7 (8 to 9) |
+| gpt-oss-120b (crusoe, bf16) | 16.3 (16 to 17) | 16.0 (16 to 16) | 7.7 (7 to 9) | 3.7 (3 to 4) |
 | Qwen3-Coder-Next (parasail) | 9.3 (8 to 10) | 9.0 (8 to 10) | 4.0 (3 to 5) | 2.3 (2 to 3) |
 
-Two rows measure this harness as much as the model:
+MiniMax and gpt-oss were run again on 27 December after faults in this harness were fixed. Their
+first three runs are kept in [`results/superseded`](results/superseded) and are not counted:
 
-- **MiniMax** submitted a recipe in only 12 to 14 of 50 tasks. The harness rejected a numeric
-  `python` in its recipes (in 6, 26 and 24 episodes of the three runs; numbers are accepted from
-  now on), and it sent about 90 to 110 empty replies a run.
-- **gpt-oss** submitted in only 11 to 17 of 50 tasks, and sometimes wrote a recipe as plain text
-  instead of calling a tool.
+| Check passes, mean (range) | Before | After | Recipes submitted or graded, of 50 |
+| --- | --- | --- | --- |
+| MiniMax-M3.1-Flash | 10.7 (10 to 11) | 19.3 (18 to 21) | 12 to 14, then 23 to 26 |
+| gpt-oss-120b | 13.3 (11 to 15) | 16.3 (16 to 17) | 11 to 17, then 17 to 22 |
+
+- A numeric `python` such as `3.10` is now accepted. In the first MiniMax runs a `python` was
+  rejected in 5 to 26 episodes a run; in the new ones once, for the string `3.10.0`.
+- A recipe written as the last reply, in text and not as a tool call, is graded when the steps run
+  out. This gave gpt-oss 10 of its 150 new episodes and 4 of its passes. The rule is applied to
+  every model: in the other runs it found one DeepSeek recipe, which passed, and one Haiku recipe,
+  which failed although Haiku had written that it was not submitting. The DeepSeek reply is cut off
+  in the kept transcript, so a different recipe may have followed the one graded. Two other cut-off
+  DeepSeek replies show no recipe and could not be checked further.
+- **MiniMax still loses replies to the output cap.** 239 of its 1,807 replies (13%) came back
+  empty, every one stopped at 4,000 tokens with the reasoning using all of them. The cap was not
+  raised for one model. No other model has an empty reply in its transcripts. What MiniMax would
+  do with more room was not tested.
+
+The two sets of runs differ in more than these fixes (they are new samples, a day or two later), so
+not all of each change is due to them. The new raw replies and finish reasons are in
+[`raw.jsonl.gz`](results/repeats/raw.jsonl.gz); they were not saved for the other models.
 
 - **GPT-6 Luna and Claude Haiku 5.5 passed the check most often** (28.3 and 26.7, ranges
   touching). All their runs are above all three of DeepSeek's.
 - At "declared limits" and "imports" Haiku is ahead of Luna by under 2 tasks on average, a small
   gap on 50 tasks and three runs. All these figures fall well below "check passes": many passes
   moved a declared version or had no package to import.
-- The other three models are well behind. Among themselves the gaps are small, and at most levels
-  their ranges overlap.
-- A single run can be several tasks off: DeepSeek passed the check on 24, 24 and 18. Do not read a
+- MiniMax is close to DeepSeek and their ranges overlap at every level. gpt-oss is behind both, and
+  Qwen3-Coder-Next behind gpt-oss.
+- A single run can be several tasks off: DeepSeek passed the check on 24, 24 and 19. Do not read a
   ranking into differences of that size in the one-run tables above.
 - These are not the models of the first run, except DeepSeek, whose first run above is its run 1
   here. That run was interleaved with its search arm. GLM and Qwen3.5 were not repeated.
@@ -262,11 +279,11 @@ memory and on a second try out of install time, and is counted as failed althoug
 separate trial during the audit: that cell may be one low. MOFDiff's install is close to the
 sandbox's limits. Agents were also told of the false `quippy-ase` failure by `try_recipe`.
 
-Other fixes made while running: a numeric `python` no longer crashes the check, a dropped command
-stream no longer hangs an episode, and the checker is copied to a new path when a busy sandbox
-refuses the old one. The agent can read the checker in its own sandbox, and some did; the reward
-still comes from a fresh sandbox. Per run figures and costs:
-[`report.md`](results/repeats/report.md).
+Other fixes made while running (the DeepSeek, Qwen, Luna and Haiku runs predate some of them): a
+numeric `python` no longer crashes the check, a dropped command stream no longer hangs an episode,
+and the checker is copied to a new path when a busy sandbox refuses the old one. The agent can read
+the checker in its own sandbox, and some did; the reward still comes from a fresh sandbox. Per run
+figures and costs: [`report.md`](results/repeats/report.md).
 
 ## Use it as an environment
 

@@ -32,26 +32,26 @@
 <path d="M359.8 155v8M359.8 159H369.2M369.2 155v8" stroke="#191919" stroke-width="1" fill="none"/>
 <text x="680" y="163" fill="#191919" font-size="12">17.7/50</text>
 <text x="190" y="204" fill="#191919" font-size="12" text-anchor="end">DeepSeek-V4.1-Flash</text>
-<rect x="200" y="183" width="206.8" height="16" fill="#257de0"><title>DeepSeek-V4.1-Flash: 22.0 (18 to 24) of 50</title></rect>
-<path d="M369.2 187v8M369.2 191H425.6M425.6 187v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="195" fill="#191919" font-size="12">22.0/50</text>
+<rect x="200" y="183" width="209.9" height="16" fill="#257de0"><title>DeepSeek-V4.1-Flash: 22.3 (19 to 24) of 50</title></rect>
+<path d="M378.6 187v8M378.6 191H425.6M425.6 187v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="195" fill="#191919" font-size="12">22.3/50</text>
 <rect x="200" y="201" width="134.7" height="16" fill="#f47230"><title>DeepSeek-V4.1-Flash: 14.3 (13 to 15) of 50</title></rect>
 <path d="M322.2 205v8M322.2 209H341.0M341.0 205v8" stroke="#191919" stroke-width="1" fill="none"/>
 <text x="680" y="213" fill="#191919" font-size="12">14.3/50</text>
-<text x="190" y="254" fill="#191919" font-size="12" text-anchor="end">gpt-oss-120b</text>
-<rect x="200" y="233" width="125.3" height="16" fill="#257de0"><title>gpt-oss-120b: 13.3 (11 to 15) of 50</title></rect>
-<path d="M303.4 237v8M303.4 241H341.0M341.0 237v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="245" fill="#191919" font-size="12">13.3/50</text>
-<rect x="200" y="251" width="56.4" height="16" fill="#f47230"><title>gpt-oss-120b: 6.0 (5 to 7) of 50</title></rect>
-<path d="M247.0 255v8M247.0 259H265.8M265.8 255v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="263" fill="#191919" font-size="12">6.0/50</text>
-<text x="190" y="304" fill="#191919" font-size="12" text-anchor="end">MiniMax-M3.1-Flash</text>
-<rect x="200" y="283" width="100.3" height="16" fill="#257de0"><title>MiniMax-M3.1-Flash: 10.7 (10 to 11) of 50</title></rect>
-<path d="M294.0 287v8M294.0 291H303.4M303.4 287v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="295" fill="#191919" font-size="12">10.7/50</text>
-<rect x="200" y="301" width="59.5" height="16" fill="#f47230"><title>MiniMax-M3.1-Flash: 6.3 (5 to 8) of 50</title></rect>
-<path d="M247.0 305v8M247.0 309H275.2M275.2 305v8" stroke="#191919" stroke-width="1" fill="none"/>
-<text x="680" y="313" fill="#191919" font-size="12">6.3/50</text>
+<text x="190" y="254" fill="#191919" font-size="12" text-anchor="end">MiniMax-M3.1-Flash</text>
+<rect x="200" y="233" width="181.7" height="16" fill="#257de0"><title>MiniMax-M3.1-Flash: 19.3 (18 to 21) of 50</title></rect>
+<path d="M369.2 237v8M369.2 241H397.4M397.4 237v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="245" fill="#191919" font-size="12">19.3/50</text>
+<rect x="200" y="251" width="119.1" height="16" fill="#f47230"><title>MiniMax-M3.1-Flash: 12.7 (12 to 13) of 50</title></rect>
+<path d="M312.8 255v8M312.8 259H322.2M322.2 255v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="263" fill="#191919" font-size="12">12.7/50</text>
+<text x="190" y="304" fill="#191919" font-size="12" text-anchor="end">gpt-oss-120b</text>
+<rect x="200" y="283" width="153.5" height="16" fill="#257de0"><title>gpt-oss-120b: 16.3 (16 to 17) of 50</title></rect>
+<path d="M350.4 287v8M350.4 291H359.8M359.8 287v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="295" fill="#191919" font-size="12">16.3/50</text>
+<rect x="200" y="301" width="72.1" height="16" fill="#f47230"><title>gpt-oss-120b: 7.7 (7 to 9) of 50</title></rect>
+<path d="M265.8 305v8M265.8 309H284.6M284.6 305v8" stroke="#191919" stroke-width="1" fill="none"/>
+<text x="680" y="313" fill="#191919" font-size="12">7.7/50</text>
 <text x="190" y="354" fill="#191919" font-size="12" text-anchor="end">Qwen3-Coder-Next</text>
 <rect x="200" y="333" width="87.7" height="16" fill="#257de0"><title>Qwen3-Coder-Next: 9.3 (8 to 10) of 50</title></rect>
 <path d="M275.2 337v8M275.2 341H294.0M294.0 337v8" stroke="#191919" stroke-width="1" fill="none"/>

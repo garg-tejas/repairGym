@@ -7299,6 +7299,11 @@
    "url": "https://github.com/marian42/mesh_to_sdf",
    "verdict": "intended"
   },
+  "metaworld": {
+   "summary": "Collections of robotics environments geared towards benchmarking multi-task and meta reinforcement learning.",
+   "url": "https://github.com/Farama-Foundation/Metaworld/issues",
+   "verdict": "intended"
+  },
   "minecraft-launcher-lib": {
    "summary": "A library for creating a custom Minecraft launcher",
    "url": "https://minecraft-launcher-lib.readthedocs.io/en/stable/changelog.html",
@@ -7332,6 +7337,11 @@
   "mpmath": {
    "summary": "Python library for arbitrary-precision floating-point arithmetic",
    "url": "https://github.com/mpmath/mpmath/issues",
+   "verdict": "intended"
+  },
+  "mujoco-py": {
+   "summary": "",
+   "url": "https://github.com/openai/mujoco-py",
    "verdict": "intended"
   },
   "multidict": {
@@ -7923,6 +7933,11 @@
    "summary": "Ring attention implementation with flash attention.",
    "url": "https://github.com/zhuzilin/ring-flash-attention",
    "verdict": "intended"
+  },
+  "rlaif": {
+   "summary": "RLAIF tooling",
+   "url": null,
+   "verdict": "not intended"
   },
   "rsa": {
    "summary": "Pure-Python RSA implementation",

@@ -6,9 +6,9 @@ The same 50 tasks, without search. Tasks repaired, as the mean over complete run
 | --- | --- | --- | --- | --- | --- |
 | gpt-6-luna:openai | 3 | 28.3 (27 to 30) | 28.3 (27 to 30) | 16.0 (16 to 16) | 9.7 (9 to 10) |
 | claude-haiku-5-5:anthropic | 3 | 26.7 (26 to 27) | 26.7 (26 to 27) | 17.7 (17 to 18) | 11.3 (11 to 12) |
-| deepseek-ai/DeepSeek-V4.1-Flash:wafer | 3 | 22.0 (18 to 24) | 22.0 (18 to 24) | 14.3 (13 to 15) | 9.0 (8 to 10) |
-| openai/gpt-oss-120b:crusoe | 3 | 13.3 (11 to 15) | 13.3 (11 to 15) | 6.0 (5 to 7) | 3.3 (3 to 4) |
-| MiniMaxAI/MiniMax-M3.1-Flash:modelrun | 3 | 10.7 (10 to 11) | 10.7 (10 to 11) | 6.3 (5 to 8) | 5.3 (4 to 7) |
+| deepseek-ai/DeepSeek-V4.1-Flash:wafer | 3 | 22.3 (19 to 24) | 22.3 (19 to 24) | 14.3 (13 to 15) | 9.0 (8 to 10) |
+| MiniMaxAI/MiniMax-M3.1-Flash:modelrun | 3 | 19.3 (18 to 21) | 19.3 (18 to 21) | 12.7 (12 to 13) | 8.7 (8 to 9) |
+| openai/gpt-oss-120b:crusoe | 3 | 16.3 (16 to 17) | 16.0 (16 to 16) | 7.7 (7 to 9) | 3.7 (3 to 4) |
 | Qwen/Qwen3-Coder-Next:parasail | 3 | 9.3 (8 to 10) | 9.0 (8 to 10) | 4.0 (3 to 5) | 2.3 (2 to 3) |
 
 ## Each run
@@ -23,20 +23,20 @@ The same 50 tasks, without search. Tasks repaired, as the mean over complete run
 | claude-haiku-5-5:anthropic | 3 | 26 | 26 | 18 | 12 | $0.18 |
 | deepseek-ai/DeepSeek-V4.1-Flash:wafer | 1 | 24 | 24 | 15 | 10 | $0.18 |
 | deepseek-ai/DeepSeek-V4.1-Flash:wafer | 2 | 24 | 24 | 15 | 8 | $0.15 |
-| deepseek-ai/DeepSeek-V4.1-Flash:wafer | 3 | 18 | 18 | 13 | 9 | $0.17 |
-| openai/gpt-oss-120b:crusoe | 1 | 14 | 14 | 5 | 4 | $0.20 |
-| openai/gpt-oss-120b:crusoe | 2 | 15 | 15 | 6 | 3 | $0.20 |
-| openai/gpt-oss-120b:crusoe | 3 | 11 | 11 | 7 | 3 | $0.21 |
-| MiniMaxAI/MiniMax-M3.1-Flash:modelrun | 1 | 10 | 10 | 5 | 4 | $0.43 |
-| MiniMaxAI/MiniMax-M3.1-Flash:modelrun | 2 | 11 | 11 | 8 | 7 | $0.43 |
-| MiniMaxAI/MiniMax-M3.1-Flash:modelrun | 3 | 11 | 11 | 6 | 5 | $0.44 |
+| deepseek-ai/DeepSeek-V4.1-Flash:wafer | 3 | 19 | 19 | 13 | 9 | $0.17 |
+| MiniMaxAI/MiniMax-M3.1-Flash:modelrun | 1 | 18 | 18 | 12 | 8 | $0.46 |
+| MiniMaxAI/MiniMax-M3.1-Flash:modelrun | 2 | 19 | 19 | 13 | 9 | $0.41 |
+| MiniMaxAI/MiniMax-M3.1-Flash:modelrun | 3 | 21 | 21 | 13 | 9 | $0.39 |
+| openai/gpt-oss-120b:crusoe | 1 | 16 | 16 | 9 | 4 | $0.20 |
+| openai/gpt-oss-120b:crusoe | 2 | 16 | 16 | 7 | 3 | $0.20 |
+| openai/gpt-oss-120b:crusoe | 3 | 17 | 16 | 7 | 4 | $0.21 |
 | Qwen/Qwen3-Coder-Next:parasail | 1 | 10 | 10 | 5 | 2 | $0.32 |
 | Qwen/Qwen3-Coder-Next:parasail | 2 | 10 | 9 | 3 | 3 | $0.33 |
 | Qwen/Qwen3-Coder-Next:parasail | 3 | 8 | 8 | 4 | 2 | $0.32 |
 
 ## Spending
 
-Model $4.51 for the episodes in this directory, 47.6 hours of episodes, 343 failed attempts, kept in [`errors.jsonl`](errors.jsonl).
+Model $4.39 for the episodes in this directory, 48.2 hours of episodes, 227 failed attempts, kept in [`errors.jsonl`](errors.jsonl).
 
 ## Never scored
 
