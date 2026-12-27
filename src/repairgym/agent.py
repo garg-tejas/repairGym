@@ -17,7 +17,7 @@ from repairgym.env import Observation, RepairEnv
 from repairgym.web import request
 
 ENDPOINT = "https://router.huggingface.co/v1/chat/completions"
-MAX_REPLY_TOKENS = 4000
+MAX_REPLY_TOKENS = 8192
 OPENAI_ENDPOINT = "https://api.openai.com/v1/responses"
 ANTHROPIC_ENDPOINT = "https://api.anthropic.com/v1/messages"
 ANTHROPIC_VERSION = "2023-06-01"
@@ -167,7 +167,11 @@ class OpenAIModel:
             "prompt_tokens": usage.get("input_tokens"),
             "completion_tokens": usage.get("output_tokens"),
         }
-        return {"content": text, "tool_calls": calls, "output_items": output, "usage": spent}
+        status = body.get("status")
+        reason = (body.get("incomplete_details") or {}).get("reason") or status
+        raw = {"output": body["output"], "finish_reason": reason, "usage": usage}
+        reply = {"content": text, "tool_calls": calls, "output_items": output}
+        return reply | {"usage": spent, "raw": raw}
 
 
 def replayable(reply: dict) -> dict:
@@ -276,7 +280,9 @@ class AnthropicModel:
             "prompt_tokens": prompt,
             "completion_tokens": tokens[3],
         }
-        return {"content": text, "tool_calls": calls, "output_items": content, "usage": spent}
+        raw = {"content": body["content"], "finish_reason": body.get("stop_reason"), "usage": usage}
+        reply = {"content": text, "tool_calls": calls, "output_items": content}
+        return reply | {"usage": spent, "raw": raw}
 
 
 def _parseable(arguments: str) -> str:

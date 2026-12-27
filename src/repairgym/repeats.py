@@ -18,7 +18,8 @@ from repairgym import grading, records, report
 def episodes(base: Path, run_dir: Path) -> list[dict]:
     """Finished episodes without search of the repeated models, each with a run number."""
     later = [e for e in records.read(run_dir / "episodes.jsonl") if e["error"] is None]
-    models = {e["model"] for e in later}
+    # A model's first run can be the one in base, if the directory does not hold its own.
+    models = {e["model"] for e in later} - {e["model"] for e in later if e["run"] == 1}
     first = [
         e | {"run": 1}
         for e in records.read(base / "episodes.jsonl")
