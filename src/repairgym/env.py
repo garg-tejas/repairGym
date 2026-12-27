@@ -140,6 +140,11 @@ class RepairEnv:
             check.validate_recipe(recipe)
         except ValueError as error:
             return self._observe(f"Rejected: {error}")
+        return self.grade(recipe)
+
+    def grade(self, recipe: dict) -> Observation:
+        """Run a valid recipe in a fresh sandbox, which ends the episode. Costs no step."""
+        self.done = True
         self.close()
         with sandbox.opened(self.factory) as grader:
             result = sandbox.run_check(grader, self._spec(recipe))

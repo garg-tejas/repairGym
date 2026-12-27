@@ -73,8 +73,9 @@ class E2BSandbox:
             return error.exit_code, error.stdout + error.stderr
         except TimeoutException:
             # E2B raises this for a lost or slow connection too. Only a command that had its
-            # time ran out of it; anything else is a fault of the sandbox, not a result.
-            if time.monotonic() - started < timeout:
+            # time ran out of it; anything sooner, or a stream the watchdog had to cut, is a
+            # fault of the sandbox, not a result.
+            if not timeout <= time.monotonic() - started < timeout + STALL_SECONDS:
                 raise
             return 124, f"command exceeded {timeout} seconds"
         finally:

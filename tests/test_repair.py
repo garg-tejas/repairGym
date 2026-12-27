@@ -179,7 +179,9 @@ def test_the_model_client_sends_an_openai_style_request():
 
     client = httpx.Client(transport=httpx.MockTransport(handler))
     model = agent.HuggingFaceModel("org/model", client, token="token")
-    assert model([], [agent.SHELL]) == {"content": "hi", "usage": {}}
+    reply = model([], [agent.SHELL])
+    assert reply.pop("raw") == {"message": {"content": "hi"}, "finish_reason": None, "usage": {}}
+    assert reply == {"content": "hi", "usage": {}}
 
 
 def test_runs_are_kept_apart_and_stop_without_credit(tmp_path, task):
@@ -305,3 +307,40 @@ def test_a_lost_connection_is_not_reported_as_a_time_limit():
         box.run("true", 60)
     # Once the command has had its time, it is a time limit.
     assert box.run("true", 0)[0] == 124
+
+
+def test_a_recipe_in_plain_text_is_found():
+    text = 'Recipe:\n```json\n{"python": 3.10, "overrides": ["numpy<2"]}\n```'
+    assert agent.plain_text_recipe(text) == {"python": "3.10", "overrides": ["numpy<2"]}
+    wrapped = '{"submit": {"recipe": {"python": "3.9"}}}'
+    assert agent.plain_text_recipe(wrapped) == {"python": "3.9"}
+    assert agent.plain_text_recipe("I cannot fix it. {} {'a': 1} {\"a\": 1}") is None
+
+
+def test_a_last_reply_in_plain_text_is_graded_when_the_steps_run_out(task):
+    env = RepairEnv(Sandboxes(GRADE), max_steps=1)
+
+    def model(messages, tools):
+        return {"content": '{"recipe": {"extra": ["einops"]}}'}
+
+    record = agent.run_episode(env, model, task, Counter())
+    assert record["from_text"] and record["recipe"] == {"extra": ["einops"]}
+    assert record["grade"]["outcome"] == "imports" and record["steps"] == 1
+
+
+def test_raw_replies_and_finish_reasons_are_saved_without_addresses(tmp_path, task):
+    def model(messages, tools):
+        raw = {"finish_reason": "length", "message": {"content": None, "reasoning": "a@b.org"}}
+        return {"content": None, "raw": raw}
+
+    path = tmp_path / "episodes.jsonl"
+    agent.run_repairs(
+        [task],
+        [(model, "m", False)],
+        path,
+        lambda search: RepairEnv(Sandboxes(GRADE), max_steps=1),
+        agent.Budget(1, 1, 1),
+        log=lambda line: None,
+    )
+    saved = json.loads((tmp_path / "raw.jsonl").read_text())["replies"][0]
+    assert saved["finish_reason"] == "length" and saved["message"]["reasoning"] == "<email>"

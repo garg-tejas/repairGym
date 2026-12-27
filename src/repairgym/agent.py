@@ -12,7 +12,7 @@ from pathlib import Path
 
 import httpx
 
-from repairgym import records, sandbox
+from repairgym import check, records, sandbox
 from repairgym.env import Observation, RepairEnv
 from repairgym.web import request
 
@@ -93,7 +93,10 @@ class HuggingFaceModel:
                 f"model request failed: {response.status_code} {response.text[:300]}"
             )
         body = response.json()
-        return body["choices"][0]["message"] | {"usage": body.get("usage") or {}}
+        choice = body["choices"][0]
+        raw = {"message": choice["message"], "finish_reason": choice.get("finish_reason")}
+        usage = body.get("usage") or {}
+        return choice["message"] | {"usage": usage, "raw": raw | {"usage": usage}}
 
 
 class OpenAIModel:
@@ -299,6 +302,15 @@ def redacted(text: str) -> str:
     return EMAIL.sub("<email>", text)
 
 
+def redacted_all(value):
+    """redacted, over every string in a JSON value."""
+    if isinstance(value, dict):
+        return {key: redacted_all(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [redacted_all(item) for item in value]
+    return redacted(value) if isinstance(value, str) else value
+
+
 def transcript(messages: list[dict]) -> list[dict]:
     """A compact record: each tool call and the start of what came back."""
     kept = []
@@ -339,16 +351,47 @@ def act(env: RepairEnv, name: str, arguments: str) -> Observation:
     return method(value)
 
 
-def run_episode(env: RepairEnv, model: Model, task: dict, usage: Counter) -> dict:
-    """Play one episode. Spending is added to usage as it happens, so a crash still counts it."""
+def plain_text_recipe(text: str) -> dict | None:
+    """The last recipe written out as JSON in a reply, bare or under "recipe" or "submit"."""
+    decoder, found, start = json.JSONDecoder(parse_float=str), None, text.find("{")
+    while start >= 0:
+        try:
+            value, end = decoder.raw_decode(text, start)
+        except json.JSONDecodeError:
+            start = text.find("{", start + 1)
+            continue
+        start = text.find("{", end)
+        wrapped = False
+        for key in ("submit", "recipe"):
+            if isinstance(value.get(key), dict):
+                value, wrapped = value[key], True
+        try:
+            # An empty object is a recipe only where it is called one.
+            if wrapped or value:
+                found = check.validate_recipe(value)
+        except ValueError:
+            pass
+    return found
+
+
+def run_episode(
+    env: RepairEnv, model: Model, task: dict, usage: Counter, replies: list | None = None
+) -> dict:
+    """Play one episode. Spending is added to usage as it happens, so a crash still counts it.
+
+    Each reply is added to replies as the API sent it. If the steps run out with nothing
+    submitted and the model's last reply was a recipe in plain text, that recipe is graded.
+    """
     observation = env.reset(task)
     tools = [SHELL, *([SEARCH] if env.search_client else []), TRY, SUBMIT]
     messages = [{"role": "user", "content": observation.text}]
-    recipe = None
+    recipe, written = None, None
+    replies = [] if replies is None else replies
     try:
         while not observation.done:
             reply = model(messages, tools)
             spent = reply.pop("usage", {})
+            replies.append(reply.pop("raw", None) or reply | {"usage": spent})
             usage["model_calls"] += 1
             usage["usd_model"] += spent.get("cost") or 0
             usage["prompt_tokens"] += spent.get("prompt_tokens") or 0
@@ -356,6 +399,7 @@ def run_episode(env: RepairEnv, model: Model, task: dict, usage: Counter) -> dic
             message = replayable(reply)
             messages.append(message)
             calls = message.get("tool_calls", [])
+            written = None if calls else plain_text_recipe(message["content"])
             if not calls:
                 observation = env.invalid("Reply with a tool call.")
                 messages.append({"role": "user", "content": observation.text})
@@ -369,10 +413,13 @@ def run_episode(env: RepairEnv, model: Model, task: dict, usage: Counter) -> dic
                 messages.append(
                     {"role": "tool", "tool_call_id": call["id"], "content": observation.text}
                 )
+        from_text = observation.result is None and written is not None
+        if from_text:
+            recipe, observation = written, env.grade(written)
     finally:
         usage["searches"] += env.searches
         env.close()
-    return {
+    return ({"from_text": True} if from_text else {}) | {
         "reward": observation.reward,
         "steps": env.steps,
         "recipe": recipe,
@@ -439,15 +486,18 @@ def run_repairs(
         record = {"repo_url": task["repo_url"], "model": name, "search": search}
         if run is not None:
             record["run"] = run
-        usage, started = Counter(), time.monotonic()
+        usage, started, replies = Counter(), time.monotonic(), []
         try:
-            record |= run_episode(make_env(search), model, task, usage) | {"error": None}
+            record |= run_episode(make_env(search), model, task, usage, replies) | {"error": None}
         except Exception as error:
             record |= {"reward": 0.0, "error": f"{type(error).__name__}: {error}"}
             if isinstance(error, OutOfCredit):
                 no_credit.append("the model account is out of credit")
         record |= {"usage": dict(usage), "seconds": round(time.monotonic() - started, 1)}
         records.append(episodes_path, record)
+        key = {k: record.get(k) for k in ("repo_url", "model", "search", "run", "error")}
+        raw = key | {"replies": redacted_all(replies)}
+        records.append(episodes_path.with_name("raw.jsonl"), raw)
         log(
             f"{name} search={search} {record['repo_url']}: "
             f"{record['error'] or record['reward']} steps={record.get('steps')} "
