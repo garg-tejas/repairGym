@@ -66,7 +66,7 @@ def test_constraints_are_read_without_running_setup_py(tmp_path):
 
 def test_committed_grades_and_site_match_the_result_files(tmp_path):
     """The published numbers can be rebuilt offline from what is committed."""
-    for name in ("tasks.jsonl", "episodes.jsonl", "evidence.json"):
+    for name in ("tasks.jsonl", "evidence.json"):
         (tmp_path / name).write_text((RUN / name).read_text())
     again = RUN.parent / "repeats"
     repeated = tmp_path / "repeats"
