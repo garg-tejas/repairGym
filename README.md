@@ -117,10 +117,8 @@ Failures that need a source change cannot be repaired.
 
 ### Repair results
 
-Three small models served through
-[Hugging Face Inference Providers](https://huggingface.co/docs/inference-providers), each with and
-without search, on the same 50 tasks, 15 steps and at most 2 searches per episode. One run per task
-and arm, on 25 December 2026.
+Seven models were each run three times without search, on the same 50 tasks with 15 steps per
+episode and the same grading, on 27 December 2026.
 
 Tasks: of the 122 failures in the audits above, 28 were left out beforehand because no recipe could
 fix them (11 with an install file that cannot be parsed, 6 with missing files or broken packaging
@@ -130,80 +128,29 @@ drawn at random and all of them still failed without a recipe
 ([`selection.json`](results/repair/selection.json)). The rules are
 [`tasks.py`](src/repairgym/tasks.py).
 
-![Repaired tasks out of 50 for each model, with and without search](results/charts/repair.svg)
-
-| Model (provider) | Search | Repaired (95% Wilson) | ...package imports | ...no exact pin changed |
-| --- | --- | --- | --- | --- |
-| [DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) (wafer) | no | 24/50 (35 to 61%) | 14 | 16 |
-| | yes | 23/50 (33 to 60%) | 14 | 18 |
-| [GLM-5.3-Flash](https://huggingface.co/zai-org/GLM-5.3-Flash) (wafer) | no | 21/50 (29 to 56%) | 10 | 15 |
-| | yes | 22/50 (31 to 58%) | 13 | 17 |
-| [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) (primeintellect) | no | 8/50 (8 to 29%) | 6 | 4 |
-| | yes | 11/50 (13 to 35%) | 7 | 6 |
-
-- **Search made no measurable difference.** Paired by task, the arm with search alone repaired 1,
-  3 and 7 tasks, and the arm without it alone 2, 2 and 4. DeepSeek and GLM rarely chose to search
-  (on 7 and 2 of 50 tasks), so for them this is hardly a test of search at all. Qwen searched on 35.
-- At least one of the six arms repaired 25 of the 50 tasks. A repair that no arm found is not
-  proof that none exists.
-- Running out of steps without submitting was common (126 of 300 episodes), so these are results
-  for a 15 step budget. In 16 unrewarded episodes `try_recipe` had reported a pass at some point,
-  not counting the 4 reversed below.
-- **Passing is not the same as working.** In the first grading, two repositories passed only by
-  installing the wrong project: [`clip`](https://pypi.org/project/clip/) on PyPI is a clipboard
-  manager, not OpenAI CLIP, and [`pymo`](https://pypi.org/project/pymo/) is MongoDB
-  instrumentation, not a motion capture library. The check was then changed to catch this and all
-  113 passing episodes were graded again in fresh sandboxes: 4 no longer pass, the other 109 do.
-  The numbers here are after that. The audits above used the earlier check; of their passing
-  repositories only one declares a listed name, and it takes it from GitHub.
-- Many other repairs move off a pinned version, sometimes far (PyTorch 1.x to 2.x, for example).
-  The last column counts repairs where no `==` pin in the installed files was changed, which
-  includes repositories that pin nothing. Neither column shows that the code still produces the
-  paper's results: no experiment was run.
-- The agent's instructions, step budget and `try_recipe` tool were settled on the first three
-  tasks, which are among the 50.
-
-Full table: [`report.md`](results/repair/report.md). Every episode with its recipe, installed
-versions and a shortened transcript: [`episodes.jsonl`](results/repair/episodes.jsonl). The run cost
-about $1.7 in model calls (as reported by the router) and 69 searches.
-
-### Stricter grades
-
-"Repaired" above means that the standard check passed. A pass can still move a version the authors
-pinned, or import nothing at all. The 109 recorded passing episodes were therefore graded again,
-offline, at three further levels. Each level includes the ones before it:
+A passing repair means that the standard check passed. It can still move a version the authors
+pinned, or import nothing at all, so passing repairs are also graded offline at three further
+levels. Each level includes the ones before it:
 
 - **identity**: every declared or added dependency taken from an index was reviewed as the project
   the repository means, not only as a name that matches. PyPI's description of each is in
-  [`evidence.json`](results/repair/evidence.json).
+  [`evidence.json`](results/repeats/evidence.json).
 - **declared limits**: every version limit in the installed files still holds, exact pins and ranges
   alike. CUDA labels such as `+cu121` are ignored, since the check installs CPU builds. A pin to a
   release that does not exist may move within its minor version.
 - **imports**: the repository has a package of its own and it imports.
 
-Tasks repaired out of 50. The first column is the number published above, unchanged.
+A repair that stops early is not shown to be wrong: moving a version may have been the only way to
+install, and that is not tested. No level shows that the code still produces the paper's results:
+no experiment was run.
 
-| Model | Search | Check passes | + identity | + declared limits | + imports |
-| --- | --- | --- | --- | --- | --- |
-| DeepSeek-V4.1-Flash | no | 24 | 24 | 15 | 10 |
-| | yes | 23 | 23 | 18 | 11 |
-| GLM-5.3-Flash | no | 21 | 21 | 15 | 8 |
-| | yes | 22 | 22 | 16 | 10 |
-| Qwen3.5-9B | no | 8 | 8 | 3 | 3 |
-| | yes | 11 | 11 | 5 | 5 |
-| any of the six | | 25 | 25 | 20 | 12 |
+Passing recipes reviewed by hand showed that two passed only by installing an unrelated PyPI project
+with the same name ([`clip`](https://pypi.org/project/clip/), a clipboard manager, for OpenAI CLIP,
+and [`pymo`](https://pypi.org/project/pymo/), MongoDB instrumentation, for a motion capture
+library), which is why the check guards against it. The audits above used an earlier check; of their
+passing repositories only one declares a listed name, and it takes it from GitHub.
 
-The identity review removed nothing: the two name-only matches found earlier were already failed by
-the check. The drop comes from moved versions and from repositories with no package to import. A
-repair that stops early is not shown to be wrong: moving a version may have been the only way to
-install, and that is not tested here. Intervals and the reason for every episode that moved a
-version: [`strict.md`](results/repair/strict.md). `repairgym grade --dir results/repair` rebuilds
-them without a network. Nothing was run again for these grades.
-
-### Repeated runs
-
-The tables above are one run per arm. Seven models were then run three times each without search,
-on the same 50 tasks with 15 steps and the same grading, on 27 December 2026. Each cell is the mean number of tasks repaired out of 50, with the lowest and highest run.
+Each cell is the mean number of tasks repaired out of 50, with the lowest and highest run.
 
 ![Mean and range of repaired tasks over three runs](results/charts/repeats.svg)
 

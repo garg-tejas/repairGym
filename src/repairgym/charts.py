@@ -110,23 +110,6 @@ def install_chart(results: Path) -> str:
     )
 
 
-def repair_chart(results: Path) -> str:
-    tasks = records.read(results / "repair" / "tasks.jsonl")
-    episodes = records.read(results / "repair" / "episodes.jsonl")
-    counts = report.repaired_by_arm(tasks, episodes)
-    models = sorted({model for model, _ in counts}, key=lambda m: -sum(counts[m, False]))
-    groups = [
-        (model.split("/")[-1].split(":")[0], [counts[model, False], counts[model, True]])
-        for model in models
-    ]
-    return bar_chart(
-        "Failed installs repaired, by model",
-        "Same 50 tasks, 15 steps, one run each. Passing the check does not mean experiments run.",
-        groups,
-        ["without search", "with search"],
-    )
-
-
 def repeats_chart(results: Path) -> str:
     base, run_dir = results / "repair", results / "repeats"
     rows = repeats.summary(
@@ -155,6 +138,5 @@ def repeats_chart(results: Path) -> str:
 def write(results: Path, out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / "install.svg").write_text(install_chart(results))
-    (out / "repair.svg").write_text(repair_chart(results))
     if (results / "repeats" / "evidence.json").exists():
         (out / "repeats.svg").write_text(repeats_chart(results))

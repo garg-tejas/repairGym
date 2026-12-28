@@ -68,9 +68,6 @@ def test_committed_grades_and_site_match_the_result_files(tmp_path):
     """The published numbers can be rebuilt offline from what is committed."""
     for name in ("tasks.jsonl", "episodes.jsonl", "evidence.json"):
         (tmp_path / name).write_text((RUN / name).read_text())
-    grading.grade_run(tmp_path)
-    for name in ("strict.jsonl", "strict.md"):
-        assert (tmp_path / name).read_text() == (RUN / name).read_text()
     again = RUN.parent / "repeats"
     repeated = tmp_path / "repeats"
     repeated.mkdir()

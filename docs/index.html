@@ -53,9 +53,6 @@ function table(header, rows) {
 
 function overview() {
   const total = data.tasks.length;
-  const score = (arm) => data.levels.map((_, level) => data.tasks.filter((task) =>
-    task.attempts.some((a) => !a.run && a.model === arm[0] && a.search === arm[1] && rank(a.level) >= level)
-  ).length + "/" + total);
   const list = el("div", {});
   const filter = el("select", { "aria-label": "Filter tasks" },
     el("option", { value: "all" }, "all tasks"),
@@ -81,15 +78,11 @@ function overview() {
     el("p", {}, "LLM agents propose an install recipe for a repository that fails to install or import. " +
       "The check runs in a fresh sandbox. Passing it does not show that any experiment runs. "),
     el("p", {}, safeLink("https://github.com/garg-tejas/repairGym", "Code, method and full traces")),
-    el("h2", {}, "Tasks repaired, by grade"),
-    el("p", { class: "muted" }, "Each column includes the ones to its left. The first is the published reward. " +
-      "Declared limits holding means no version the authors declared was moved."),
-    table(["Model", "Search", ...data.levels.map((l) => labels[l])],
-      data.arms.map((arm) => [model(arm[0]), arm[1] ? "yes" : "no", ...score(arm)])),
     data.repeats.length ? [
-      el("h2", {}, "Repeated runs without search"),
-      el("p", { class: "muted" }, "Tasks repaired out of " + total + ": mean over complete runs, with the " +
-        "lowest and highest run. The table above is one run per row. Small gaps are within run-to-run variation." +
+      el("h2", {}, "Tasks repaired, by grade"),
+      el("p", { class: "muted" }, "Tasks repaired out of " + total + " without search: mean over complete runs, " +
+        "with the lowest and highest run. Each column includes the ones to its left. The first is the published " +
+        "reward. Declared limits holding means no version the authors declared was moved." +
         (data.unscored ? " Tasks never scored in a run, counted as not repaired: " + data.unscored + "." : "")),
       table(["Model", "Runs", ...data.levels.map((l) => labels[l])],
         data.repeats.map((row) => [model(row.model), String(row.runs), ...row.scores])),
@@ -103,8 +96,7 @@ function overview() {
 function attempt(a) {
   const grade = a.level ? labels[a.level] : a.outcome ? "failed: " + a.outcome : "nothing submitted";
   return el("details", {},
-    el("summary", {}, model(a.model) + ", " + (a.search ? "with" : "without") + " search" +
-      (a.run ? ", repeat run " + a.run : "") + ": " + grade),
+    el("summary", {}, model(a.model) + ", run " + a.run + ": " + grade),
     a.why ? el("p", {}, "Stops here: " + a.why) : null,
     a.recipe ? [el("h4", {}, "Submitted recipe"), el("pre", {}, JSON.stringify(a.recipe, null, 2))] : null,
     Object.keys(a.versions).length ? [el("h4", {}, "Declared dependencies as installed"),

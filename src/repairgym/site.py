@@ -9,7 +9,7 @@ import json
 import re
 from pathlib import Path
 
-from repairgym import records, repeats, report
+from repairgym import records, repeats
 from repairgym.agent import redacted
 from repairgym.grading import LEVELS
 
@@ -42,8 +42,8 @@ def steps(transcript: list[dict]) -> list[dict]:
 
 def attempt(episode: dict, strict: dict) -> dict:
     grade = episode.get("grade")
-    repeat = {"run": episode["run"]} if "run" in episode else {}
-    return repeat | {
+    return {
+        "run": episode["run"],
         "model": episode["model"],
         "search": episode["search"],
         "level": strict.get("level"),
@@ -59,30 +59,17 @@ def attempt(episode: dict, strict: dict) -> dict:
 
 def payload(run_dir: Path, repeat_dir: Path | None = None) -> dict:
     tasks = records.read(run_dir / "tasks.jsonl")
-    episodes = records.read(run_dir / "episodes.jsonl")
-    grades = {
-        (g["repo_url"], g["model"], g["search"]): g for g in records.read(run_dir / "strict.jsonl")
-    }
-    finished, arms, common = report.finished_episodes(tasks, episodes)
     attempts = {}
-    for key, episode in sorted(finished.items()):
-        attempts.setdefault(key[0], []).append(attempt(episode, grades.get(key, {})))
     repeated = []
     if repeat_dir and (repeat_dir / "evidence.json").exists():
         again, strict = repeats.graded(run_dir, repeat_dir)
         repeated = repeats.summary(tasks, again, strict, repeats.unscored(repeat_dir))
         later = {(g["repo_url"], g["model"], g["run"]): g for g in strict}
         for episode in sorted(again, key=lambda e: (e["repo_url"], e["model"], e["run"])):
-            # The first run of an already measured model is listed among the arms above.
-            if (episode["repo_url"], episode["model"], episode["search"]) in finished and (
-                episode["run"] == 1 and (episode["model"], False) in arms
-            ):
-                continue
             key = (episode["repo_url"], episode["model"], episode["run"])
             attempts.setdefault(key[0], []).append(attempt(episode, later.get(key, {})))
     return {
         "levels": LEVELS,
-        "arms": arms,
         "unscored": len(repeats.unscored(repeat_dir)) if repeated else 0,
         "repeats": [
             {
@@ -104,7 +91,6 @@ def payload(run_dir: Path, repeat_dir: Path | None = None) -> dict:
                 "attempts": attempts.get(task["repo_url"], []),
             }
             for task in tasks
-            if task["repo_url"] in common
         ],
     }
 
