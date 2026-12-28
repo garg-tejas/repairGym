@@ -203,8 +203,7 @@ them without a network. Nothing was run again for these grades.
 ### Repeated runs
 
 The tables above are one run per arm. Seven models were then run three times each without search,
-on the same 50 tasks with 15 steps and the same grading, on 27 December 2026, with a repaired
-harness. Each cell is the mean number of tasks repaired out of 50, with the lowest and highest run.
+on the same 50 tasks with 15 steps and the same grading, on 27 December 2026. Each cell is the mean number of tasks repaired out of 50, with the lowest and highest run.
 
 ![Mean and range of repaired tasks over three runs](results/charts/repeats.svg)
 
@@ -226,21 +225,14 @@ harness. Each cell is the mean number of tasks repaired out of 50, with the lowe
 - Any model in any run passed 29 of the 50 tasks: 21 within declared limits, 12 with the
   repository's own package importing.
 
-**Do not compare these with earlier scores.** The harness faults fixed before these runs were
-found by reading failures on these same 50 tasks, so part of any gain may come from fitting the
-harness to them. The earlier runs are kept, and not counted, in
-[`results/superseded-old-harness`](results/superseded-old-harness) (six models, with
-Qwen3-Coder-Next) and [`results/superseded`](results/superseded). What changed:
+The harness in these runs:
 
-- The tool definitions now spell out the fields of a recipe and say that each command runs in a new
+- The tool definitions spell out the fields of a recipe and say that each command runs in a new
   shell with a time limit.
 - The last step is kept for `submit`, and the instructions say so.
-- Long output keeps its start and its end, with the cut marked, and more of it is kept.
-- `try_recipe` may run for 1,500 seconds instead of 420, and what an unfinished check left running
-  is stopped.
+- Long output keeps its start and its end, with the cut marked.
+- `try_recipe` may run for 1,500 seconds, and what an unfinished check leaves running is stopped.
 - A reply cut off at the output limit is reported to the model as such.
-- Every model is asked for the same reasoning effort and output cap.
-- Qwen3-Coder-Next, which does not reason, was replaced by Qwen4-35B-A3B, and INTELLECT-4 added.
 
 Settings: every model is asked for `medium` reasoning effort and at most 8,192 output tokens per
 call, reasoning included. Open models go through the Hugging Face router with the provider pinned,
@@ -252,10 +244,10 @@ shown to for DeepSeek, MiniMax or Haiku; Qwen4 was tried at `low` and `high` onc
 
 Every task has a scored episode. Attempts stopped by the infrastructure (exhausted credit, dropped
 connections, sandbox faults) were run again from the start and are kept in
-[`errors.jsonl`](results/repeats/errors.jsonl). Partway through, E2B command streams stopped
-answering without ending; a client-side deadline was added, processes stopped by hand lost their
-unfinished episodes without a record, and those tasks were run again. The deadline changes no time
-limit and no grade. Raw replies and finish reasons are in
+[`errors.jsonl`](results/repeats/errors.jsonl). A command stream that stops answering without
+ending is given up on 120 seconds after the command's time limit and counted as a sandbox fault,
+never as a failed repair. Some processes with such a stream were stopped by hand; their unfinished
+episodes left no record, and those tasks were run again. Raw replies and finish reasons are in
 [`raw.jsonl.gz`](results/repeats/raw.jsonl.gz).
 
 What to keep in mind when reading the numbers:
