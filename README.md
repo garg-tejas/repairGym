@@ -43,8 +43,8 @@ Full tables with all intervals: [`results/comparison.md`](results/comparison.md)
 - **Failures against pip.** A random sample of failed installs was repeated with `pip` instead of
   `uv`: all 22 that are still in the data failed with pip as well
   ([`results/pip_check.jsonl`](results/pip_check.jsonl)). The reasons are not always identical.
-- **Repository matches.** I read the READMEs of 40 matches found by search, 10 per group: 32 were
-  the authors' own code. The rest were third-party implementations, project pages, or repositories
+- **Repository matches.** In a check of 40 matches found by search, 10 per group, 32 were the
+  authors' own code. The rest were third-party implementations, project pages, or repositories
   that only cite the paper ([`results/match_check.jsonl`](results/match_check.jsonl)). That is why
   the author-linked rows are shown.
 - **Rules were adjusted while looking at these data.** Faults in the checker that produced false
@@ -140,14 +140,15 @@ levels. Each level includes the ones before it:
 - **declared limits**: every version limit in the installed files still holds, exact pins and ranges
   alike. CUDA labels such as `+cu121` are ignored, since the check installs CPU builds. A pin to a
   release that does not exist may move within its minor version.
-- **imports**: the repository has a package of its own and it imports.
+- **imports**: the repository has a package of its own and it imports. Every repair in these runs
+  that stops just short of this level is of a repository with no package of its own.
 
 A repair that stops early is not shown to be wrong: moving a version may have been the only way to
 install, and that is not tested. No level shows that the code still produces the paper's results:
 no experiment was run.
 
-Passing recipes reviewed by hand showed that two passed only by installing an unrelated PyPI project
-with the same name ([`clip`](https://pypi.org/project/clip/), a clipboard manager, for OpenAI CLIP,
+Two repositories passed an early version of the check only because an unrelated PyPI project with the
+same name was installed ([`clip`](https://pypi.org/project/clip/), a clipboard manager, for OpenAI CLIP,
 and [`pymo`](https://pypi.org/project/pymo/), MongoDB instrumentation, for a motion capture
 library), which is why the check guards against it. The audits above used an earlier check; of their
 passing repositories only one declares a listed name, and it takes it from GitHub.
@@ -195,7 +196,7 @@ Every task has a scored episode. Attempts stopped by the infrastructure (exhaust
 connections, sandbox faults) were run again from the start and are kept in
 [`errors.jsonl`](results/repeats/errors.jsonl). A command stream that stops answering without
 ending is given up on 120 seconds after the command's time limit and counted as a sandbox fault,
-never as a failed repair. Some processes with such a stream were stopped by hand; their unfinished
+never as a failed repair. Some processes with such a stream were killed from outside; their unfinished
 episodes left no record, and those tasks were run again. Raw replies and finish reasons are in
 [`raw.jsonl.gz`](results/repeats/raw.jsonl.gz).
 
