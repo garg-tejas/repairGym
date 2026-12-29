@@ -153,7 +153,8 @@ and [`pymo`](https://pypi.org/project/pymo/), MongoDB instrumentation, for a mot
 library), which is why the check guards against it. The audits above used an earlier check; of their
 passing repositories only one declares a listed name, and it takes it from GitHub.
 
-Each cell is the mean number of tasks repaired out of 50, with the lowest and highest run.
+Each cell is the mean number of tasks repaired out of 50, with the lowest and highest run. The
+rows marked "no model" are fixed scripts, run once, described below the table.
 
 ![Mean and range of repaired tasks over three runs](results/charts/repeats.svg)
 
@@ -166,6 +167,12 @@ Each cell is the mean number of tasks repaired out of 50, with the lowest and hi
 | INTELLECT-4 (primeintellect, mxfp8) | 23.3 (22 to 25) | 23.3 (22 to 25) | 16.7 (16 to 18) | 9.7 (9 to 11) |
 | Qwen4-35B-A3B (coreweave, bf16) | 23.3 (22 to 24) | 23.3 (22 to 24) | 15.7 (15 to 16) | 8.3 (7 to 9) |
 | gpt-oss-120b (crusoe, bf16) | 18.0 (17 to 19) | 18.0 (17 to 19) | 6.3 (5 to 8) | 3.3 (3 to 4) |
+| No model: `no-limits` | 13 | 13 | 0 | 0 |
+| No model: `no-exact-pins` | 11 | 11 | 0 | 0 |
+| No model: `commit-date` | 3 | 3 | 3 | 3 |
+| No model: `paper-date` | 3 | 3 | 3 | 1 |
+| No model: `as-is` | 0 | 0 | 0 | 0 |
+| No model: any of the five | 16 | 16 | 5 | 3 |
 
 - **GPT-6 Luna passed the check most often**, with Claude Haiku 5.5 and DeepSeek within two tasks
   of it. On "declared limits" and "imports" Haiku is highest, Luna and DeepSeek within one task.
@@ -174,6 +181,33 @@ Each cell is the mean number of tasks repaired out of 50, with the lowest and hi
   a declared version.
 - Any model in any run passed 29 of the 50 tasks: 21 within declared limits, 12 with the
   repository's own package importing.
+
+#### Without a model
+
+How much of this needs a model? [`baselines.py`](src/repairgym/baselines.py) gives each task one
+recipe by a fixed rule, graded like a submitted one, with the same time limits, in December 2026.
+The recipes were written to [`plan.jsonl`](results/baselines/plan.jsonl) before any was run.
+
+- `as-is`: no change. A control, since the tasks were chosen for failing this way.
+- `no-exact-pins`: every `==` pin on a declared dependency removed, other limits kept.
+- `no-limits`: every version limit on a declared dependency removed.
+- `commit-date` and `paper-date`: nothing uploaded after the task's commit, or after the paper
+  appeared on arXiv; Python from the repository's pin, else the newest that was a year old then.
+
+No script passes the check as often as any model: the best, `no-limits`, passes 13 tasks against
+18.0 for gpt-oss and 28.3 for Luna. It does so by giving up the authors' versions, and none of its
+passes keeps the declared limits. The dated scripts keep them but pass only 3; on "imports",
+`commit-date` (3) is level with gpt-oss's lowest run. Every task a script passed was also passed by
+some model, at every level. Models in any run passed 13 tasks that no script did, and 16 within the
+declared limits.
+
+This is a floor, not the best a script can do. `--exclude-newer` also ignores files with no upload
+date, and the PyTorch index dates nothing before 7 October 2023, so earlier dates take PyTorch from
+PyPI, where `+cu` pins do not resolve. In 9 of `commit-date`'s 43 failed installs a pinned package
+had no build for the chosen Python. Scripts that combine these rules, or choose Python from the pins, were not tried.
+([report](results/baselines/report.md), 1.6 sandbox hours, no model cost)
+
+#### The harness
 
 The harness in these runs:
 
@@ -293,6 +327,7 @@ repairgym grade   --dir runs/repair --collect  # stricter grades; review new pac
 repairgym repair  --dir runs/repeats --tasks runs/repair/tasks.jsonl --models <id> ... \
     --no-search --run 2              # an extra run; <id>:openai and <id>:anthropic use those APIs
 repairgym repeats --base runs/repair --dir runs/repeats --collect   # mean and range over runs
+repairgym baselines --dir runs/baselines --collect   # fixed scripts on the tasks, no model
 repairgym charts  --results results   # redraw the charts in this file
 ```
 

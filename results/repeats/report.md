@@ -12,6 +12,18 @@ The same 50 tasks, without search. Tasks repaired, as the mean over complete run
 | Qwen/Qwen4-35B-A3B:coreweave | 3 | 23.3 (22 to 24) | 23.3 (22 to 24) | 15.7 (15 to 16) | 8.3 (7 to 9) |
 | openai/gpt-oss-120b:crusoe | 3 | 18.0 (17 to 19) | 18.0 (17 to 19) | 6.3 (5 to 8) | 3.3 (3 to 4) |
 
+## Without a model
+
+Fixed scripts on the same tasks and grading, one run each ([report](../baselines/report.md)).
+
+| Script | Check passes | + package identity | + declared limits hold | + own package imports |
+| --- | --- | --- | --- | --- |
+| script/no-limits | 13 | 13 | 0 | 0 |
+| script/no-exact-pins | 11 | 11 | 0 | 0 |
+| script/commit-date | 3 | 3 | 3 | 3 |
+| script/paper-date | 3 | 3 | 3 | 1 |
+| script/as-is | 0 | 0 | 0 | 0 |
+
 ## Each run
 
 | Model | Run | Check passes | + package identity | + declared limits hold | + own package imports | Model cost |

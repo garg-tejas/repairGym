@@ -112,6 +112,13 @@ def graded(base: Path, run_dir: Path) -> tuple[list[dict], list[dict]]:
     return finished, [grading.assess(e, evidence) for e in grading.passing(finished)]
 
 
+def scripted(base: Path, script_dir: Path, tasks: list[dict]) -> list[dict]:
+    """Rows for the scripts without a model, if their results are there."""
+    if not (script_dir / "episodes.jsonl").exists():
+        return []
+    return summary(tasks, *graded(base, script_dir))
+
+
 def write_report(base: Path, run_dir: Path) -> str:
     """Write strict.jsonl and report.md."""
     tasks = records.read(base / "tasks.jsonl")
@@ -121,6 +128,7 @@ def write_report(base: Path, run_dir: Path) -> str:
     )
     missing = unscored(run_dir)
     rows = summary(tasks, finished, grades, missing)
+    scripts = scripted(base, run_dir.parent / "baselines", tasks)
     headers = [
         "Check passes",
         "+ package identity",
@@ -143,6 +151,19 @@ def write_report(base: Path, run_dir: Path) -> str:
                         [row["model"], len(row["runs"]), *(spread(c) for c in row["counts"])]
                         for row in rows
                     ],
+                ),
+                *(
+                    [
+                        "## Without a model",
+                        "Fixed scripts on the same tasks and grading, one run each "
+                        "([report](../baselines/report.md)).",
+                        report.table(
+                            ["Script", *headers],
+                            [[row["model"], *(c[0] for c in row["counts"])] for row in scripts],
+                        ),
+                    ]
+                    if scripts
+                    else []
                 ),
                 "## Each run",
                 report.table(

@@ -67,8 +67,12 @@ def bar_chart(
             if isinstance(successes, list):
                 share = repeats.mean(successes) / total
                 low, high = min(successes) / total, max(successes) / total
-                tip = f"{label}: {repeats.spread(successes)} of {total}"
-                value = f"{repeats.mean(successes):.1f}/{total}"
+                if len(successes) == 1:
+                    tip = f"{label}: {successes[0]} of {total}, one run"
+                    value = f"{successes[0]}/{total}"
+                else:
+                    tip = f"{label}: {repeats.spread(successes)} of {total}"
+                    value = f"{repeats.mean(successes):.1f}/{total}"
             else:
                 share = successes / total if total else 0
                 low, high = report.wilson(successes, total)
@@ -110,17 +114,21 @@ def install_chart(results: Path) -> str:
     )
 
 
+def chart_label(model: str) -> str:
+    if model.startswith("script/"):
+        return f"no model: {model.removeprefix('script/')}"
+    return model.split("/")[-1].split(":")[0]
+
+
 def repeats_chart(results: Path) -> str:
     base, run_dir = results / "repair", results / "repeats"
-    rows = repeats.summary(
-        records.read(base / "tasks.jsonl"),
-        *repeats.graded(base, run_dir),
-        repeats.unscored(run_dir),
-    )
+    tasks = records.read(base / "tasks.jsonl")
+    rows = repeats.summary(tasks, *repeats.graded(base, run_dir), repeats.unscored(run_dir))
+    rows += repeats.scripted(base, results / "baselines", tasks)
     levels = (grading.LEVELS.index("check"), grading.LEVELS.index("constraints"))
     groups = [
         (
-            row["model"].split("/")[-1].split(":")[0],
+            chart_label(row["model"]),
             [(row["counts"][i], row["tasks"]) for i in levels],
         )
         for row in rows
@@ -128,7 +136,7 @@ def repeats_chart(results: Path) -> str:
     ]
     return bar_chart(
         "Repeated runs without search: mean of complete runs",
-        "Same 50 tasks, 15 steps. Passing the check does not mean experiments run.",
+        "Same 50 tasks. Models had 15 steps, scripts ran once. A pass runs no experiment.",
         groups,
         ["passes the check", "+ declared limits hold"],
         "Lines go from the lowest to the highest run. They are not confidence intervals.",

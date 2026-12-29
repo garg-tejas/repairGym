@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from repairgym import grading, repeats, site
+from repairgym import baselines, grading, repeats, site
 
 RUN = Path(__file__).parents[1] / "results" / "repair"
 
@@ -74,6 +74,14 @@ def test_committed_grades_and_site_match_the_result_files(tmp_path):
     for name in ("episodes.jsonl", "errors.jsonl", "evidence.json", "unscored.jsonl"):
         if (again / name).exists():
             (repeated / name).write_text((again / name).read_text())
+    script_runs = RUN.parent / "baselines"
+    scripts = tmp_path / "baselines"
+    scripts.mkdir()
+    for name in ("episodes.jsonl", "errors.jsonl", "evidence.json"):
+        (scripts / name).write_text((script_runs / name).read_text())
+    baselines.write_report(tmp_path, scripts)
+    for name in ("strict.jsonl", "report.md"):
+        assert (scripts / name).read_text() == (script_runs / name).read_text(), name
     repeats.write_report(tmp_path, repeated)
     for name in ("strict.jsonl", "report.md"):
         assert (repeated / name).read_text() == (again / name).read_text()
