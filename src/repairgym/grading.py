@@ -111,6 +111,18 @@ def constraints(repo: Path) -> dict[str, list[str]]:
     grading, since it may depend on the Python that was used. Poetry's own dependency tables are
     left out.
     """
+    found: dict[str, set[str]] = {}
+    for requirement in declared_requirements(repo):
+        name = check.normalize_name(requirement.name)
+        limits = found.setdefault(name, set())
+        if requirement.specifier:
+            marker = f"; {requirement.marker}" if requirement.marker else ""
+            limits.add(f"{requirement.specifier}{marker}")
+    return {name: sorted(specifiers) for name, specifiers in sorted(found.items())}
+
+
+def declared_requirements(repo: Path) -> list[Requirement]:
+    """The requirement lines of the files the check installs, those for other platforms aside."""
     plan = check.detect(repo)
     lines = []
     for filename in plan["requirements"]:
@@ -120,7 +132,7 @@ def constraints(repo: Path) -> dict[str, list[str]]:
         lines += setup_py_requirements(check.read_text(repo / "setup.py"))
     if not plan["requirements"] and not plan["packaged"]:
         lines += plan["conda_pip"]
-    found: dict[str, set[str]] = {}
+    found = []
     for line in lines:
         # "1.0dev0" and friends are valid; trailing pip options are not part of the requirement.
         try:
@@ -132,12 +144,8 @@ def constraints(repo: Path) -> dict[str, list[str]]:
             applies(str(requirement.marker), python) for python in check.PYTHON_PREFERENCE
         ):
             continue
-        name = check.normalize_name(requirement.name)
-        limits = found.setdefault(name, set())
-        if requirement.specifier:
-            marker = f"; {requirement.marker}" if requirement.marker else ""
-            limits.add(f"{requirement.specifier}{marker}")
-    return {name: sorted(specifiers) for name, specifiers in sorted(found.items())}
+        found.append(requirement)
+    return found
 
 
 def satisfies(installed: str, specifier: str) -> bool:

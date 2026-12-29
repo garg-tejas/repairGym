@@ -1,7 +1,8 @@
 """The install and import check. It runs inside a sandbox and uses only the standard library.
 
 Usage: python3 check.py SPEC.json
-The spec holds "repo_url" and optionally "commit", "recipe" and "workdir".
+The spec holds "repo_url" and optionally "commit", "recipe", "workdir" and "exclude_newer", a
+time after which uploaded packages are ignored. A recipe cannot set the last.
 The last line of standard output is the result as JSON.
 """
 
@@ -21,6 +22,9 @@ RESULT_MARKER = "REPAIRGYM_RESULT "
 PYTHON_PREFERENCE = ("3.11", "3.12", "3.10", "3.13", "3.9", "3.14", "3.8")
 # uv has no builds of anything older, so an older pin gets this one.
 OLDEST_PYTHON = "3.8"
+# The PyTorch index gives every file older than this the day it began recording upload times, so
+# an install limited to an earlier date has to take PyTorch from PyPI.
+PYTORCH_INDEX_DATED_FROM = "2023-10-07"
 # uv is stricter than pip about a few things. When the log shows one, install once more without it.
 # Its CPU backend takes PyTorch packages from the PyTorch index alone, which cannot serve some
 # xformers releases or any CUDA pin.
@@ -445,7 +449,9 @@ def uv_readable(repo: Path, filename: str) -> str:
     return f".repairgym-{filename}"
 
 
-def install(repo: Path, venv: Path, plan: dict, recipe: dict) -> tuple[int | None, str]:
+def install(
+    repo: Path, venv: Path, plan: dict, recipe: dict, exclude_newer: str | None = None
+) -> tuple[int | None, str]:
     log = ""
 
     def step(command: list[str], env: dict | None = None):
@@ -473,6 +479,10 @@ def install(repo: Path, venv: Path, plan: dict, recipe: dict) -> tuple[int | Non
         "UV_TORCH_BACKEND": "cpu",
         "UV_INDEX_STRATEGY": "unsafe-best-match",
     }
+    if exclude_newer:
+        env["UV_EXCLUDE_NEWER"] = exclude_newer
+        if exclude_newer < PYTORCH_INDEX_DATED_FROM:
+            del env["UV_TORCH_BACKEND"]
     pip = ["uv", "pip", "install", "--python", str(venv / "bin" / "python")]
     options = []
     for field, flag in (("overrides", "--override"), ("build_constraints", "--build-constraint")):
@@ -500,7 +510,7 @@ def install(repo: Path, venv: Path, plan: dict, recipe: dict) -> tuple[int | Non
     cpu_backend = CPU_BACKEND_FAILURE.search(output)
     if code not in (0, None) and (flags or cpu_backend):
         if cpu_backend:
-            del env["UV_TORCH_BACKEND"]
+            env.pop("UV_TORCH_BACKEND", None)
         code = step([*command, *flags], env)
     return code, log
 
@@ -589,7 +599,7 @@ def check(spec: dict) -> dict:
     declared = declared_dependencies(repo, plan)
     result["pins"] = exact_pins(repo, plan)
 
-    code, log = install(repo, venv, plan, recipe)
+    code, log = install(repo, venv, plan, recipe, spec.get("exclude_newer"))
     if code != 0:
         return done("install_failed", "timeout" if code is None else classify_failure(log), log)
 

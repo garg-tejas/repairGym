@@ -168,7 +168,7 @@ def installed(monkeypatch):
     """Stand in for the installer: a real venv holding hand-written package metadata."""
 
     def configure(dependencies=(), from_repo=True, path="src"):
-        def install(repo, venv, plan, recipe):
+        def install(repo, venv, plan, recipe, exclude_newer=None):
             subprocess.run([sys.executable, "-m", "venv", "--without-pip", venv], check=True)
             site = next((venv / "lib").glob("python*")) / "site-packages"
             (site / "method.pth").write_text(f"{repo / path}\n")

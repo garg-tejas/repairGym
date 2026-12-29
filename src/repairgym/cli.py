@@ -1,6 +1,7 @@
 """Command line entry point. Each stage reads and appends files in one run directory."""
 
 import argparse
+import functools
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -12,6 +13,7 @@ import httpx
 from repairgym import (
     agent,
     audit,
+    baselines,
     charts,
     grading,
     papers,
@@ -263,6 +265,24 @@ def repair(args: argparse.Namespace) -> None:
         write_repair_report(args.dir)
 
 
+def run_baselines(args: argparse.Namespace) -> None:
+    args.dir.mkdir(parents=True, exist_ok=True)
+    if not args.report_only:
+        if not (args.dir / "plan.jsonl").exists():
+            tasks = records.read(args.base / "tasks.jsonl")
+            dates = baselines.published_dates(args.base.parent)
+            for item in baselines.plan(tasks, dates):
+                records.append(args.dir / "plan.jsonl", item)
+        factory = functools.partial(sandbox.E2BSandbox, args.template)
+        try:
+            baselines.run(args.dir, factory, args.concurrency)
+        finally:
+            sandbox.kill_all()
+    if args.collect:
+        repeats.collect(args.base, args.dir)
+    print(baselines.write_report(args.base, args.dir))
+
+
 def summarise_repeats(args: argparse.Namespace) -> None:
     if args.collect:
         repeats.collect(args.base, args.dir)
@@ -333,6 +353,15 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_argument(
         "--collect", action="store_true", help="fetch the evidence again (needs the network)"
     )
+
+    sub = command("baselines", run_baselines, "repair the tasks by fixed scripts, with no model")
+    sub.add_argument("--base", type=Path, default=Path("results/repair"), help="the tasks")
+    sub.add_argument("--concurrency", type=int, default=audit.DEFAULT_CONCURRENCY)
+    sub.add_argument("--template", default=sandbox.TEMPLATE)
+    sub.add_argument(
+        "--collect", action="store_true", help="fetch the evidence again (needs the network)"
+    )
+    sub.add_argument("--report-only", action="store_true", help="grade nothing, offline")
 
     sub = command("site", build_site, "write the static results site")
     sub.add_argument("--out", type=Path, default=Path("docs"))
