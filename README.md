@@ -4,6 +4,8 @@ Does the code released with recent machine learning papers install? RepairGym me
 disposable [E2B](https://e2b.dev) sandboxes, and turns the failures into an environment where an
 LLM agent tries to repair them.
 
+Write-up: [Does the code released with ML papers still install?](https://www.tejasgarg.in/blog/repairgym/)
+
 ## Results
 
 Run on 25 December 2026. "Random" is a uniform sample of the cs.LG and cs.CL submissions of one
