@@ -59,6 +59,9 @@ def attempt(episode: dict, strict: dict) -> dict:
 
 def payload(run_dir: Path, repeat_dir: Path | None = None) -> dict:
     tasks = records.read(run_dir / "tasks.jsonl")
+    scripts = (
+        repeats.scripted(run_dir, repeat_dir.parent / "baselines", tasks) if repeat_dir else []
+    )
     attempts = {}
     repeated = []
     if repeat_dir and (repeat_dir / "evidence.json").exists():
@@ -78,6 +81,13 @@ def payload(run_dir: Path, repeat_dir: Path | None = None) -> dict:
                 "scores": [repeats.spread(counts) for counts in row["counts"]],
             }
             for row in repeated
+        ],
+        "scripts": [
+            {
+                "script": row["model"].removeprefix("script/"),
+                "scores": [counts[0] for counts in row["counts"]],
+            }
+            for row in scripts
         ],
         "tasks": [
             {

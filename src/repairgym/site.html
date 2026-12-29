@@ -83,9 +83,11 @@ function overview() {
       el("p", { class: "muted" }, "Tasks repaired out of " + total + " without search: mean over complete runs, " +
         "with the lowest and highest run. Each column includes the ones to its left. The first is the published " +
         "reward. Declared limits holding means no version the authors declared was moved." +
-        (data.unscored ? " Tasks never scored in a run, counted as not repaired: " + data.unscored + "." : "")),
+        (data.unscored ? " Tasks never scored in a run, counted as not repaired: " + data.unscored + "." : "") +
+        (data.scripts.length ? " Rows marked \"no model\" are fixed scripts, run once." : "")),
       table(["Model", "Runs", ...data.levels.map((l) => labels[l])],
-        data.repeats.map((row) => [model(row.model), String(row.runs), ...row.scores])),
+        [...data.repeats.map((row) => [model(row.model), String(row.runs), ...row.scores]),
+          ...data.scripts.map((row) => ["no model: " + row.script, "1", ...row.scores.map(String)])]),
     ] : null,
     el("h2", {}, "Tasks"),
     el("p", {}, filter, " ", search),
